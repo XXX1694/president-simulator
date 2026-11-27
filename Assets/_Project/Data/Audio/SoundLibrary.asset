@@ -43,3 +43,15 @@ MonoBehaviour:
   - _id: 9
     _clip: {fileID: 8300000, guid: 152407b98c51e4f50b6f255fb93bce57, type: 3}
     _volume: 0.9
+  - _id: 10
+    _clip: {fileID: 8300000, guid: ce55ba671bf9d4aa09e5279059fc6d31, type: 3}
+    _volume: 0.2
+  - _id: 11
+    _clip: {fileID: 8300000, guid: 4b3a7a6ca2b3e40439d723e0843ddc4e, type: 3}
+    _volume: 0.3
+  - _id: 12
+    _clip: {fileID: 8300000, guid: 070b2cc4edca2427aa178aa3fc3bf83a, type: 3}
+    _volume: 0.5
+  - _id: 13
+    _clip: {fileID: 8300000, guid: 81ff3024703d14ef99d0f1d71f12e3bd, type: 3}
+    _volume: 0.5

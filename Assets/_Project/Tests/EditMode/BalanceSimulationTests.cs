@@ -143,7 +143,7 @@ namespace PresidentSimulator.Tests
             for (var seed = 1; seed <= Seeds; seed++)
             {
                 var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty);
-                results.Add(new TermSimulator(_config, _techs, _events, _promises).Run(state, play, BestChoice));
+                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament).Run(state, play, BestChoice));
             }
 
             return results;
@@ -191,10 +191,10 @@ namespace PresidentSimulator.Tests
 
             foreach (var relation in state.Relations)
             {
-                if (sim.Diplomacy.TryDo(state, relation, DiplomaticAction.Trade))
+                if (sim.Do(state, relation, DiplomaticAction.Trade))
                     continue;
                 if (!relation.HasTrade && state.Treasury > state.Gdp * 0.04)
-                    sim.Diplomacy.TryDo(state, relation, DiplomaticAction.Aid);
+                    sim.Do(state, relation, DiplomaticAction.Aid);
             }
         }
 
@@ -219,7 +219,7 @@ namespace PresidentSimulator.Tests
                 return;
 
             foreach (var relation in state.Relations)
-                sim.Diplomacy.TryDo(state, relation, DiplomaticAction.Pressure);
+                sim.Do(state, relation, DiplomaticAction.Pressure);
         }
 
         private static void LateSplurge(GameState state, TermSimulator sim)

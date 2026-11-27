@@ -40,7 +40,7 @@ namespace PresidentSimulator.UI
             var status = researched
                 ? TechTexts.Effects(_tech)
                 : $"{Format.Decimal(points)} из {Format.Decimal(_tech.Cost)}, {TechTexts.Effects(_tech)}";
-            _label.text = $"{_tech.Title}\n<size=68%><alpha=#BB>{status}";
+            _label.text = $"{_tech.Title}\n<size=76%><alpha=#CC>{status}";
             _label.color = researched ? _palette.Background : _palette.Text;
             _label.alpha = researched || available ? 1f : LockedAlpha;
         }

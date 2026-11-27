@@ -9,8 +9,8 @@ namespace PresidentSimulator.UI
         {
             foreach (var button in GetComponentsInChildren<Button>(true))
             {
-                if (button.GetComponent<PressScale>() == null)
-                    button.gameObject.AddComponent<PressScale>();
+                if (button.GetComponent<ButtonFeel>() == null)
+                    button.gameObject.AddComponent<ButtonFeel>();
             }
         }
     }

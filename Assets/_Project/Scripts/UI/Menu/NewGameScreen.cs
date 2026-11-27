@@ -20,6 +20,7 @@ namespace PresidentSimulator.UI
 
         private int _country;
         private Difficulty _difficulty = Difficulty.Normal;
+        private Color _idleFill;
 
         public event Action<CountryDefinition, Difficulty> Started;
         public event Action<CountryDefinition> CountryPicked;
@@ -34,6 +35,7 @@ namespace PresidentSimulator.UI
 
         private void Awake()
         {
+            _idleFill = _back.colors.normalColor;
             for (var i = 0; i < _countryButtons.Length; i++)
             {
                 var index = i;
@@ -75,9 +77,17 @@ namespace PresidentSimulator.UI
         private void Refresh()
         {
             for (var i = 0; i < _countryBorders.Length; i++)
-                _countryBorders[i].color = i == _country ? _palette.Accent : _palette.GoldDim;
+                Mark(_countryButtons[i], _countryBorders[i], i == _country);
             for (var i = 0; i < _difficultyBorders.Length; i++)
-                _difficultyBorders[i].color = i == (int)_difficulty ? _palette.Accent : _palette.GoldDim;
+                Mark(_difficultyButtons[i], _difficultyBorders[i], i == (int)_difficulty);
+        }
+
+        private void Mark(Button button, Image border, bool selected)
+        {
+            border.color = selected ? _palette.Accent : _palette.GoldDim;
+            var colors = button.colors;
+            colors.normalColor = selected ? colors.highlightedColor : _idleFill;
+            button.colors = colors;
         }
     }
 }

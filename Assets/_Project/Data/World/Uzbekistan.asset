@@ -30,6 +30,10 @@ MonoBehaviour:
   _character: "\u0410\u043C\u0431\u0438\u0446\u0438\u043E\u0437\u043D\u044B\u0439 \u0440\u0435\u0444\u043E\u0440\u043C\u0430\u0442\u043E\u0440"
   _focus: "\u0422\u0440\u0430\u043D\u0437\u0438\u0442, \u0440\u0435\u043A\u0438, \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u0438"
   _initialRelation: 15
+  _aidGainMultiplier: 0.8
+  _pressureLossMultiplier: 1.5
+  _tradeOffset: -5
+  _securityOffset: 10
   _startGdpBillions: 100
   _startTreasuryBillions: 10
   _startApproval: 55

@@ -22,3 +22,8 @@
 | Starfield.png, шейдеры атмосферы и облаков | свои | собственные | `Art/Globe` | 2026-11-27 |
 | Музыка MenuTheme.mp3, GameAmbient.mp3 | сгенерирована в Higgsfield (ElevenLabs Music v2.5) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Audio/Music` | 2026-11-27 |
 | Звуки интерфейса (10 шт.) | свои, синтезированы скриптом (алгоритм Карплуса — Стронга) | собственные | `Audio/Sfx` | 2026-11-27 |
+| Орнаменты рамок: уголок и навершие (исходники для `WindowFrame.png`, `Crest.png`, `CrestBack.png`) | сгенерированы в Higgsfield (GPT Image 2.6), приведены к маске и собраны скриптом | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/UI` | 2026-11-27 |
+| `WindowPanel.png`, `WindowShadow.png`, `WindowShade.png`, `PanelFrame.png`, `Guilloche.png` | свои, сгенерированы скриптом | собственные | `Art/UI`, рамки и фон окон | 2026-11-27 |
+| Спрайты контролов (12 шт.: паз, заливка, ручка-монета, свечение, поле, галочка, шеврон, кнопка) | свои, сгенерированы скриптом | собственные | `Art/UI/Controls` | 2026-11-27 |
+| Звуки `Hover.wav`, `Tick.wav`, `SwitchOn.wav`, `SwitchOff.wav` | свои, синтезированы скриптом | собственные | `Audio/Sfx` | 2026-11-27 |
+| Шейдеры `Flag.shader`, `PinPulse.shader`, меш `FlagCloth.asset` | свои | собственные | `Art/Globe` | 2026-11-27 |

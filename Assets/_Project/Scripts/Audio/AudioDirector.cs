@@ -10,6 +10,7 @@ namespace PresidentSimulator.Audio
         [SerializeField] private SoundLibrary _library;
         [SerializeField] private AudioSource _music;
         [SerializeField] private AudioSource _effects;
+        [SerializeField] private AudioSource _pitched;
         [SerializeField, Min(0.01f)] private float _crossfadeSeconds = 1.2f;
 
         private int _fadeId;
@@ -21,6 +22,12 @@ namespace PresidentSimulator.Audio
         {
             if (_instance != null)
                 _instance.PlaySound(id);
+        }
+
+        public static void Play(SoundId id, float pitch)
+        {
+            if (_instance != null)
+                _instance.PlaySound(id, pitch);
         }
 
         public static void PlayMusic(AudioClip clip)
@@ -57,6 +64,16 @@ namespace PresidentSimulator.Audio
             var sound = _library.Find(id);
             if (sound?.Clip != null)
                 _effects.PlayOneShot(sound.Clip, sound.Volume);
+        }
+
+        private void PlaySound(SoundId id, float pitch)
+        {
+            var sound = _library.Find(id);
+            if (sound?.Clip == null)
+                return;
+
+            _pitched.pitch = pitch;
+            _pitched.PlayOneShot(sound.Clip, sound.Volume);
         }
 
         private void ApplyVolume(GameSettings settings) => _music.volume = settings.MusicVolume;

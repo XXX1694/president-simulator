@@ -13,6 +13,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private UiPalette _palette;
         [SerializeField] private ModalWindow _window;
         [SerializeField] private Image _cardBorder;
+        [SerializeField] private Image _cardCrest;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _description;
         [SerializeField] private TMP_Text _date;
@@ -39,8 +40,10 @@ namespace PresidentSimulator.UI
         {
             var victory = OutcomeTexts.IsVictory(state.Outcome);
             _title.text = OutcomeTexts.Title(state.Outcome);
-            _title.color = victory ? _palette.Gold : _palette.Negative;
-            _cardBorder.color = victory ? _palette.Gold : _palette.Negative;
+            var tone = victory ? _palette.Gold : _palette.Negative;
+            _title.color = tone;
+            _cardBorder.color = tone;
+            _cardCrest.color = tone;
             _description.text = OutcomeTexts.Description(state.Outcome);
             _date.text = date;
             _approval.text = Format.Points(state.Approval) + "%";

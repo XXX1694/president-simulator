@@ -261,7 +261,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -416,6 +416,8 @@ MonoBehaviour:
   _surface: {fileID: 3188927035466955736}
   _border: {fileID: 8965676791097738096}
   _label: {fileID: 2055169093023621487}
+  _pin: {fileID: 532992133966679794}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -985,6 +987,8 @@ MonoBehaviour:
   _surface: {fileID: 7406203323347990726}
   _border: {fileID: 5104751692244290526}
   _label: {fileID: 4015305055100333811}
+  _pin: {fileID: 7313717509261338273}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -1512,6 +1516,8 @@ MonoBehaviour:
   _surface: {fileID: 468813220410080599}
   _border: {fileID: 631934352107364397}
   _label: {fileID: 6075328676661088716}
+  _pin: {fileID: 5072612645554161253}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -1670,8 +1676,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2996426969666945139}
-  m_LocalRotation: {x: 0.26941112, y: -0.5492401, z: 0.19287941, w: 0.7671705}
-  m_LocalPosition: {x: 0, y: 0, z: -0.25351804}
+  m_LocalRotation: {x: 0.26851428, y: -0.55948097, z: 0.18720749, w: 0.7614687}
+  m_LocalPosition: {x: 0, y: 0, z: -0.23160048}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1679,7 +1685,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.7447042, y: 0.6302447}
+  m_AnchoredPosition: {x: 0.7575308, y: 0.62335575}
   m_SizeDelta: {x: 1, y: 0.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &1919561047232239653
@@ -1802,7 +1808,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -1983,7 +1989,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -2730,8 +2736,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3878160619137926998}
-  m_LocalRotation: {x: 0.2805304, y: -0.5670549, z: 0.21370687, w: 0.74436605}
-  m_LocalPosition: {x: 0, y: 0, z: -0.20109886}
+  m_LocalRotation: {x: 0.28145096, y: -0.5725928, z: 0.21120621, w: 0.74048287}
+  m_LocalPosition: {x: 0, y: 0, z: -0.18733253}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2739,7 +2745,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.7300846, y: 0.66528165}
+  m_AnchoredPosition: {x: 0.7349347, y: 0.663959}
   m_SizeDelta: {x: 1, y: 0.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2924176628414938069
@@ -2862,7 +2868,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3043,7 +3049,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3092,8 +3098,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4532823247673647847}
-  m_LocalRotation: {x: 0.29152873, y: -0.46603623, z: 0.16594803, w: 0.8187078}
-  m_LocalPosition: {x: 0, y: 0, z: -0.39880762}
+  m_LocalRotation: {x: 0.29433572, y: -0.44081604, z: 0.17862913, w: 0.8289387}
+  m_LocalPosition: {x: 0, y: 0, z: -0.4416002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3101,7 +3107,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.6716685, y: 0.63708556}
+  m_AnchoredPosition: {x: 0.6306704, y: 0.65062135}
   m_SizeDelta: {x: 1, y: 0.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &3710693137644024941
@@ -3224,7 +3230,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3730,7 +3736,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3885,6 +3891,8 @@ MonoBehaviour:
   _surface: {fileID: 4490371088906665350}
   _border: {fileID: 5515133486102401811}
   _label: {fileID: 9211673120012095479}
+  _pin: {fileID: 5466809988842943243}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -4037,6 +4045,8 @@ MonoBehaviour:
   _surface: {fileID: 4649549647018159015}
   _border: {fileID: 6706245942578840188}
   _label: {fileID: 7079830501703638599}
+  _pin: {fileID: 4462099185858131855}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -4189,6 +4199,8 @@ MonoBehaviour:
   _surface: {fileID: 4635865278417102315}
   _border: {fileID: 529754596835455221}
   _label: {fileID: 8303053880710368369}
+  _pin: {fileID: 2456980096098549663}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -4341,6 +4353,8 @@ MonoBehaviour:
   _surface: {fileID: 5329732160344795965}
   _border: {fileID: 952135845680759052}
   _label: {fileID: 7442884169818749174}
+  _pin: {fileID: 6540580753149313479}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -4559,7 +4573,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -4786,6 +4800,8 @@ MonoBehaviour:
   _surface: {fileID: 1345368410348519172}
   _border: {fileID: 7159405789337830668}
   _label: {fileID: 259702453024009528}
+  _pin: {fileID: 1614733816972273718}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -4964,7 +4980,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -6943,6 +6959,8 @@ MonoBehaviour:
   _surface: {fileID: 7705719861498362852}
   _border: {fileID: 4875917019979823184}
   _label: {fileID: 8167732347497071815}
+  _pin: {fileID: 1422780373854043543}
+  _labelStyle: {fileID: 2100000, guid: 54af6a03271eb43d2820f7e1d5fbecc4, type: 2}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _borderWidth: 0.0026
@@ -9975,6 +9993,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u041F\u0435\u043A\u0438\u043D"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.97
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9985,6 +10007,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
   m_PrefabInstance: {fileID: 74778158660282869}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6540580753149313479 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 74778158660282869}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!1001 &1158383208364366649
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10041,6 +10074,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u041A\u0430\u0431\u0443\u043B"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.61
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10051,6 +10088,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
   m_PrefabInstance: {fileID: 1158383208364366649}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5466809988842943243 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 1158383208364366649}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!1001 &2137221421363277399
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10107,6 +10155,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u041C\u043E\u0441\u043A\u0432\u0430"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.34
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10117,6 +10169,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
   m_PrefabInstance: {fileID: 2137221421363277399}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5072612645554161253 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 2137221421363277399}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!1001 &4517935675240877715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10169,6 +10232,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u0410\u0441\u0442\u0430\u043D\u0430"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.70000005
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10179,6 +10246,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
   m_PrefabInstance: {fileID: 4517935675240877715}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7313717509261338273 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 4517935675240877715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!1001 &5220761491118495141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10235,11 +10313,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u0410\u0448\u0445\u0430\u0431\u0430\u0434"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.43
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+--- !u!114 &1422780373854043543 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 5220761491118495141}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!4 &6940956174780370568 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
@@ -10301,11 +10394,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u0411\u0438\u0448\u043A\u0435\u043A"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.88
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+--- !u!114 &1614733816972273718 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 5595100237060292612}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!4 &7315303963774966569 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
@@ -10367,11 +10475,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u0414\u0443\u0448\u0430\u043D\u0431\u0435"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.79
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+--- !u!114 &532992133966679794 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 6676855114742294208}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!4 &8396979570309889517 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
@@ -10433,11 +10556,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u0422\u0430\u0448\u043A\u0435\u043D\u0442"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.52
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+--- !u!114 &4462099185858131855 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 7359420882843705277}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!4 &5620789731278390416 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
@@ -10499,11 +10637,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Pin \u0422\u0435\u0433\u0435\u0440\u0430\u043D"
       objectReference: {fileID: 0}
+    - target: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+      propertyPath: _introDelay
+      value: 0.25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+--- !u!114 &2456980096098549663 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6615055425121265714, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}
+  m_PrefabInstance: {fileID: 8779089888109074349}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d0be2601a8e4f7f84f3e522983788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.FlagPin
 --- !u!4 &5905753526122417280 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2891561889546804013, guid: 5b41ad52d8bcf4d89a34794de1529014, type: 3}

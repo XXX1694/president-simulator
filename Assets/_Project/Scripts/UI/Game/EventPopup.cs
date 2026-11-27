@@ -78,7 +78,7 @@ namespace PresidentSimulator.UI
             if (effect.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
                 effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(effect.Relation));
 
-            return $"{choice.Label}\n<size=70%><alpha=#AA>{string.Join(", ", effects)}";
+            return $"{choice.Label}\n<size=80%><alpha=#CC>{string.Join(", ", effects)}";
         }
     }
 }

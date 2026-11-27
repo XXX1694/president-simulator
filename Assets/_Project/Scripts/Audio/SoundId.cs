@@ -11,6 +11,10 @@ namespace PresidentSimulator.Audio
         Research,
         Treaty,
         Victory,
-        Defeat
+        Defeat,
+        Hover,
+        Tick,
+        SwitchOn,
+        SwitchOff
     }
 }

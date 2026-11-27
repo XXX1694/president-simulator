@@ -75,6 +75,30 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void ProudLeader_ReactsHarderToPressureAndLessToAid()
+        {
+            var proud = new LeaderTemperament(0.6f, 2f, 5, -10);
+            var other = new RelationState { CountryId = "CHN", Value = 20 };
+            _state.Relations.Add(other);
+
+            _rules.TryDo(_state, _relation, DiplomaticAction.Aid, proud);
+            _rules.TryDo(_state, other, DiplomaticAction.Aid, LeaderTemperament.Neutral);
+
+            Assert.That(_relation.Value, Is.LessThan(other.Value));
+            Assert.That(_rules.PressureLoss(proud), Is.EqualTo(_config.PressureRelationLoss * 2));
+        }
+
+        [Test]
+        public void Temperament_ShiftsTreatyRequirement()
+        {
+            var pragmatic = new LeaderTemperament(1f, 1f, -10, 10);
+            _relation.Value = _config.TradeRelationRequired - 10;
+
+            Assert.That(_rules.CanDo(_state, _relation, DiplomaticAction.Trade), Is.False);
+            Assert.That(_rules.CanDo(_state, _relation, DiplomaticAction.Trade, pragmatic), Is.True);
+        }
+
+        [Test]
         public void TradeTreaty_RaisesGrowthForecast()
         {
             var resolver = new TurnResolver(_config);

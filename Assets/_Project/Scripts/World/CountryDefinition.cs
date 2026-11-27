@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PresidentSimulator.Diplomacy;
 using UnityEngine;
 
 namespace PresidentSimulator.World
@@ -23,6 +24,10 @@ namespace PresidentSimulator.World
         [SerializeField, TextArea] private string _character;
         [SerializeField, TextArea] private string _focus;
         [SerializeField, Range(-100, 100)] private int _initialRelation;
+        [SerializeField, Min(0f)] private float _aidGainMultiplier = 1f;
+        [SerializeField, Min(0f)] private float _pressureLossMultiplier = 1f;
+        [SerializeField, Range(-50, 50)] private int _tradeOffset;
+        [SerializeField, Range(-50, 50)] private int _securityOffset;
 
         [Header("Start")]
         [SerializeField] private double _startGdpBillions;
@@ -51,6 +56,7 @@ namespace PresidentSimulator.World
         public string Character => _character;
         public string Focus => _focus;
         public int InitialRelation => _initialRelation;
+        public LeaderTemperament Temperament => new(_aidGainMultiplier, _pressureLossMultiplier, _tradeOffset, _securityOffset);
         public double StartGdpBillions => _startGdpBillions;
         public double StartTreasuryBillions => _startTreasuryBillions;
         public float StartApproval => _startApproval;

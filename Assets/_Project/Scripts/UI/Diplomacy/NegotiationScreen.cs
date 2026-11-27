@@ -16,6 +16,8 @@ namespace PresidentSimulator.UI
         private const int WarmRelation = 50;
         private const int NeutralRelation = 20;
         private const float DisabledLabelAlpha = 0.4f;
+        private const float HarshReaction = 1.4f;
+        private const float MildReaction = 0.8f;
 
         [SerializeField] private UiPalette _palette;
         [SerializeField] private BalanceConfig _balance;
@@ -39,6 +41,9 @@ namespace PresidentSimulator.UI
         private DiplomacyRules _rules;
         private GameState _state;
         private RelationState _relation;
+        private LeaderTemperament _temperament;
+        private TMP_Text _pressureLabel;
+        private string _reaction;
 
         public event Action Changed;
 
@@ -51,6 +56,8 @@ namespace PresidentSimulator.UI
         public bool IsOpen => _window.IsOpen;
 
         private DiplomacyRules Rules => _rules ??= new DiplomacyRules(_balance);
+
+        private TMP_Text PressureLabel => _pressureLabel ??= _pressure.GetComponentInChildren<TMP_Text>(true);
 
         private void Awake()
         {
@@ -68,6 +75,8 @@ namespace PresidentSimulator.UI
             if (_relation == null)
                 return;
 
+            _temperament = country.Temperament;
+            _reaction = null;
             _portrait.sprite = country.Portrait;
             _flag.sprite = country.Flag;
             _name.text = country.LeaderName;
@@ -80,9 +89,10 @@ namespace PresidentSimulator.UI
 
         private void Do(DiplomaticAction action)
         {
-            if (!Rules.TryDo(_state, _relation, action))
+            if (!Rules.TryDo(_state, _relation, action, _temperament))
                 return;
 
+            _reaction = Reaction(action);
             if (action is DiplomaticAction.Trade or DiplomaticAction.Security)
                 AudioDirector.Play(SoundId.Treaty);
 
@@ -96,24 +106,34 @@ namespace PresidentSimulator.UI
             _relationValue.text = Format.SignedInt(value);
             _relationFill.fillAmount = (value + RelationOffset) / RelationRange;
             _relationFill.color = value < 0 ? _palette.Negative : _palette.Positive;
-            _quote.text = Quote(value);
+            _quote.text = _reaction ?? Quote(value);
 
-            _aidLabel.text = $"Помощь: {Format.Money(Rules.AidCost(_state))}";
-            _tradeLabel.text = _relation.HasTrade ? "Торговля: подписано" : $"Торговля: от {Format.SignedInt(_balance.TradeRelationRequired)}";
-            _securityLabel.text = _relation.HasSecurity ? "Безопасность: подписано" : $"Безопасность: от {Format.SignedInt(_balance.SecurityRelationRequired)}";
+            _aidLabel.text = $"Помощь: {Format.Money(Rules.AidCost(_state))}, отношения {Format.SignedInt(Rules.AidGain(_temperament))}";
+            _tradeLabel.text = _relation.HasTrade ? "Торговля: подписано" : $"Торговля: от {Format.SignedInt(Rules.TradeRequirement(_temperament))}";
+            _securityLabel.text = _relation.HasSecurity ? "Безопасность: подписано" : $"Безопасность: от {Format.SignedInt(Rules.SecurityRequirement(_temperament))}";
+            PressureLabel.text = $"Давление: рейтинг {Format.SignedPoints(_balance.PressureApprovalGain)}, отношения {Format.SignedInt(-Rules.PressureLoss(_temperament))}";
 
             SetAvailable(_aid, _aidLabel, DiplomaticAction.Aid);
             SetAvailable(_trade, _tradeLabel, DiplomaticAction.Trade);
             SetAvailable(_security, _securityLabel, DiplomaticAction.Security);
-            _pressure.interactable = Rules.CanDo(_state, _relation, DiplomaticAction.Pressure);
+            _pressure.interactable = Rules.CanDo(_state, _relation, DiplomaticAction.Pressure, _temperament);
         }
 
         private void SetAvailable(Button button, TMP_Text label, DiplomaticAction action)
         {
-            var available = Rules.CanDo(_state, _relation, action);
+            var available = Rules.CanDo(_state, _relation, action, _temperament);
             button.interactable = available;
             label.alpha = available ? 1f : DisabledLabelAlpha;
         }
+
+        private string Reaction(DiplomaticAction action) => action switch
+        {
+            DiplomaticAction.Aid => _temperament.AidGain < 1f ? "«Мы не нуждаемся в подачках.»" : "«Благодарю. Это запомнят.»",
+            DiplomaticAction.Pressure when _temperament.PressureLoss > HarshReaction => "«Я этого не забуду.»",
+            DiplomaticAction.Pressure when _temperament.PressureLoss < MildReaction => "«Нас это не касается.»",
+            DiplomaticAction.Pressure => "«Давайте без угроз.»",
+            _ => "«Договорились.»"
+        };
 
         private static string Quote(int relation)
         {

@@ -36,7 +36,7 @@ namespace PresidentSimulator.UI
                 var available = i < offers.Count;
                 _choices[i].gameObject.SetActive(available);
                 if (available)
-                    _labels[i].text = $"{offers[i].Title}\n<size=70%><alpha=#AA>на выборах {Format.SignedInt(Mathf.RoundToInt(offers[i].Bonus))} или {Format.SignedInt(-Mathf.RoundToInt(offers[i].Penalty))}";
+                    _labels[i].text = $"{offers[i].Title}\n<size=80%><alpha=#CC>на выборах {Format.SignedInt(Mathf.RoundToInt(offers[i].Bonus))} или {Format.SignedInt(-Mathf.RoundToInt(offers[i].Penalty))}";
             }
 
             _window.Show();

@@ -15,13 +15,15 @@ namespace PresidentSimulator.Tests
         private readonly IReadOnlyList<EventDefinition> _events;
         private readonly TurnResolver _resolver;
         private readonly IReadOnlyList<PromiseDefinition> _promises;
+        private readonly Func<string, LeaderTemperament> _temperamentOf;
 
-        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises)
+        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises, Func<string, LeaderTemperament> temperamentOf)
         {
             _config = config;
             _techs = techs;
             _events = events;
             _promises = promises;
+            _temperamentOf = temperamentOf;
             _resolver = new TurnResolver(config, techs, promises);
             Diplomacy = new DiplomacyRules(config);
         }
@@ -29,6 +31,11 @@ namespace PresidentSimulator.Tests
         public DiplomacyRules Diplomacy { get; }
         public IReadOnlyList<TechDefinition> Techs => _techs;
         public BalanceConfig Config => _config;
+
+        public bool Do(GameState state, RelationState relation, DiplomaticAction action)
+        {
+            return Diplomacy.TryDo(state, relation, action, _temperamentOf(relation.CountryId));
+        }
 
         public GameState Run(GameState state, Action<GameState, TermSimulator> eachMonth, Func<GameState, EventDefinition, int> chooseEvent)
         {

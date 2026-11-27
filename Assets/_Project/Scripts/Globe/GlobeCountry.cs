@@ -13,6 +13,8 @@ namespace PresidentSimulator.Globe
         [SerializeField] private MeshRenderer _surface;
         [SerializeField] private LineRenderer _border;
         [SerializeField] private TMP_Text _label;
+        [SerializeField] private FlagPin _pin;
+        [SerializeField] private Material _labelStyle;
         [SerializeField] private Color _labelColor = Color.white;
         [SerializeField] private Color _playerLabelColor = Color.yellow;
         [SerializeField, Min(0f)] private float _borderWidth = 0.0035f;
@@ -45,6 +47,7 @@ namespace PresidentSimulator.Globe
         private bool _hasFill;
         private float _labelAlpha = 1f;
         private float _labelTarget = 1f;
+        private Material _labelMaterial;
 
         public CountryDefinition Country => _country;
 
@@ -52,7 +55,14 @@ namespace PresidentSimulator.Globe
         {
             _globe = GetComponentInParent<GlobeView>();
             _block = new MaterialPropertyBlock();
+            StyleLabel();
             Refresh();
+        }
+
+        private void OnDestroy()
+        {
+            if (_labelMaterial != null)
+                Destroy(_labelMaterial);
         }
 
         private void Update()
@@ -112,6 +122,17 @@ namespace PresidentSimulator.Globe
                 _globe.SelectFromGlobe(this);
         }
 
+        private void StyleLabel()
+        {
+            if (_labelStyle == null || _label == null)
+                return;
+
+            _labelMaterial = new Material(_labelStyle);
+            _labelMaterial.SetTexture(ShaderUtilities.ID_MainTex, _label.font.atlasTexture);
+            _label.extraPadding = true;
+            _label.fontMaterial = _labelMaterial;
+        }
+
         private void FadeLabel()
         {
             if (Mathf.Approximately(_labelAlpha, _labelTarget))
@@ -141,6 +162,8 @@ namespace PresidentSimulator.Globe
             _surface.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);
             _surface.SetPropertyBlock(_block);
+            if (_pin != null)
+                _pin.Show(color, _hovered || _selected);
 
             if (_border == null)
                 return;

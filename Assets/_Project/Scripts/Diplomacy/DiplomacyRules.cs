@@ -39,7 +39,17 @@ namespace PresidentSimulator.Diplomacy
 
         public double AidCost(GameState state) => state.Gdp * _config.AidCostShare;
 
-        public bool CanDo(GameState state, RelationState relation, DiplomaticAction action)
+        public int AidGain(LeaderTemperament temperament) => Mathf.RoundToInt(_config.AidRelationGain * temperament.AidGain);
+
+        public int PressureLoss(LeaderTemperament temperament) => Mathf.RoundToInt(_config.PressureRelationLoss * temperament.PressureLoss);
+
+        public int TradeRequirement(LeaderTemperament temperament) => _config.TradeRelationRequired + temperament.TradeOffset;
+
+        public int SecurityRequirement(LeaderTemperament temperament) => _config.SecurityRelationRequired + temperament.SecurityOffset;
+
+        public bool CanDo(GameState state, RelationState relation, DiplomaticAction action) => CanDo(state, relation, action, LeaderTemperament.Neutral);
+
+        public bool CanDo(GameState state, RelationState relation, DiplomaticAction action, LeaderTemperament temperament)
         {
             if (state.IsOver || relation == null || relation.LastActionMonth == state.Month)
                 return false;
@@ -47,23 +57,25 @@ namespace PresidentSimulator.Diplomacy
             return action switch
             {
                 DiplomaticAction.Aid => state.Treasury >= AidCost(state) && relation.Value < MaxRelation,
-                DiplomaticAction.Trade => !relation.HasTrade && relation.Value >= _config.TradeRelationRequired,
-                DiplomaticAction.Security => !relation.HasSecurity && relation.Value >= _config.SecurityRelationRequired,
+                DiplomaticAction.Trade => !relation.HasTrade && relation.Value >= TradeRequirement(temperament),
+                DiplomaticAction.Security => !relation.HasSecurity && relation.Value >= SecurityRequirement(temperament),
                 DiplomaticAction.Pressure => relation.Value > MinRelation && state.LastPressureMonth != state.Month,
                 _ => false
             };
         }
 
-        public bool TryDo(GameState state, RelationState relation, DiplomaticAction action)
+        public bool TryDo(GameState state, RelationState relation, DiplomaticAction action) => TryDo(state, relation, action, LeaderTemperament.Neutral);
+
+        public bool TryDo(GameState state, RelationState relation, DiplomaticAction action, LeaderTemperament temperament)
         {
-            if (!CanDo(state, relation, action))
+            if (!CanDo(state, relation, action, temperament))
                 return false;
 
             switch (action)
             {
                 case DiplomaticAction.Aid:
                     state.Treasury -= AidCost(state);
-                    ChangeRelation(relation, _config.AidRelationGain);
+                    ChangeRelation(relation, AidGain(temperament));
                     break;
                 case DiplomaticAction.Trade:
                     relation.HasTrade = true;
@@ -75,7 +87,7 @@ namespace PresidentSimulator.Diplomacy
                     break;
                 case DiplomaticAction.Pressure:
                     state.Approval = Mathf.Clamp(state.Approval + _config.PressureApprovalGain, 0f, MaxStat);
-                    ChangeRelation(relation, -_config.PressureRelationLoss);
+                    ChangeRelation(relation, -PressureLoss(temperament));
                     state.LastPressureMonth = state.Month;
                     break;
             }
