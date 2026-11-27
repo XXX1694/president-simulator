@@ -19,7 +19,9 @@ namespace PresidentSimulator.UI
 
         public void ShowReport(MonthReport report, string date)
         {
-            Show(date, $"ВВП {Format.SignedMoney(report.GdpDelta)}   ·   Казна {Format.SignedMoney(report.TreasuryDelta)}   ·   Рейтинг {Format.SignedPoints(report.ApprovalDelta)}");
+            var body = $"ВВП {Format.SignedMoney(report.GdpDelta)}   ·   Казна {Format.SignedMoney(report.TreasuryDelta)}   ·   Рейтинг {Format.SignedPoints(report.ApprovalDelta)}";
+            var title = string.IsNullOrEmpty(report.CompletedTech) ? date : $"Изучено: {report.CompletedTech}";
+            Show(title, body);
         }
 
         public void Show(string title, string body)

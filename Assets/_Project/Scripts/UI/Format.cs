@@ -34,6 +34,8 @@ namespace PresidentSimulator.UI
 
         public static string SignedInt(int value) => (value >= 0 ? "+" : "−") + System.Math.Abs(value).ToString(Culture);
 
+        public static string Decimal(float value) => value.ToString("0.#", Culture);
+
         public static string Millions(float value) => value.ToString("0.#", Culture) + " млн";
 
         private static string Magnitude(double billions)

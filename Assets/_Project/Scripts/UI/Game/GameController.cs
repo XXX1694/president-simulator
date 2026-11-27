@@ -5,6 +5,7 @@ using PresidentSimulator.Events;
 using PresidentSimulator.Save;
 using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
+using PresidentSimulator.Technology;
 using PresidentSimulator.Globe;
 using PresidentSimulator.World;
 using UnityEngine;
@@ -31,6 +32,9 @@ namespace PresidentSimulator.UI
         [SerializeField] private NegotiationScreen _negotiation;
         [SerializeField] private EventPopup _eventPopup;
         [SerializeField] private EventDefinition[] _events = Array.Empty<EventDefinition>();
+        [SerializeField] private TechScreen _techScreen;
+        [SerializeField] private Button _techButton;
+        [SerializeField] private TechDefinition[] _techs = Array.Empty<TechDefinition>();
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
@@ -50,12 +54,12 @@ namespace PresidentSimulator.UI
 
         public GameState State => _state;
 
-        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen;
+        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen;
 
         private void Awake()
         {
             _saves = SaveSystem.CreateDefault();
-            _resolver = new TurnResolver(_balance);
+            _resolver = new TurnResolver(_balance, _techs);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
@@ -70,6 +74,9 @@ namespace PresidentSimulator.UI
             _negotiation.Changed += OnDiplomacyChanged;
             _negotiation.Closed += OnModalClosed;
             _eventPopup.Chosen += OnEventChosen;
+            _techButton.onClick.AddListener(OpenTech);
+            _techScreen.Changed += OnDiplomacyChanged;
+            _techScreen.Closed += OnModalClosed;
             _pause.SaveRequested += SaveManually;
             _pause.SettingsRequested += _settings.Show;
             _pause.MainMenuRequested += ConfirmExitToMenu;
@@ -205,6 +212,12 @@ namespace PresidentSimulator.UI
                 _negotiation.Show(country, _state);
         }
 
+        private void OpenTech()
+        {
+            if (!IsModalOpen)
+                _techScreen.Show(_state);
+        }
+
         private void OnDiplomacyChanged()
         {
             Autosave();
@@ -293,6 +306,12 @@ namespace PresidentSimulator.UI
             if (_negotiation.IsOpen)
             {
                 _negotiation.Hide();
+                return;
+            }
+
+            if (_techScreen.IsOpen)
+            {
+                _techScreen.Hide();
                 return;
             }
 

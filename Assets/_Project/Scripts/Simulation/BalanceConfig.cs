@@ -51,6 +51,10 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(0f)] private float _pressureApprovalGain = 3f;
         [SerializeField, Min(0)] private int _pressureRelationLoss = 15;
 
+        [Header("Research")]
+        [SerializeField, Min(0f)] private float _researchBasePoints = 1f;
+        [SerializeField, Min(0f)] private float _researchPointsPerSpendingPoint = 0.5f;
+
         [Header("Events")]
         [SerializeField, Min(1)] private int _eventIntervalMonths = 3;
 
@@ -69,6 +73,8 @@ namespace PresidentSimulator.Simulation
         public float PressureApprovalGain => _pressureApprovalGain;
         public int PressureRelationLoss => _pressureRelationLoss;
         public int EventIntervalMonths => _eventIntervalMonths;
+        public float ResearchBasePoints => _researchBasePoints;
+        public float ResearchPointsPerSpendingPoint => _researchPointsPerSpendingPoint;
         public int TermLengthMonths => _termLengthMonths;
         public int StartYear => _startYear;
         public float DefaultTaxRate => _defaultTaxRate;

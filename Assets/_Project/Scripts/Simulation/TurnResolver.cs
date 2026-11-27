@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Technology;
 using UnityEngine;
 
 namespace PresidentSimulator.Simulation
@@ -12,10 +14,12 @@ namespace PresidentSimulator.Simulation
         private const int SeedMultiplier = 7919;
 
         private readonly BalanceConfig _config;
+        private readonly IReadOnlyList<TechDefinition> _techs;
 
-        public TurnResolver(BalanceConfig config)
+        public TurnResolver(BalanceConfig config, IReadOnlyList<TechDefinition> techs = null)
         {
             _config = config;
+            _techs = techs;
         }
 
         public Forecast Forecast(GameState state)
@@ -31,7 +35,7 @@ namespace PresidentSimulator.Simulation
         public MonthReport Advance(GameState state)
         {
             if (state.IsOver)
-                return new MonthReport(state.Month, 0d, 0d, 0f, 0f, state.LastAnnualGrowth, 0f, state.Outcome);
+                return new MonthReport(state.Month, 0d, 0d, 0f, 0f, state.LastAnnualGrowth, 0f, state.Outcome, null);
 
             state.Policy.Sanitize(_config);
 
@@ -48,10 +52,11 @@ namespace PresidentSimulator.Simulation
             state.Approval = Mathf.Clamp(state.Approval + approvalDelta, 0f, MaxStat);
             state.Army = Mathf.Clamp(state.Army + armyDelta, 0f, MaxStat);
             state.LastAnnualGrowth = growth;
+            var completed = TechRules.Advance(state, _techs, _config);
             state.Month++;
             state.Outcome = EvaluateOutcome(state);
 
-            return new MonthReport(state.Month, gdpDelta, treasuryDelta, approvalDelta, armyDelta, growth, shock, state.Outcome);
+            return new MonthReport(state.Month, gdpDelta, treasuryDelta, approvalDelta, armyDelta, growth, shock, state.Outcome, completed != null ? completed.Title : null);
         }
 
         public int MonthsLeft(GameState state) => Math.Max(0, _config.TermLengthMonths - state.Month);
@@ -74,7 +79,7 @@ namespace PresidentSimulator.Simulation
             var investment = _config.InvestmentGrowthFactor * policy.EconomySpending;
             var taxDrag = _config.TaxGrowthDrag * Mathf.Max(0f, policy.TaxRate - _config.NeutralTaxRate);
             var trade = _config.TradeGrowthBonus * DiplomacyRules.TradeCount(state);
-            return _config.BaseAnnualGrowth + investment - taxDrag + trade;
+            return _config.BaseAnnualGrowth + investment - taxDrag + trade + TechRules.Effects(state, _techs).Growth;
         }
 
         private double MonthlyBudgetBalance(GameState state)
@@ -85,7 +90,10 @@ namespace PresidentSimulator.Simulation
 
         private double MonthlyDebtInterest(GameState state)
         {
-            return state.Treasury < 0d ? state.Treasury * _config.DebtAnnualInterest / MonthsPerYear : 0d;
+            if (state.Treasury >= 0d)
+                return 0d;
+
+            return state.Treasury * _config.DebtAnnualInterest * TechRules.Effects(state, _techs).InterestMultiplier / MonthsPerYear;
         }
 
         private float ApprovalTarget(GameState state, float annualGrowth)
@@ -96,7 +104,7 @@ namespace PresidentSimulator.Simulation
             var growth = _config.GrowthApprovalPerPoint * annualGrowth * Percent;
             var debt = _config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent;
             var insecurity = _config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, _config.SecureArmyLevel - state.Army);
-            var target = _config.BaseApproval + social - taxes + growth - debt - insecurity;
+            var target = _config.BaseApproval + social - taxes + growth - debt - insecurity + TechRules.Effects(state, _techs).Approval;
             return Mathf.Clamp(target, 0f, MaxStat);
         }
 
@@ -104,7 +112,7 @@ namespace PresidentSimulator.Simulation
         {
             var own = _config.ArmyPerDefensePoint * state.Policy.DefenseSpending * Percent;
             var allies = _config.SecurityArmyBonus * DiplomacyRules.SecurityCount(state);
-            return Mathf.Clamp(own + allies, 0f, MaxStat);
+            return Mathf.Clamp(own + allies + TechRules.Effects(state, _techs).Army, 0f, MaxStat);
         }
 
         private float RollShock(GameState state)
