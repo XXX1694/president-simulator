@@ -197,9 +197,9 @@ namespace PresidentSimulator.UI
         private void ConfirmExitToMenu()
         {
             _confirm.Show(
-                "Выйти в главное меню?",
-                "Партия сохранится, и вы сможете продолжить позже.",
-                "Сохранить и выйти",
+                "Выйти в меню?",
+                "Партия сохранится.",
+                "Выйти",
                 ExitToMenu);
         }
 

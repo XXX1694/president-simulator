@@ -54,7 +54,7 @@ namespace PresidentSimulator.UI
         {
             var player = _map.FindPlayableCountry();
             _globe.Focus(player.LabelPosition, _cameraDistance);
-            _version.text = "Версия " + Application.version + " · прототип";
+            _version.text = "v" + Application.version;
             RefreshContinue();
             FocusDefault();
         }
@@ -63,7 +63,7 @@ namespace PresidentSimulator.UI
         {
             var hasSave = _saves.TryLoad(out var state);
             _continue.interactable = hasSave;
-            _continueDetail.text = hasSave ? GameCalendar.Format(_balance.StartYear, state.Month) : "Сохранённой игры нет";
+            _continueDetail.text = hasSave ? GameCalendar.Format(_balance.StartYear, state.Month) : string.Empty;
         }
 
         private void FocusDefault()
@@ -82,8 +82,8 @@ namespace PresidentSimulator.UI
 
             _confirm.Show(
                 "Начать новый срок?",
-                "Текущая партия будет перезаписана.",
-                "Начать заново",
+                "Текущая партия будет стёрта.",
+                "Начать",
                 () => StartGame(LaunchMode.NewGame));
         }
 
