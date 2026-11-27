@@ -19,7 +19,7 @@ namespace PresidentSimulator.UI
 
         public void ShowReport(MonthReport report, string date)
         {
-            Show(date, $"GDP {Format.SignedMoney(report.GdpDelta)}   ·   Treasury {Format.SignedMoney(report.TreasuryDelta)}   ·   Approval {Format.SignedPoints(report.ApprovalDelta)}");
+            Show(date, $"ВВП {Format.SignedMoney(report.GdpDelta)}   ·   Казна {Format.SignedMoney(report.TreasuryDelta)}   ·   Рейтинг {Format.SignedPoints(report.ApprovalDelta)}");
         }
 
         public void Show(string title, string body)

@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fc4b7957490c4be2ba335ba03eb60c2, type: 3}
   m_Name: UiPalette
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.UiPalette
-  _background: {r: 0.055, g: 0.086, b: 0.133, a: 1}
-  _panel: {r: 0.055, g: 0.086, b: 0.133, a: 0.95}
-  _panelLight: {r: 0.106, g: 0.165, b: 0.255, a: 1}
-  _gold: {r: 0.831, g: 0.686, b: 0.216, a: 1}
-  _goldBright: {r: 0.941, g: 0.812, b: 0.384, a: 1}
-  _goldDim: {r: 0.561, g: 0.478, b: 0.208, a: 1}
-  _text: {r: 0.914, g: 0.894, b: 0.847, a: 1}
-  _textDim: {r: 0.663, g: 0.639, b: 0.573, a: 1}
+  _background: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  _panel: {r: 0.071, g: 0.129, b: 0.106, a: 0.94}
+  _panelLight: {r: 0.122, g: 0.212, b: 0.176, a: 1}
+  _gold: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _goldBright: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  _goldDim: {r: 0.553, g: 0.459, b: 0.282, a: 1}
+  _text: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  _textDim: {r: 0.663, g: 0.69, b: 0.639, a: 1}
   _positive: {r: 0.525, g: 0.753, b: 0.541, a: 1}
   _negative: {r: 0.878, g: 0.416, b: 0.373, a: 1}
   _warning: {r: 0.89, g: 0.698, b: 0.353, a: 1}

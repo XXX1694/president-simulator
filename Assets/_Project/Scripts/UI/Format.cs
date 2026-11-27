@@ -6,17 +6,17 @@ namespace PresidentSimulator.UI
     {
         private const double BillionsPerTrillion = 1000d;
         private const float Percent = 100f;
-        private static readonly CultureInfo Culture = CultureInfo.InvariantCulture;
+        private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("ru-RU");
 
         public static string Money(double billions)
         {
-            var sign = billions < 0d ? "-" : string.Empty;
+            var sign = billions < 0d ? "−" : string.Empty;
             return sign + Magnitude(System.Math.Abs(billions));
         }
 
         public static string SignedMoney(double billions)
         {
-            var sign = billions < 0d ? "-" : "+";
+            var sign = billions < 0d ? "−" : "+";
             return sign + Magnitude(System.Math.Abs(billions));
         }
 
@@ -25,20 +25,20 @@ namespace PresidentSimulator.UI
         public static string SignedPercentage(float fraction)
         {
             var value = fraction * Percent;
-            return (value >= 0f ? "+" : string.Empty) + value.ToString("0.0", Culture) + "%";
+            return (value >= 0f ? "+" : "−") + System.Math.Abs(value).ToString("0.0", Culture) + "%";
         }
 
         public static string Points(float value) => value.ToString("0", Culture);
 
-        public static string SignedPoints(float value) => (value >= 0f ? "+" : string.Empty) + value.ToString("0.0", Culture);
+        public static string SignedPoints(float value) => (value >= 0f ? "+" : "−") + System.Math.Abs(value).ToString("0.0", Culture);
 
-        public static string Millions(float value) => value.ToString("0.#", Culture) + "M";
+        public static string Millions(float value) => value.ToString("0.#", Culture) + " млн";
 
         private static string Magnitude(double billions)
         {
             return billions >= BillionsPerTrillion
-                ? "$" + (billions / BillionsPerTrillion).ToString("0.00", Culture) + "T"
-                : "$" + billions.ToString("0.0", Culture) + "B";
+                ? "$" + (billions / BillionsPerTrillion).ToString("0.00", Culture) + " трлн"
+                : "$" + billions.ToString("0.0", Culture) + " млрд";
         }
     }
 }

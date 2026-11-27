@@ -18,7 +18,7 @@ Unity 6.6 (URP) game project. Game design lives in `Docs/GDD.md`.
 - Small methods, early returns, no magic numbers/strings (use constants or ScriptableObject fields).
 - No comments in code. Never.
 - No `Find*` / `GetComponent` in `Update`; cache references.
-- UI: uGUI (Canvas) + TextMeshPro, so every panel, button and map country is a GameObject in the Hierarchy. Shared panels are prefabs in `Assets/_Project/UI/Prefabs`; colours come from `Data/UI/UiPalette.asset`.
+- UI: uGUI (Canvas) + TextMeshPro, so every panel, button and map country is a GameObject in the Hierarchy. The world is 3D (globe, country meshes, flag pins) with the 2D Canvas on top. Prefabs live in `Assets/_Project/Prefabs`; all player-facing text is Russian, sentence case, never all caps; colours come from `Data/UI/UiPalette.asset`.
 - Add EditMode tests (Unity Test Framework) for game rules (economy formulas, tech tree, diplomacy effects).
 - After any code change, check the Unity console for compile errors and warnings and fix them before finishing.
 

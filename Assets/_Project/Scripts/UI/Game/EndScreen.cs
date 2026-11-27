@@ -34,7 +34,7 @@ namespace PresidentSimulator.UI
         public void Show(GameState state, string date)
         {
             var victory = OutcomeTexts.IsVictory(state.Outcome);
-            _title.text = OutcomeTexts.Title(state.Outcome).ToUpperInvariant();
+            _title.text = OutcomeTexts.Title(state.Outcome);
             _title.color = victory ? _palette.Gold : _palette.Negative;
             _cardBorder.color = victory ? _palette.Gold : _palette.Negative;
             _description.text = OutcomeTexts.Description(state.Outcome);

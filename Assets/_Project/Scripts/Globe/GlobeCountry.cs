@@ -1,0 +1,97 @@
+using PresidentSimulator.World;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace PresidentSimulator.Globe
+{
+    public sealed class GlobeCountry : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+    {
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+        [SerializeField] private CountryDefinition _country;
+        [SerializeField] private MeshRenderer _surface;
+        [SerializeField] private LineRenderer _border;
+        [SerializeField] private bool _isPlayer;
+        [SerializeField, Range(0f, 1f)] private float _fillAlpha = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float _hoverAlpha = 0.65f;
+        [SerializeField, Range(0f, 1f)] private float _selectedAlpha = 0.75f;
+        [SerializeField] private Color _borderColor = new(0.1f, 0.12f, 0.1f, 0.9f);
+        [SerializeField] private Color _playerBorderColor = new(0.79f, 0.64f, 0.35f);
+        [SerializeField] private Color _selectedBorderColor = new(0.93f, 0.9f, 0.84f);
+        [SerializeField, Min(1f)] private float _liftScale = 1.006f;
+        [SerializeField, Min(0.01f)] private float _animationSpeed = 12f;
+
+        private GlobeView _globe;
+        private MaterialPropertyBlock _block;
+        private bool _hovered;
+        private bool _selected;
+        private float _lift;
+
+        public CountryDefinition Country => _country;
+
+        private void Awake()
+        {
+            _globe = GetComponentInParent<GlobeView>();
+            _block = new MaterialPropertyBlock();
+            Refresh();
+        }
+
+        private void Update()
+        {
+            var target = _hovered || _selected ? 1f : 0f;
+            if (Mathf.Approximately(_lift, target))
+                return;
+
+            _lift = Mathf.MoveTowards(_lift, target, Time.unscaledDeltaTime * _animationSpeed);
+            transform.localScale = Vector3.one * Mathf.Lerp(1f, _liftScale, _lift);
+        }
+
+        public void SetSelected(bool selected)
+        {
+            _selected = selected;
+            Refresh();
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (!IsInteractive)
+                return;
+
+            _hovered = true;
+            Refresh();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _hovered = false;
+            Refresh();
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (IsInteractive && !eventData.dragging && eventData.button == PointerEventData.InputButton.Left)
+                _globe.SelectFromGlobe(this);
+        }
+
+        private bool IsInteractive => _globe != null && _globe.Interactive;
+
+        private void Refresh()
+        {
+            if (_country == null || _surface == null || _block == null)
+                return;
+
+            var color = _country.MapColor;
+            color.a = _selected ? _selectedAlpha : _hovered ? _hoverAlpha : _fillAlpha;
+            _surface.GetPropertyBlock(_block);
+            _block.SetColor(BaseColorId, color);
+            _surface.SetPropertyBlock(_block);
+
+            if (_border == null)
+                return;
+
+            var border = _selected ? _selectedBorderColor : _isPlayer ? _playerBorderColor : _borderColor;
+            _border.startColor = border;
+            _border.endColor = border;
+        }
+    }
+}

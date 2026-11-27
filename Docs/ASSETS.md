@@ -11,3 +11,7 @@
 | Карта Центральной Азии (контуры стран) | своя, упрощённые координаты вручную | собственная | `Assets/_Project/Data/World` | 2026-11-27 |
 | TMP Essential Resources (шейдеры, настройки, LiberationSans) | пакет com.unity.ugui (Unity) | Unity Companion License | `Assets/TextMesh Pro` | 2026-11-27 |
 | RoundedPanel.png, RoundedBorder.png, Circle.png, Ring.png | свои, сгенерированы скриптом | собственные | Панели, кнопки, маркеры | 2026-11-27 |
+| Текстура Земли 2k_earth_daymap.jpg | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
+| HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
+| Флаги KZ, RU, CN, KG, UZ, TM (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
+| Границы стран (ne_50m_admin_0_countries, упрощены) | naturalearthdata.com | Public domain | `Data/World/*.asset` | 2026-11-27 |

@@ -1,0 +1,108 @@
+using System;
+using System.Collections.Generic;
+using PresidentSimulator.World;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace PresidentSimulator.Globe
+{
+    public sealed class GlobeView : MonoBehaviour, IDragHandler, IScrollHandler, IPointerClickHandler
+    {
+        private const float WheelZoomStep = 1.12f;
+        private const float MaxLatitude = 75f;
+
+        [SerializeField] private Camera _camera;
+        [SerializeField] private List<GlobeCountry> _countries = new();
+        [SerializeField] private bool _interactive = true;
+        [SerializeField, Min(1.1f)] private float _minDistance = 1.6f;
+        [SerializeField, Min(1.1f)] private float _maxDistance = 4.5f;
+        [SerializeField, Min(0f)] private float _dragDegreesPerPixel = 0.12f;
+        [SerializeField, Min(0.01f)] private float _smoothTime = 0.18f;
+        [SerializeField] private float _idleSpinDegreesPerSecond;
+        [SerializeField] private Vector2 _viewOffset = new(0f, -6f);
+        [SerializeField] private float _lateralOffset;
+
+        private Vector2 _focus;
+        private Vector2 _focusVelocity;
+        private Vector2 _currentFocus;
+        private float _distance = 3f;
+        private float _distanceVelocity;
+        private float _currentDistance = 3f;
+        private GlobeCountry _selected;
+
+        public event Action<CountryDefinition> CountrySelected;
+
+        public bool Interactive => _interactive;
+        public CountryDefinition Selected => _selected != null ? _selected.Country : null;
+
+        private void LateUpdate()
+        {
+            _focus.x += _idleSpinDegreesPerSecond * Time.unscaledDeltaTime;
+            _currentFocus = Vector2.SmoothDamp(_currentFocus, _focus, ref _focusVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            PlaceCamera(_currentFocus, _currentDistance);
+        }
+
+        public void Focus(Vector2 geo, float distance)
+        {
+            _focus = geo + _viewOffset;
+            _distance = Mathf.Clamp(distance, _minDistance, _maxDistance);
+            _currentFocus = _focus;
+            _currentDistance = _distance;
+            PlaceCamera(_currentFocus, _currentDistance);
+        }
+
+        public void Rotate(Vector2 screenDelta)
+        {
+            var scale = _dragDegreesPerPixel * (_distance - 1f);
+            _focus.x -= screenDelta.x * scale;
+            _focus.y = Mathf.Clamp(_focus.y - screenDelta.y * scale, -MaxLatitude, MaxLatitude);
+        }
+
+        public void ZoomBy(float factor) => _distance = Mathf.Clamp(1f + (_distance - 1f) / factor, _minDistance, _maxDistance);
+
+        public void Select(CountryDefinition country)
+        {
+            if (_selected != null)
+                _selected.SetSelected(false);
+
+            _selected = _countries.Find(item => item.Country == country);
+            if (_selected != null)
+                _selected.SetSelected(true);
+        }
+
+        public void SelectFromGlobe(GlobeCountry country)
+        {
+            Select(country.Country);
+            CountrySelected?.Invoke(country.Country);
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (_interactive)
+                Rotate(eventData.delta);
+        }
+
+        public void OnScroll(PointerEventData eventData)
+        {
+            if (_interactive)
+                ZoomBy(eventData.scrollDelta.y > 0f ? WheelZoomStep : 1f / WheelZoomStep);
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (!_interactive || eventData.dragging || eventData.button != PointerEventData.InputButton.Left)
+                return;
+
+            Select(null);
+            CountrySelected?.Invoke(null);
+        }
+
+        private void PlaceCamera(Vector2 focus, float distance)
+        {
+            var position = transform.TransformPoint(GlobeMath.ToSphere(focus, distance));
+            var rotation = Quaternion.LookRotation(transform.position - position, transform.up);
+            _camera.transform.SetPositionAndRotation(position - rotation * Vector3.right * _lateralOffset, rotation);
+        }
+    }
+}

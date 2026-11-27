@@ -3,7 +3,7 @@ using PresidentSimulator.Core;
 using PresidentSimulator.Save;
 using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
-using PresidentSimulator.UI.Map;
+using PresidentSimulator.Globe;
 using PresidentSimulator.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -17,7 +17,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private MapDefinition _map;
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private InputActionAsset _input;
-        [SerializeField] private MapView _mapView;
+        [SerializeField] private GlobeView _globe;
         [SerializeField] private TopBar _topBar;
         [SerializeField] private PolicyPanel _policy;
         [SerializeField] private CountryPanel _countryPanel;
@@ -29,9 +29,9 @@ namespace PresidentSimulator.UI
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
-        [SerializeField, Min(0f)] private float _keyboardPanSpeed = 900f;
+        [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
-        [SerializeField, Min(1f)] private float _startZoom = 1.1f;
+        [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
 
         private SaveSystem _saves;
         private TurnResolver _resolver;
@@ -58,7 +58,7 @@ namespace PresidentSimulator.UI
 
             _endTurn.onClick.AddListener(EndMonth);
             _menuButton.onClick.AddListener(_pause.Show);
-            _mapView.CountrySelected += OnCountrySelected;
+            _globe.CountrySelected += OnCountrySelected;
             _policy.PolicyChanged += RefreshForecast;
             _countryPanel.CloseRequested += CloseCountryPanel;
             _pause.SaveRequested += SaveManually;
@@ -93,11 +93,11 @@ namespace PresidentSimulator.UI
 
             var pan = _panAction.ReadValue<Vector2>();
             if (pan != Vector2.zero)
-                _mapView.Pan(-pan * (_keyboardPanSpeed * Time.unscaledDeltaTime));
+                _globe.Rotate(-pan * (_keyboardPanSpeed * Time.unscaledDeltaTime));
 
             var zoom = _zoomAction.ReadValue<float>();
             if (!Mathf.Approximately(zoom, 0f))
-                _mapView.ZoomBy(Mathf.Pow(_keyboardZoomPerSecond, zoom * Time.unscaledDeltaTime));
+                _globe.ZoomBy(Mathf.Pow(_keyboardZoomPerSecond, zoom * Time.unscaledDeltaTime));
         }
 
         public void EndMonth()
@@ -151,8 +151,8 @@ namespace PresidentSimulator.UI
         {
             _state = state;
             _player = _map.FindCountry(state.CountryId);
-            _mapView.Focus(_player.LabelPosition, _startZoom);
-            _mapView.Select(null);
+            _globe.Focus(_player.LabelPosition, _startDistance);
+            _globe.Select(null);
             _countryPanel.Hide();
             _policy.Bind(_state.Policy);
             RefreshAll();
@@ -163,8 +163,8 @@ namespace PresidentSimulator.UI
         {
             _topBar.Bind(_state, _player);
             RefreshForecast();
-            if (_countryPanel.IsOpen && _mapView.Selected != null)
-                ShowCountry(_mapView.Selected);
+            if (_countryPanel.IsOpen && _globe.Selected != null)
+                ShowCountry(_globe.Selected);
         }
 
         private void RefreshForecast() => _policy.ShowForecast(_resolver.Forecast(_state), _state);
@@ -185,21 +185,21 @@ namespace PresidentSimulator.UI
         private void CloseCountryPanel()
         {
             _countryPanel.Hide();
-            _mapView.Select(null);
+            _globe.Select(null);
         }
 
         private void SaveManually()
         {
             _saves.Save(_state);
-            _toast.Show("Game saved", GameCalendar.Format(_balance.StartYear, _state.Month));
+            _toast.Show("Игра сохранена", GameCalendar.Format(_balance.StartYear, _state.Month));
         }
 
         private void ConfirmExitToMenu()
         {
             _confirm.Show(
-                "Leave to main menu?",
-                "Your term will be saved and you can continue later.",
-                "Save and leave",
+                "Выйти в главное меню?",
+                "Партия сохранится, и вы сможете продолжить позже.",
+                "Сохранить и выйти",
                 ExitToMenu);
         }
 

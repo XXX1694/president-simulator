@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using PresidentSimulator.UI.Map;
+using PresidentSimulator.Globe;
 using UnityEngine;
 
 namespace PresidentSimulator.Tests

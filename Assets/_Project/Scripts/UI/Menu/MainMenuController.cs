@@ -1,7 +1,7 @@
 using PresidentSimulator.Core;
 using PresidentSimulator.Save;
 using PresidentSimulator.Simulation;
-using PresidentSimulator.UI.Map;
+using PresidentSimulator.Globe;
 using PresidentSimulator.World;
 using TMPro;
 using UnityEngine;
@@ -16,7 +16,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private MapDefinition _map;
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private InputActionAsset _input;
-        [SerializeField] private MapView _mapView;
+        [SerializeField] private GlobeView _globe;
         [SerializeField] private Button _newGame;
         [SerializeField] private Button _continue;
         [SerializeField] private Button _settingsButton;
@@ -26,7 +26,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private SettingsPanel _settings;
         [SerializeField] private ConfirmDialog _confirm;
         [SerializeField] private ScreenFader _fader;
-        [SerializeField, Min(1f)] private float _backgroundZoom = 1f;
+        [SerializeField, Min(1.1f)] private float _cameraDistance = 4.2f;
 
         private SaveSystem _saves;
         private InputAction _menuAction;
@@ -53,8 +53,8 @@ namespace PresidentSimulator.UI
         private void Start()
         {
             var player = _map.FindPlayableCountry();
-            _mapView.Focus(player.LabelPosition, _backgroundZoom);
-            _version.text = "v" + Application.version + " · prototype";
+            _globe.Focus(player.LabelPosition, _cameraDistance);
+            _version.text = "Версия " + Application.version + " · прототип";
             RefreshContinue();
             FocusDefault();
         }
@@ -63,7 +63,7 @@ namespace PresidentSimulator.UI
         {
             var hasSave = _saves.TryLoad(out var state);
             _continue.interactable = hasSave;
-            _continueDetail.text = hasSave ? GameCalendar.Format(_balance.StartYear, state.Month) : "No saved term";
+            _continueDetail.text = hasSave ? GameCalendar.Format(_balance.StartYear, state.Month) : "Сохранённой игры нет";
         }
 
         private void FocusDefault()
@@ -81,9 +81,9 @@ namespace PresidentSimulator.UI
             }
 
             _confirm.Show(
-                "Start a new term?",
-                "Your current campaign will be overwritten.",
-                "Start new term",
+                "Начать новый срок?",
+                "Текущая партия будет перезаписана.",
+                "Начать заново",
                 () => StartGame(LaunchMode.NewGame));
         }
 

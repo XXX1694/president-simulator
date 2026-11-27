@@ -6,14 +6,14 @@ namespace PresidentSimulator.UI
     public sealed class UiPalette : ScriptableObject
     {
         [Header("Base")]
-        [SerializeField] private Color _background = new(0.055f, 0.086f, 0.133f);
-        [SerializeField] private Color _panel = new(0.055f, 0.086f, 0.133f, 0.95f);
-        [SerializeField] private Color _panelLight = new(0.106f, 0.165f, 0.255f);
-        [SerializeField] private Color _gold = new(0.831f, 0.686f, 0.216f);
-        [SerializeField] private Color _goldBright = new(0.941f, 0.812f, 0.384f);
-        [SerializeField] private Color _goldDim = new(0.561f, 0.478f, 0.208f);
-        [SerializeField] private Color _text = new(0.914f, 0.894f, 0.847f);
-        [SerializeField] private Color _textDim = new(0.663f, 0.639f, 0.573f);
+        [SerializeField] private Color _background = new(0.059f, 0.106f, 0.086f);
+        [SerializeField] private Color _panel = new(0.071f, 0.129f, 0.106f, 0.94f);
+        [SerializeField] private Color _panelLight = new(0.122f, 0.212f, 0.176f);
+        [SerializeField] private Color _gold = new(0.788f, 0.643f, 0.38f);
+        [SerializeField] private Color _goldBright = new(0.894f, 0.773f, 0.553f);
+        [SerializeField] private Color _goldDim = new(0.553f, 0.459f, 0.282f);
+        [SerializeField] private Color _text = new(0.929f, 0.902f, 0.839f);
+        [SerializeField] private Color _textDim = new(0.663f, 0.69f, 0.639f);
         [SerializeField] private Color _positive = new(0.525f, 0.753f, 0.541f);
         [SerializeField] private Color _negative = new(0.878f, 0.416f, 0.373f);
         [SerializeField] private Color _warning = new(0.89f, 0.698f, 0.353f);

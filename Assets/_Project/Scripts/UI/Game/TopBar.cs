@@ -35,8 +35,8 @@ namespace PresidentSimulator.UI
             _army.text = Format.Points(state.Army);
 
             var month = Mathf.Min(state.Month, _balance.TermLengthMonths - 1);
-            _date.text = GameCalendar.Format(_balance.StartYear, month).ToUpperInvariant();
-            _term.text = $"Term · month {month + 1} of {_balance.TermLengthMonths}";
+            _date.text = GameCalendar.Format(_balance.StartYear, month);
+            _term.text = $"Срок: месяц {month + 1} из {_balance.TermLengthMonths}";
             _termFill.fillAmount = (float)state.Month / _balance.TermLengthMonths;
         }
 

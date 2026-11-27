@@ -12,7 +12,7 @@ namespace PresidentSimulator.UI
         private const float RelationOffset = 100f;
 
         [SerializeField] private UiPalette _palette;
-        [SerializeField] private Image _swatch;
+        [SerializeField] private Image _flag;
         [SerializeField] private TMP_Text _name;
         [SerializeField] private TMP_Text _initial;
         [SerializeField] private TMP_Text _leader;
@@ -34,7 +34,7 @@ namespace PresidentSimulator.UI
 
         public void Show(CountryDefinition country, bool isPlayer)
         {
-            _swatch.color = country.MapColor;
+            _flag.sprite = country.Flag;
             _name.text = country.DisplayName;
             _leader.text = country.LeaderName;
             _initial.text = string.IsNullOrEmpty(country.LeaderName) ? string.Empty : country.LeaderName.Substring(0, 1);

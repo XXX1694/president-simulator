@@ -59,9 +59,9 @@ namespace PresidentSimulator.UI
 
         public void ShowForecast(Forecast forecast, GameState state)
         {
-            _forecastBalance.text = Format.SignedMoney(forecast.MonthlyBalance) + " / month";
+            _forecastBalance.text = Format.SignedMoney(forecast.MonthlyBalance) + " в месяц";
             _forecastBalance.color = _palette.Tone((float)forecast.MonthlyBalance, _palette.Text);
-            _forecastGrowth.text = Format.SignedPercentage(forecast.AnnualGrowth) + " / year";
+            _forecastGrowth.text = Format.SignedPercentage(forecast.AnnualGrowth) + " в год";
             _forecastGrowth.color = _palette.Tone(forecast.AnnualGrowth, _palette.Text);
             _forecastApproval.text = $"{Format.Points(state.Approval)}% → {Format.Points(forecast.ApprovalTarget)}%";
             _forecastApproval.color = Trend(forecast.ApprovalTarget - state.Approval);
