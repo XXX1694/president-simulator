@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Diplomacy;
 using UnityEngine;
 
 namespace PresidentSimulator.Simulation
@@ -19,12 +20,12 @@ namespace PresidentSimulator.Simulation
 
         public Forecast Forecast(GameState state)
         {
-            var growth = ExpectedAnnualGrowth(state.Policy);
+            var growth = ExpectedAnnualGrowth(state);
             return new Forecast(
                 MonthlyBudgetBalance(state),
                 growth,
                 ApprovalTarget(state, growth),
-                ArmyTarget(state.Policy));
+                ArmyTarget(state));
         }
 
         public MonthReport Advance(GameState state)
@@ -35,12 +36,12 @@ namespace PresidentSimulator.Simulation
             state.Policy.Sanitize(_config);
 
             var shock = RollShock(state);
-            var growth = ExpectedAnnualGrowth(state.Policy) + shock;
+            var growth = ExpectedAnnualGrowth(state) + shock;
             var treasuryDelta = MonthlyBudgetBalance(state) + MonthlyDebtInterest(state);
             var gdpDelta = state.Gdp * growth / MonthsPerYear;
             var approvalTarget = ApprovalTarget(state, growth);
             var approvalDelta = (approvalTarget - state.Approval) * _config.ApprovalInertia;
-            var armyDelta = (ArmyTarget(state.Policy) - state.Army) * _config.ArmyInertia;
+            var armyDelta = (ArmyTarget(state) - state.Army) * _config.ArmyInertia;
 
             state.Treasury += treasuryDelta;
             state.Gdp += gdpDelta;
@@ -67,11 +68,13 @@ namespace PresidentSimulator.Simulation
             return state.Approval >= _config.ReelectionApproval ? GameOutcome.Reelected : GameOutcome.LostElection;
         }
 
-        private float ExpectedAnnualGrowth(Policy policy)
+        private float ExpectedAnnualGrowth(GameState state)
         {
+            var policy = state.Policy;
             var investment = _config.InvestmentGrowthFactor * policy.EconomySpending;
             var taxDrag = _config.TaxGrowthDrag * Mathf.Max(0f, policy.TaxRate - _config.NeutralTaxRate);
-            return _config.BaseAnnualGrowth + investment - taxDrag;
+            var trade = _config.TradeGrowthBonus * DiplomacyRules.TradeCount(state);
+            return _config.BaseAnnualGrowth + investment - taxDrag + trade;
         }
 
         private double MonthlyBudgetBalance(GameState state)
@@ -97,9 +100,11 @@ namespace PresidentSimulator.Simulation
             return Mathf.Clamp(target, 0f, MaxStat);
         }
 
-        private float ArmyTarget(Policy policy)
+        private float ArmyTarget(GameState state)
         {
-            return Mathf.Clamp(_config.ArmyPerDefensePoint * policy.DefenseSpending * Percent, 0f, MaxStat);
+            var own = _config.ArmyPerDefensePoint * state.Policy.DefenseSpending * Percent;
+            var allies = _config.SecurityArmyBonus * DiplomacyRules.SecurityCount(state);
+            return Mathf.Clamp(own + allies, 0f, MaxStat);
         }
 
         private float RollShock(GameState state)

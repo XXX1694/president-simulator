@@ -14,6 +14,7 @@ namespace PresidentSimulator.World
         [SerializeField] private Sprite _flag;
 
         [Header("Leader")]
+        [SerializeField] private Sprite _portrait;
         [SerializeField] private string _leaderName;
         [SerializeField] private string _leaderTitle;
         [SerializeField, TextArea] private string _character;
@@ -38,6 +39,7 @@ namespace PresidentSimulator.World
         public float PopulationMillions => _populationMillions;
         public bool IsPlayable => _isPlayable;
         public Sprite Flag => _flag;
+        public Sprite Portrait => _portrait;
         public string LeaderName => _leaderName;
         public string LeaderTitle => _leaderTitle;
         public string Character => _character;

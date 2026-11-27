@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using PresidentSimulator.Diplomacy;
 using UnityEngine;
 
 namespace PresidentSimulator.Simulation
@@ -16,6 +18,8 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public float LastAnnualGrowth { get; set; }
         [field: SerializeField] public Policy Policy { get; set; } = new();
         [field: SerializeField] public GameOutcome Outcome { get; set; }
+        [field: SerializeField] public List<RelationState> Relations { get; set; } = new();
+        [field: SerializeField] public string PendingEventId { get; set; }
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
         public double DebtRatio => Gdp <= 0d ? 0d : Math.Max(0d, -Treasury) / Gdp;

@@ -1,5 +1,7 @@
 using System;
 using PresidentSimulator.Core;
+using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Events;
 using PresidentSimulator.Save;
 using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
@@ -26,6 +28,9 @@ namespace PresidentSimulator.UI
         [SerializeField] private SettingsPanel _settings;
         [SerializeField] private ConfirmDialog _confirm;
         [SerializeField] private EndScreen _end;
+        [SerializeField] private NegotiationScreen _negotiation;
+        [SerializeField] private EventPopup _eventPopup;
+        [SerializeField] private EventDefinition[] _events = Array.Empty<EventDefinition>();
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
@@ -45,7 +50,7 @@ namespace PresidentSimulator.UI
 
         public GameState State => _state;
 
-        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen;
+        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen;
 
         private void Awake()
         {
@@ -61,6 +66,10 @@ namespace PresidentSimulator.UI
             _globe.CountrySelected += OnCountrySelected;
             _policy.PolicyChanged += RefreshForecast;
             _countryPanel.CloseRequested += CloseCountryPanel;
+            _countryPanel.TalksRequested += OpenTalks;
+            _negotiation.Changed += OnDiplomacyChanged;
+            _negotiation.Closed += OnModalClosed;
+            _eventPopup.Chosen += OnEventChosen;
             _pause.SaveRequested += SaveManually;
             _pause.SettingsRequested += _settings.Show;
             _pause.MainMenuRequested += ConfirmExitToMenu;
@@ -102,7 +111,7 @@ namespace PresidentSimulator.UI
 
         public void EndMonth()
         {
-            if (_state == null || _state.IsOver)
+            if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId))
                 return;
 
             var report = _resolver.Advance(_state);
@@ -115,12 +124,14 @@ namespace PresidentSimulator.UI
                 return;
             }
 
-            if (SettingsService.Current.Autosave)
-                _saves.Save(_state);
+            if (EventRules.IsEventMonth(_state, _balance))
+                _state.PendingEventId = EventRules.Pick(_state, _events)?.Id;
 
+            Autosave();
             RefreshAll();
             _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
             ClearSelection();
+            ShowPendingEvent();
         }
 
         private void BeginSession()
@@ -140,7 +151,7 @@ namespace PresidentSimulator.UI
 
         private void StartNewTerm()
         {
-            var state = NewGameFactory.Create(_map.FindPlayableCountry(), _balance, Environment.TickCount);
+            var state = NewGameFactory.Create(_map.FindPlayableCountry(), _map.Countries, _balance, Environment.TickCount);
             _saves.Save(state);
             _end.Hide();
             OnModalClosed();
@@ -157,6 +168,47 @@ namespace PresidentSimulator.UI
             _policy.Bind(_state.Policy);
             RefreshAll();
             ClearSelection();
+            ShowPendingEvent();
+        }
+
+        private void Autosave()
+        {
+            if (SettingsService.Current.Autosave)
+                _saves.Save(_state);
+        }
+
+        private void ShowPendingEvent()
+        {
+            var pending = EventRules.Find(_events, _state.PendingEventId);
+            if (pending != null)
+                _eventPopup.Show(pending, CountryName);
+        }
+
+        private void OnEventChosen(EventChoice choice)
+        {
+            EventRules.Apply(_state, choice);
+            Autosave();
+            RefreshAll();
+            OnModalClosed();
+        }
+
+        private string CountryName(string id)
+        {
+            var country = _map.FindCountry(id);
+            return country != null ? country.DisplayName : id;
+        }
+
+        private void OpenTalks()
+        {
+            var country = _globe.Selected;
+            if (country != null && country != _player)
+                _negotiation.Show(country, _state);
+        }
+
+        private void OnDiplomacyChanged()
+        {
+            Autosave();
+            RefreshAll();
         }
 
         private void RefreshAll()
@@ -180,7 +232,11 @@ namespace PresidentSimulator.UI
             ShowCountry(country);
         }
 
-        private void ShowCountry(CountryDefinition country) => _countryPanel.Show(country, country == _player);
+        private void ShowCountry(CountryDefinition country)
+        {
+            var relation = DiplomacyRules.Find(_state, country.Id);
+            _countryPanel.Show(country, country == _player, relation?.Value ?? 0);
+        }
 
         private void CloseCountryPanel()
         {
@@ -231,8 +287,14 @@ namespace PresidentSimulator.UI
 
         private void OnMenuAction(InputAction.CallbackContext context)
         {
-            if (_end.IsOpen)
+            if (_end.IsOpen || _eventPopup.IsOpen)
                 return;
+
+            if (_negotiation.IsOpen)
+            {
+                _negotiation.Hide();
+                return;
+            }
 
             if (_confirm.IsOpen)
             {

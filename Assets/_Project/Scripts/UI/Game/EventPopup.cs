@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using PresidentSimulator.Events;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PresidentSimulator.UI
+{
+    public sealed class EventPopup : MonoBehaviour
+    {
+        [SerializeField] private ModalWindow _window;
+        [SerializeField] private TMP_Text _title;
+        [SerializeField] private TMP_Text _text;
+        [SerializeField] private Button[] _choices = Array.Empty<Button>();
+        [SerializeField] private TMP_Text[] _labels = Array.Empty<TMP_Text>();
+
+        private EventDefinition _current;
+
+        public event Action<EventChoice> Chosen;
+
+        public bool IsOpen => _window.IsOpen;
+
+        private void Awake()
+        {
+            for (var i = 0; i < _choices.Length; i++)
+            {
+                var index = i;
+                _choices[i].onClick.AddListener(() => Choose(index));
+            }
+        }
+
+        public void Show(EventDefinition definition, Func<string, string> countryName)
+        {
+            _current = definition;
+            _title.text = definition.Title;
+            _text.text = definition.Text;
+            for (var i = 0; i < _choices.Length; i++)
+            {
+                var available = i < definition.Choices.Count;
+                _choices[i].gameObject.SetActive(available);
+                if (available)
+                    _labels[i].text = Describe(definition.Choices[i], countryName);
+            }
+
+            _window.Show();
+        }
+
+        private void Choose(int index)
+        {
+            if (_current == null || index >= _current.Choices.Count)
+                return;
+
+            var choice = _current.Choices[index];
+            _current = null;
+            _window.Hide();
+            Chosen?.Invoke(choice);
+        }
+
+        private static string Describe(EventChoice choice, Func<string, string> countryName)
+        {
+            var effects = new List<string>();
+            if (choice.TreasuryBillions != 0d)
+                effects.Add("казна " + Format.SignedMoney(choice.TreasuryBillions));
+            if (choice.Approval != 0f)
+                effects.Add("рейтинг " + Format.SignedInt(Mathf.RoundToInt(choice.Approval)));
+            if (choice.Army != 0f)
+                effects.Add("армия " + Format.SignedInt(Mathf.RoundToInt(choice.Army)));
+            if (choice.GdpPercent != 0f)
+                effects.Add("ВВП " + Format.SignedPoints(choice.GdpPercent) + "%");
+            if (choice.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
+                effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(choice.Relation));
+
+            return $"{choice.Label}\n<size=70%><alpha=#AA>{string.Join(" · ", effects)}";
+        }
+    }
+}

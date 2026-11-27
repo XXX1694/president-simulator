@@ -15,3 +15,4 @@
 | HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
 | Флаги KZ, RU, CN, KG, UZ, TM (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
 | Границы стран (ne_50m_admin_0_countries, упрощены) | naturalearthdata.com | Public domain | `Data/World/*.asset` | 2026-11-27 |
+| Портреты лидеров RUS, CHN, KGZ, UZB, TKM (512 px) | сгенерированы в Higgsfield Soul 2.0, вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом в Steam сверить условия коммерческого использования | `Art/Portraits` | 2026-11-27 |

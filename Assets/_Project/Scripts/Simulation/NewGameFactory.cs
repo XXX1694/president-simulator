@@ -1,10 +1,12 @@
+using System.Collections.Generic;
+using PresidentSimulator.Diplomacy;
 using PresidentSimulator.World;
 
 namespace PresidentSimulator.Simulation
 {
     public static class NewGameFactory
     {
-        public static GameState Create(CountryDefinition country, BalanceConfig config, int seed)
+        public static GameState Create(CountryDefinition country, IEnumerable<CountryDefinition> world, BalanceConfig config, int seed)
         {
             var state = new GameState
             {
@@ -24,6 +26,12 @@ namespace PresidentSimulator.Simulation
                 Outcome = GameOutcome.InProgress
             };
             state.Policy.Sanitize(config);
+            foreach (var other in world)
+            {
+                if (other != null && other != country)
+                    state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.InitialRelation });
+            }
+
             return state;
         }
     }

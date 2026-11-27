@@ -14,6 +14,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private UiPalette _palette;
         [SerializeField] private Image _flag;
         [SerializeField] private TMP_Text _name;
+        [SerializeField] private Image _portrait;
         [SerializeField] private TMP_Text _initial;
         [SerializeField] private TMP_Text _leader;
         [SerializeField] private TMP_Text _leaderTitle;
@@ -24,19 +25,28 @@ namespace PresidentSimulator.UI
         [SerializeField] private GameObject _relationBlock;
         [SerializeField] private TMP_Text _relationValue;
         [SerializeField] private Image _relationFill;
+        [SerializeField] private Button _talks;
         [SerializeField] private Button _close;
 
         public event Action CloseRequested;
+        public event Action TalksRequested;
 
         public bool IsOpen => gameObject.activeSelf;
 
-        private void Awake() => _close.onClick.AddListener(() => CloseRequested?.Invoke());
+        private void Awake()
+        {
+            _close.onClick.AddListener(() => CloseRequested?.Invoke());
+            _talks.onClick.AddListener(() => TalksRequested?.Invoke());
+        }
 
-        public void Show(CountryDefinition country, bool isPlayer)
+        public void Show(CountryDefinition country, bool isPlayer, int relation)
         {
             _flag.sprite = country.Flag;
             _name.text = country.DisplayName;
             _leader.text = country.LeaderName;
+            _portrait.sprite = country.Portrait;
+            _portrait.enabled = country.Portrait != null;
+            _initial.enabled = country.Portrait == null;
             _initial.text = string.IsNullOrEmpty(country.LeaderName) ? string.Empty : country.LeaderName.Substring(0, 1);
             _leaderTitle.text = country.LeaderTitle;
             _capital.text = country.Capital;
@@ -44,9 +54,8 @@ namespace PresidentSimulator.UI
             _character.text = country.Character;
             _focus.text = country.Focus;
 
-            var relation = country.InitialRelation;
             _relationBlock.SetActive(!isPlayer);
-            _relationValue.text = (relation > 0 ? "+" : string.Empty) + relation;
+            _relationValue.text = Format.SignedInt(relation);
             _relationFill.fillAmount = (relation + RelationOffset) / RelationRange;
             _relationFill.color = relation < 0 ? _palette.Negative : _palette.Positive;
             gameObject.SetActive(true);

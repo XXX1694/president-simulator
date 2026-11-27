@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4c3d0a6e5f4b9da0f1e2d3c4b5a654, type: 3}
+  m_Name: WaterDispute
+  m_EditorClassIdentifier: 
+  _id: WaterDispute
+  _title: 'Спор о воде'
+  _text: 'Узбекистан требует больше стока.'
+  _choices:
+  - _label: 'Договориться'
+    _treasuryBillions: -1
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: UZB
+    _relation: 8
+  - _label: 'Настоять на своём'
+    _treasuryBillions: 0
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0.3
+    _relationCountryId: UZB
+    _relation: -10

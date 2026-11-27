@@ -40,11 +40,35 @@ namespace PresidentSimulator.Simulation
         [SerializeField] private float _armyPerDefensePoint = 8f;
         [SerializeField, Range(0f, 1f)] private float _armyInertia = 0.15f;
 
+        [Header("Diplomacy")]
+        [SerializeField] private float _tradeGrowthBonus = 0.004f;
+        [SerializeField] private float _securityArmyBonus = 8f;
+        [SerializeField, Range(-100, 100)] private int _tradeRelationRequired = 30;
+        [SerializeField, Range(-100, 100)] private int _securityRelationRequired = 50;
+        [SerializeField, Min(0)] private int _treatyRelationGain = 5;
+        [SerializeField, Min(0f)] private double _aidCostBillions = 2d;
+        [SerializeField, Min(0)] private int _aidRelationGain = 10;
+        [SerializeField, Min(0f)] private float _pressureApprovalGain = 3f;
+        [SerializeField, Min(0)] private int _pressureRelationLoss = 15;
+
+        [Header("Events")]
+        [SerializeField, Min(1)] private int _eventIntervalMonths = 3;
+
         [Header("Game over")]
         [SerializeField, Range(0f, 1f)] private float _bankruptcyDebtRatio = 0.6f;
         [SerializeField, Range(0f, 100f)] private float _oustedApproval = 20f;
         [SerializeField, Range(0f, 100f)] private float _reelectionApproval = 50f;
 
+        public float TradeGrowthBonus => _tradeGrowthBonus;
+        public float SecurityArmyBonus => _securityArmyBonus;
+        public int TradeRelationRequired => _tradeRelationRequired;
+        public int SecurityRelationRequired => _securityRelationRequired;
+        public int TreatyRelationGain => _treatyRelationGain;
+        public double AidCostBillions => _aidCostBillions;
+        public int AidRelationGain => _aidRelationGain;
+        public float PressureApprovalGain => _pressureApprovalGain;
+        public int PressureRelationLoss => _pressureRelationLoss;
+        public int EventIntervalMonths => _eventIntervalMonths;
         public int TermLengthMonths => _termLengthMonths;
         public int StartYear => _startYear;
         public float DefaultTaxRate => _defaultTaxRate;

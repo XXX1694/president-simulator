@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4c3d0a6e5f4b9da0f1e2d3c4b5a654, type: 3}
+  m_Name: GasDeal
+  m_EditorClassIdentifier: 
+  _id: GasDeal
+  _title: 'Газовый контракт'
+  _text: 'Туркменистан предлагает дешёвый газ.'
+  _choices:
+  - _label: 'Подписать'
+    _treasuryBillions: -1
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0.5
+    _relationCountryId: TKM
+    _relation: 8
+  - _label: 'Отказаться'
+    _treasuryBillions: 0
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: TKM
+    _relation: -6
