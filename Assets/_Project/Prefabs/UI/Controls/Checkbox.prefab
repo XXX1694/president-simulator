@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.15, g: 0.26, b: 0.215, a: 1}
+  m_Color: {r: 0.13, g: 0.18, b: 0.25, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -256,10 +256,10 @@ MonoBehaviour:
   _thumb: {fileID: 7394069223591249558}
   _thumbGraphic: {fileID: 8282110549524325847}
   _glow: {fileID: 738748653131288892}
-  _trackOff: {r: 0.15, g: 0.26, b: 0.215, a: 1}
-  _trackOn: {r: 0.2, g: 0.33, b: 0.27, a: 1}
-  _thumbOff: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _thumbOn: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  _trackOff: {r: 0.13, g: 0.18, b: 0.25, a: 1}
+  _trackOn: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+  _thumbOff: {r: 1, g: 1, b: 1, a: 1}
+  _thumbOn: {r: 1, g: 1, b: 1, a: 1}
   _travel: 0
   _offScale: 0
   _duration: 0.18
@@ -361,7 +361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.894, g: 0.773, b: 0.553, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -475,7 +475,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 1}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

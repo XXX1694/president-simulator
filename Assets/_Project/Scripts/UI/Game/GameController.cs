@@ -45,6 +45,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
+        [SerializeField] private DiplomacyOverview _diplomacy;
+        [SerializeField] private SeasonWidget _season;
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
@@ -75,6 +77,7 @@ namespace PresidentSimulator.UI
             _endTurn.onClick.AddListener(EndMonth);
             _menuButton.onClick.AddListener(_pause.Show);
             _globe.CountrySelected += OnCountrySelected;
+            _diplomacy.Picked += OnNeighborPicked;
             _policy.PolicyChanged += RefreshForecast;
             _countryPanel.CloseRequested += CloseCountryPanel;
             _countryPanel.TalksRequested += OpenTalks;
@@ -254,6 +257,9 @@ namespace PresidentSimulator.UI
         private void RefreshAll()
         {
             _topBar.Bind(_state, _player);
+            var month = Mathf.Min(_state.Month, _balance.TermLengthMonths - 1);
+            _season.Bind(month, GameCalendar.Format(_balance.StartYear, month));
+            _diplomacy.Bind(_state, _map);
             RefreshForecast();
             if (_countryPanel.IsOpen && _globe.Selected != null)
                 ShowCountry(_globe.Selected);
@@ -294,6 +300,13 @@ namespace PresidentSimulator.UI
 
             AudioDirector.Play(SoundId.Select);
             ShowCountry(country);
+        }
+
+        private void OnNeighborPicked(CountryDefinition country)
+        {
+            _globe.Select(country);
+            _globe.FlyTo(country.LabelPosition);
+            OnCountrySelected(country);
         }
 
         private void ShowCountry(CountryDefinition country)

@@ -290,7 +290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 1}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -382,7 +382,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -623,7 +623,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1022,7 +1022,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1167,7 +1167,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1302,7 +1302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1400,7 +1400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1634,11 +1634,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_DisabledColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.5}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_DisabledColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
   m_SpriteState:
@@ -1785,7 +1785,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_fontColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2083,7 +2083,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 1}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2181,7 +2181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 1}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2273,7 +2273,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2401,10 +2401,10 @@ MonoBehaviour:
   _accent: {fileID: 1316012413}
   _label: {fileID: 495570830}
   _icon: {fileID: 461281614}
-  _labelNormal: {r: 0.929, g: 0.902, b: 0.839, a: 1}
-  _labelActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _iconNormal: {r: 0.553, g: 0.459, b: 0.282, a: 1}
-  _iconActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  _labelNormal: {r: 0.95, g: 0.96, b: 0.98, a: 1}
+  _labelActive: {r: 1, g: 1, b: 1, a: 1}
+  _iconNormal: {r: 0.39, g: 0.45, b: 0.53, a: 1}
+  _iconActive: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &500597402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2491,9 +2491,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0, g: 0, b: 0, a: 0}
-    m_HighlightedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
+    m_HighlightedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
     m_DisabledColor: {r: 0, g: 0, b: 0, a: 0}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2603,10 +2603,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2812,10 +2812,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2940,7 +2940,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3121,11 +3121,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_DisabledColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.5}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_DisabledColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
   m_SpriteState:
@@ -3368,7 +3368,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3524,7 +3524,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3794,7 +3794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3877,10 +3877,10 @@ MonoBehaviour:
   _accent: {fileID: 1603568003}
   _label: {fileID: 2109824335}
   _icon: {fileID: 471451280}
-  _labelNormal: {r: 0.929, g: 0.902, b: 0.839, a: 1}
-  _labelActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _iconNormal: {r: 0.553, g: 0.459, b: 0.282, a: 1}
-  _iconActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  _labelNormal: {r: 0.95, g: 0.96, b: 0.98, a: 1}
+  _labelActive: {r: 1, g: 1, b: 1, a: 1}
+  _iconNormal: {r: 0.39, g: 0.45, b: 0.53, a: 1}
+  _iconActive: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &684229645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3967,9 +3967,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0, g: 0, b: 0, a: 0}
-    m_HighlightedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
+    m_HighlightedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
     m_DisabledColor: {r: 0, g: 0, b: 0, a: 0}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -4056,7 +4056,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_fontColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4193,7 +4193,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4336,7 +4336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4570,11 +4570,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_DisabledColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.5}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_DisabledColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
   m_SpriteState:
@@ -4698,7 +4698,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4899,7 +4899,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5175,10 +5175,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -5309,7 +5309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5594,7 +5594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 0.04}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 0.04}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5692,7 +5692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6077,7 +6077,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6285,7 +6285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 0.85}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 0.85}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6377,7 +6377,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6497,7 +6497,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_Color: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6612,10 +6612,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -6746,7 +6746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 1}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6895,7 +6895,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7032,7 +7032,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7169,7 +7169,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_fontColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7517,7 +7517,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7889,7 +7889,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8156,7 +8156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8387,10 +8387,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -8515,7 +8515,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8741,10 +8741,10 @@ MonoBehaviour:
   _accent: {fileID: 724645636}
   _label: {fileID: 705444194}
   _icon: {fileID: 32589070}
-  _labelNormal: {r: 0.929, g: 0.902, b: 0.839, a: 1}
-  _labelActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _iconNormal: {r: 0.553, g: 0.459, b: 0.282, a: 1}
-  _iconActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  _labelNormal: {r: 0.95, g: 0.96, b: 0.98, a: 1}
+  _labelActive: {r: 1, g: 1, b: 1, a: 1}
+  _iconNormal: {r: 0.39, g: 0.45, b: 0.53, a: 1}
+  _iconActive: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1614662721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8831,9 +8831,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0, g: 0, b: 0, a: 0}
-    m_HighlightedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
+    m_HighlightedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
     m_DisabledColor: {r: 0, g: 0, b: 0, a: 0}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -9079,7 +9079,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9319,11 +9319,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.122, g: 0.212, b: 0.176, a: 1}
-    m_HighlightedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.2098, g: 0.2908, b: 0.2584, a: 1}
-    m_DisabledColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.5}
+    m_NormalColor: {r: 0.11, g: 0.153, b: 0.208, a: 1}
+    m_HighlightedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.16, g: 0.22, b: 0.3, a: 1}
+    m_DisabledColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
   m_SpriteState:
@@ -9447,7 +9447,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9575,10 +9575,10 @@ MonoBehaviour:
   _accent: {fileID: 381528423}
   _label: {fileID: 1587932655}
   _icon: {fileID: 1229113169}
-  _labelNormal: {r: 0.929, g: 0.902, b: 0.839, a: 1}
-  _labelActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _iconNormal: {r: 0.553, g: 0.459, b: 0.282, a: 1}
-  _iconActive: {r: 0.894, g: 0.773, b: 0.553, a: 1}
+  _labelNormal: {r: 0.95, g: 0.96, b: 0.98, a: 1}
+  _labelActive: {r: 1, g: 1, b: 1, a: 1}
+  _iconNormal: {r: 0.39, g: 0.45, b: 0.53, a: 1}
+  _iconActive: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1736897758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9665,9 +9665,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0, g: 0, b: 0, a: 0}
-    m_HighlightedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
-    m_PressedColor: {r: 0.059, g: 0.106, b: 0.086, a: 1}
-    m_SelectedColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.8}
+    m_HighlightedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
+    m_PressedColor: {r: 0.059, g: 0.082, b: 0.118, a: 1}
+    m_SelectedColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.8}
     m_DisabledColor: {r: 0, g: 0, b: 0, a: 0}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -9818,7 +9818,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9998,11 +9998,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
-    m_HighlightedColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-    m_PressedColor: {r: 0.553, g: 0.459, b: 0.282, a: 1}
-    m_SelectedColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-    m_DisabledColor: {r: 0.122, g: 0.212, b: 0.176, a: 0.5}
+    m_NormalColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.39, g: 0.45, b: 0.53, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.11, g: 0.153, b: 0.208, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
   m_SpriteState:
@@ -10134,7 +10134,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.663, g: 0.69, b: 0.639, a: 1}
+  m_fontColor: {r: 0.58, g: 0.63, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10349,7 +10349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10447,7 +10447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10522,7 +10522,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10736,7 +10736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.553, g: 0.459, b: 0.282, a: 0.7}
+  m_Color: {r: 0.39, g: 0.45, b: 0.53, a: 0.7}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10828,7 +10828,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

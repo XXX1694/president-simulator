@@ -164,7 +164,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -371,7 +371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -646,7 +646,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_fontColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -973,7 +973,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_fontColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1111,7 +1111,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1335,7 +1335,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1768,7 +1768,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1910,7 +1910,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_Color: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2003,7 +2003,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2235,7 +2235,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2436,7 +2436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.059, g: 0.106, b: 0.086, a: 1}
+  m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2552,7 +2552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2737,7 +2737,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 0.85}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 0.85}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2852,7 +2852,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_fontColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3082,7 +3082,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.788, g: 0.643, b: 0.38, a: 0.04}
+  m_Color: {r: 0.87, g: 0.9, b: 0.93, a: 0.04}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3197,7 +3197,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  m_fontColor: {r: 0.87, g: 0.9, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3455,7 +3455,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
+  m_fontColor: {r: 0.95, g: 0.96, b: 0.98, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3960,15 +3960,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.b
-      value: 0.282
+      value: 0.776
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.g
-      value: 0.459
+      value: 0.702
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.r
-      value: 0.553
+      value: 0.184
       objectReference: {fileID: 0}
     - target: {fileID: 7262761063895817923, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_MinHeight
@@ -4327,15 +4327,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.b
-      value: 0.282
+      value: 0.776
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.g
-      value: 0.459
+      value: 0.702
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.r
-      value: 0.553
+      value: 0.184
       objectReference: {fileID: 0}
     - target: {fileID: 7262761063895817923, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_MinHeight
@@ -4581,15 +4581,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.b
-      value: 0.282
+      value: 0.776
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.g
-      value: 0.459
+      value: 0.702
       objectReference: {fileID: 0}
     - target: {fileID: 6735067072340447881, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_Color.r
-      value: 0.553
+      value: 0.184
       objectReference: {fileID: 0}
     - target: {fileID: 7262761063895817923, guid: dad0242df31d94a38a9251ecff39f0fa, type: 3}
       propertyPath: m_MinHeight
