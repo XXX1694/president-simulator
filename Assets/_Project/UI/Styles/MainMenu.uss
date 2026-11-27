@@ -1,0 +1,190 @@
+.menu__map {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #1A2434;
+    opacity: 0.75;
+}
+
+.menu__map .map-view__label {
+    opacity: 0.7;
+}
+
+.menu__vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("../../Art/UI/Vignette.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.menu__shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 62%;
+    background-image: url("../../Art/UI/MenuShade.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.menu__panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 640px;
+    max-width: 100%;
+    padding: 96px 0 56px 120px;
+    justify-content: space-between;
+}
+
+.menu__eyebrow {
+    -unity-font: url("../../Art/Fonts/PTSans-Bold.ttf");
+    -unity-font-definition: initial;
+    color: var(--gold-dim);
+    margin-bottom: 18px;
+    letter-spacing: 4px;
+}
+
+.menu__title {
+    -unity-font: url("../../Art/Fonts/Oswald-SemiBold.ttf");
+    -unity-font-definition: initial;
+    font-size: 112px;
+    letter-spacing: 4px;
+    -unity-text-align: upper-left;
+    color: var(--gold);
+    margin: 0;
+    padding: 0;
+}
+
+.menu__subtitle {
+    -unity-font: url("../../Art/Fonts/Oswald-SemiBold.ttf");
+    -unity-font-definition: initial;
+    font-size: 30px;
+    letter-spacing: 16px;
+    color: var(--text);
+    margin-top: -10px;
+}
+
+.menu__rule {
+    width: 120px;
+    height: 2px;
+    background-color: var(--gold);
+    margin-top: 28px;
+    margin-bottom: 20px;
+}
+
+.menu__tagline {
+    color: var(--text-dim);
+    font-size: 17px;
+}
+
+.menu__buttons {
+    width: 420px;
+}
+
+.menu-button {
+    margin: 0 0 6px 0;
+    padding: 12px 0 12px 22px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-left-width: 3px;
+    border-left-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+    -unity-text-align: middle-left;
+    flex-direction: row;
+    align-items: center;
+    transition-property: border-left-color, background-color, translate;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+}
+
+.menu-button:hover,
+.menu-button:focus {
+    border-left-color: var(--gold);
+    background-color: rgba(7, 12, 20, 0.6);
+    translate: 8px 0;
+}
+
+.menu-button:active {
+    background-color: rgba(7, 12, 20, 0.85);
+}
+
+.menu-button:disabled {
+    opacity: 0.35;
+}
+
+.menu-button__text {
+    -unity-font: url("../../Art/Fonts/Oswald-SemiBold.ttf");
+    -unity-font-definition: initial;
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    transition-property: color;
+    transition-duration: 0.18s;
+}
+
+.menu-button:hover .menu-button__text,
+.menu-button:focus .menu-button__text {
+    color: var(--gold-bright);
+}
+
+.menu-button__detail {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 2px 0 0 0;
+    padding: 0;
+    letter-spacing: 1px;
+}
+
+.menu-button--exit .menu-button__text {
+    font-size: 20px;
+    color: var(--text-dim);
+}
+
+.menu-button--exit:hover {
+    border-left-color: var(--negative);
+    background-color: rgba(224, 106, 95, 0.08);
+}
+
+.menu-button--exit:hover .menu-button__text {
+    color: var(--negative);
+}
+
+.menu__version {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+
+.menu-button__icon {
+    width: 30px;
+    height: 30px;
+    margin-right: 18px;
+    -unity-background-image-tint-color: var(--gold-dim);
+    transition-property: -unity-background-image-tint-color;
+    transition-duration: 0.18s;
+}
+
+.menu-button:hover .menu-button__icon,
+.menu-button:focus .menu-button__icon {
+    -unity-background-image-tint-color: var(--gold-bright);
+}
+
+.menu-button--exit .menu-button__icon {
+    width: 24px;
+    height: 24px;
+    -unity-background-image-tint-color: var(--text-dim);
+}
+
+.menu-button--exit:hover .menu-button__icon {
+    -unity-background-image-tint-color: var(--negative);
+}

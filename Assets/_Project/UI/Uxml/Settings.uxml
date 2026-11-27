@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Styles/Settings.uss" />
+    <ui:VisualElement name="settings" class="overlay">
+        <ui:VisualElement class="modal settings-modal">
+            <ui:VisualElement class="icon-row modal__heading">
+                <ui:VisualElement class="icon icon--large icon--settings" />
+                <ui:Label text="SETTINGS" class="modal__title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="settings-row">
+                <ui:Label text="Master volume" class="settings-row__label" />
+                <ui:Slider name="master-volume" low-value="0" high-value="1" class="settings-row__control" />
+                <ui:Label name="master-volume-value" text="80%" class="settings-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="settings-row">
+                <ui:Label text="Fullscreen" class="settings-row__label" />
+                <ui:Toggle name="fullscreen" class="settings-row__control" />
+            </ui:VisualElement>
+            <ui:VisualElement class="settings-row">
+                <ui:Label text="Resolution" class="settings-row__label" />
+                <ui:DropdownField name="resolution" class="settings-row__control" />
+            </ui:VisualElement>
+            <ui:VisualElement class="settings-row">
+                <ui:Label text="VSync" class="settings-row__label" />
+                <ui:Toggle name="vsync" class="settings-row__control" />
+            </ui:VisualElement>
+            <ui:VisualElement class="settings-row">
+                <ui:Label text="Interface scale" class="settings-row__label" />
+                <ui:Slider name="ui-scale" low-value="0.8" high-value="1.3" class="settings-row__control" />
+                <ui:Label name="ui-scale-value" text="100%" class="settings-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="settings-row">
+                <ui:Label text="Autosave every month" class="settings-row__label" />
+                <ui:Toggle name="autosave" class="settings-row__control" />
+            </ui:VisualElement>
+            <ui:VisualElement class="modal__actions settings-actions">
+                <ui:Button name="settings-defaults" text="DEFAULTS" class="btn btn--ghost" />
+                <ui:Button name="settings-back" text="BACK" class="btn btn--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

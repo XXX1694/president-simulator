@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1e0a7d3b2f4e6a9d8c7b6a5f4e3d21, type: 3}
+  m_Name: Kazakhstan
+  m_EditorClassIdentifier: 
+  _id: KAZ
+  _displayName: 'Kazakhstan'
+  _capital: 'Astana'
+  _populationMillions: 20.3
+  _isPlayable: 1
+  _leaderName: 'You'
+  _leaderTitle: 'President of Kazakhstan'
+  _character: 'The largest landlocked country on Earth: steppe, oil, uranium and grain, home to more than a hundred peoples.'
+  _focus: 'Diversify the economy, keep the balance between great neighbours, raise living standards.'
+  _initialRelation: 0
+  _startGdpBillions: 260
+  _startTreasuryBillions: 30
+  _startApproval: 55
+  _startArmy: 40
+  _mapColor: {r: 0.1804, g: 0.4941, b: 0.6510, a: 1}
+  _labelPosition: {x: 67.5, y: 48.3}
+  _capitalPosition: {x: 71.45, y: 51.17}
+  _outline:
+    _name: 'Kazakhstan'
+    _points:
+    - {x: 52.9, y: 41.75}
+    - {x: 52.6, y: 42.4}
+    - {x: 51.7, y: 42.9}
+    - {x: 51.3, y: 43.3}
+    - {x: 51.2, y: 44}
+    - {x: 50.3, y: 44.4}
+    - {x: 50.3, y: 44.95}
+    - {x: 51.3, y: 45.3}
+    - {x: 52.8, y: 45.4}
+    - {x: 53.2, y: 46}
+    - {x: 53.1, y: 46.8}
+    - {x: 52, y: 46.95}
+    - {x: 51.2, y: 47.1}
+    - {x: 49.9, y: 46.6}
+    - {x: 49.1, y: 46.4}
+    - {x: 48.6, y: 46.8}
+    - {x: 48.5, y: 47.4}
+    - {x: 47.3, y: 47.7}
+    - {x: 46.6, y: 48.3}
+    - {x: 46.8, y: 48.9}
+    - {x: 47.5, y: 49.7}
+    - {x: 48.3, y: 50}
+    - {x: 48.8, y: 50.6}
+    - {x: 49.4, y: 50.85}
+    - {x: 50.6, y: 51.7}
+    - {x: 52.4, y: 51.75}
+    - {x: 54, y: 51.2}
+    - {x: 55.5, y: 50.6}
+    - {x: 57, y: 51.1}
+    - {x: 58.6, y: 51}
+    - {x: 59.6, y: 50.6}
+    - {x: 61.4, y: 50.8}
+    - {x: 61.6, y: 51.3}
+    - {x: 60, y: 51.9}
+    - {x: 61, y: 52.5}
+    - {x: 60.7, y: 52.9}
+    - {x: 61.2, y: 53.95}
+    - {x: 62.8, y: 53.95}
+    - {x: 65.2, y: 54.6}
+    - {x: 67.5, y: 54.85}
+    - {x: 69.2, y: 55.4}
+    - {x: 71, y: 55.1}
+    - {x: 71, y: 54.2}
+    - {x: 72.9, y: 54.1}
+    - {x: 73.6, y: 53.6}
+    - {x: 74.6, y: 53.65}
+    - {x: 76.2, y: 54.3}
+    - {x: 76.7, y: 53.8}
+    - {x: 78, y: 52.9}
+    - {x: 79, y: 52}
+    - {x: 80.1, y: 50.8}
+    - {x: 81.5, y: 50.75}
+    - {x: 83.4, y: 51}
+    - {x: 84.3, y: 50.3}
+    - {x: 85.2, y: 50.1}
+    - {x: 86, y: 49.6}
+    - {x: 86.8, y: 49.8}
+    - {x: 87.3, y: 49.15}
+    - {x: 86.6, y: 48.6}
+    - {x: 85.7, y: 48.4}
+    - {x: 85.5, y: 47.1}
+    - {x: 84, y: 46.95}
+    - {x: 83.1, y: 47.2}
+    - {x: 82.3, y: 45.55}
+    - {x: 81, y: 45.2}
+    - {x: 79.9, y: 44.9}
+    - {x: 80.5, y: 44}
+    - {x: 80.2, y: 43}
+    - {x: 80.25, y: 42.2}
+    - {x: 79.2, y: 42.8}
+    - {x: 77, y: 42.95}
+    - {x: 75.6, y: 42.85}
+    - {x: 74.3, y: 43.2}
+    - {x: 73.5, y: 43}
+    - {x: 73.2, y: 42.5}
+    - {x: 71.8, y: 42.8}
+    - {x: 70.97, y: 42.25}
+    - {x: 70.4, y: 41.6}
+    - {x: 69.3, y: 41.6}
+    - {x: 68.6, y: 40.65}
+    - {x: 67.9, y: 41.1}
+    - {x: 66.7, y: 41.2}
+    - {x: 66.5, y: 41.95}
+    - {x: 66, y: 42.95}
+    - {x: 64, y: 43.6}
+    - {x: 62, y: 43.5}
+    - {x: 61.2, y: 44.2}
+    - {x: 60, y: 44.8}
+    - {x: 58.6, y: 45.55}
+    - {x: 56, y: 45}
+    - {x: 55.98, y: 41.3}
+    - {x: 55, y: 41.5}
+    - {x: 54, y: 41.9}

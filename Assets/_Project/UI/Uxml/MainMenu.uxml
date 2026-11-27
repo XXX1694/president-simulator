@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:ps="PresidentSimulator.UI">
+    <Style src="../Styles/MainMenu.uss" />
+    <ui:Template name="Settings" src="Settings.uxml" />
+    <ui:Template name="ConfirmDialog" src="ConfirmDialog.uxml" />
+    <ui:VisualElement name="menu-root" class="screen menu">
+        <ps:MapView name="menu-map" interactive="false" picking-mode="Ignore" class="menu__map" />
+        <ui:VisualElement class="menu__vignette" picking-mode="Ignore" />
+        <ui:VisualElement class="menu__shade" picking-mode="Ignore" />
+        <ui:VisualElement class="menu__panel">
+            <ui:VisualElement class="menu__brand">
+                <ui:Label text="REPUBLIC OF KAZAKHSTAN · 2027" class="caption menu__eyebrow" />
+                <ui:Label text="PRESIDENT" class="menu__title" />
+                <ui:Label text="SIMULATOR" class="menu__subtitle" />
+                <ui:VisualElement class="menu__rule" />
+                <ui:Label text="Four years. One country. Every decision counts." class="menu__tagline" />
+            </ui:VisualElement>
+            <ui:VisualElement class="menu__buttons">
+                <ui:Button name="new-game" class="menu-button">
+                    <ui:VisualElement class="icon icon--new-game menu-button__icon" />
+                    <ui:VisualElement>
+                        <ui:Label text="NEW GAME" class="menu-button__text" />
+                        <ui:Label text="Begin a new presidential term" class="menu-button__detail" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="continue" class="menu-button">
+                    <ui:VisualElement class="icon icon--continue menu-button__icon" />
+                    <ui:VisualElement>
+                        <ui:Label text="CONTINUE" class="menu-button__text" />
+                        <ui:Label name="continue-detail" text="No saved term" class="menu-button__detail" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="settings-button" class="menu-button">
+                    <ui:VisualElement class="icon icon--settings menu-button__icon" />
+                    <ui:VisualElement>
+                        <ui:Label text="SETTINGS" class="menu-button__text" />
+                        <ui:Label text="Audio, display, interface" class="menu-button__detail" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="exit" class="menu-button menu-button--exit">
+                    <ui:VisualElement class="icon icon--exit menu-button__icon" />
+                    <ui:Label text="EXIT" class="menu-button__text" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:Label name="version" text="v0.1" class="menu__version" />
+        </ui:VisualElement>
+        <ui:Instance template="Settings" picking-mode="Ignore" class="overlay-host" />
+        <ui:Instance template="ConfirmDialog" picking-mode="Ignore" class="overlay-host" />
+        <ui:VisualElement name="screen-fade" class="screen-fade screen-fade--opaque" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

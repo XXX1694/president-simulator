@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1e0a7d3b2f4e6a9d8c7b6a5f4e3d21, type: 3}
+  m_Name: Russia
+  m_EditorClassIdentifier: 
+  _id: RUS
+  _displayName: 'Russia'
+  _capital: 'Moscow'
+  _populationMillions: 144
+  _isPlayable: 0
+  _leaderName: 'Arkady Volkov'
+  _leaderTitle: 'President of Russia'
+  _character: 'Proud and calculating. Respects strength and remembers every slight.'
+  _focus: 'Regional security, energy exports, Eurasian integration.'
+  _initialRelation: 20
+  _startGdpBillions: 0
+  _startTreasuryBillions: 0
+  _startApproval: 0
+  _startArmy: 0
+  _mapColor: {r: 0.3686, g: 0.3255, b: 0.4706, a: 1}
+  _labelPosition: {x: 56, y: 53.8}
+  _capitalPosition: {x: 37.62, y: 55.75}
+  _outline:
+    _name: 'Russia'
+    _points:
+    - {x: 44, y: 57}
+    - {x: 90, y: 57}
+    - {x: 90, y: 50.2}
+    - {x: 88.6, y: 49.5}
+    - {x: 87.8, y: 49.17}
+    - {x: 87.3, y: 49.15}
+    - {x: 86.8, y: 49.8}
+    - {x: 86, y: 49.6}
+    - {x: 85.2, y: 50.1}
+    - {x: 84.3, y: 50.3}
+    - {x: 83.4, y: 51}
+    - {x: 81.5, y: 50.75}
+    - {x: 80.1, y: 50.8}
+    - {x: 79, y: 52}
+    - {x: 78, y: 52.9}
+    - {x: 76.7, y: 53.8}
+    - {x: 76.2, y: 54.3}
+    - {x: 74.6, y: 53.65}
+    - {x: 73.6, y: 53.6}
+    - {x: 72.9, y: 54.1}
+    - {x: 71, y: 54.2}
+    - {x: 71, y: 55.1}
+    - {x: 69.2, y: 55.4}
+    - {x: 67.5, y: 54.85}
+    - {x: 65.2, y: 54.6}
+    - {x: 62.8, y: 53.95}
+    - {x: 61.2, y: 53.95}
+    - {x: 60.7, y: 52.9}
+    - {x: 61, y: 52.5}
+    - {x: 60, y: 51.9}
+    - {x: 61.6, y: 51.3}
+    - {x: 61.4, y: 50.8}
+    - {x: 59.6, y: 50.6}
+    - {x: 58.6, y: 51}
+    - {x: 57, y: 51.1}
+    - {x: 55.5, y: 50.6}
+    - {x: 54, y: 51.2}
+    - {x: 52.4, y: 51.75}
+    - {x: 50.6, y: 51.7}
+    - {x: 49.4, y: 50.85}
+    - {x: 48.8, y: 50.6}
+    - {x: 48.3, y: 50}
+    - {x: 47.5, y: 49.7}
+    - {x: 46.8, y: 48.9}
+    - {x: 46.6, y: 48.3}
+    - {x: 47.3, y: 47.7}
+    - {x: 48.5, y: 47.4}
+    - {x: 48.6, y: 46.8}
+    - {x: 49.1, y: 46.4}
+    - {x: 48.4, y: 46}
+    - {x: 47.6, y: 45.6}
+    - {x: 46.75, y: 44.9}
+    - {x: 47, y: 44.3}
+    - {x: 47.6, y: 43.6}
+    - {x: 47.55, y: 42.9}
+    - {x: 48.55, y: 41.85}
+    - {x: 47.8, y: 41.2}
+    - {x: 46.6, y: 41.85}
+    - {x: 44, y: 43.6}

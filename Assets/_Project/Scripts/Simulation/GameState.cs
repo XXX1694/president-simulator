@@ -1,0 +1,23 @@
+using System;
+using UnityEngine;
+
+namespace PresidentSimulator.Simulation
+{
+    [Serializable]
+    public sealed class GameState
+    {
+        [field: SerializeField] public string CountryId { get; set; }
+        [field: SerializeField] public int Seed { get; set; }
+        [field: SerializeField] public int Month { get; set; }
+        [field: SerializeField] public double Gdp { get; set; }
+        [field: SerializeField] public double Treasury { get; set; }
+        [field: SerializeField] public float Approval { get; set; }
+        [field: SerializeField] public float Army { get; set; }
+        [field: SerializeField] public float LastAnnualGrowth { get; set; }
+        [field: SerializeField] public Policy Policy { get; set; } = new();
+        [field: SerializeField] public GameOutcome Outcome { get; set; }
+
+        public bool IsOver => Outcome != GameOutcome.InProgress;
+        public double DebtRatio => Gdp <= 0d ? 0d : Math.Max(0d, -Treasury) / Gdp;
+    }
+}

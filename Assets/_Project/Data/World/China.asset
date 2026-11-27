@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1e0a7d3b2f4e6a9d8c7b6a5f4e3d21, type: 3}
+  m_Name: China
+  m_EditorClassIdentifier: 
+  _id: CHN
+  _displayName: 'China'
+  _capital: 'Beijing'
+  _populationMillions: 1410
+  _isPlayable: 0
+  _leaderName: 'Wen Liqiang'
+  _leaderTitle: 'Chairman of China'
+  _character: 'Patient and pragmatic. Thinks in decades, not election cycles.'
+  _focus: 'Trade corridors, infrastructure loans, stable western borders.'
+  _initialRelation: 25
+  _startGdpBillions: 0
+  _startTreasuryBillions: 0
+  _startApproval: 0
+  _startArmy: 0
+  _mapColor: {r: 0.4784, g: 0.2745, b: 0.2745, a: 1}
+  _labelPosition: {x: 85.5, y: 42}
+  _capitalPosition: {x: 116.4, y: 39.9}
+  _outline:
+    _name: 'China'
+    _points:
+    - {x: 87.8, y: 49.17}
+    - {x: 87.3, y: 49.15}
+    - {x: 86.6, y: 48.6}
+    - {x: 85.7, y: 48.4}
+    - {x: 85.5, y: 47.1}
+    - {x: 84, y: 46.95}
+    - {x: 83.1, y: 47.2}
+    - {x: 82.3, y: 45.55}
+    - {x: 81, y: 45.2}
+    - {x: 79.9, y: 44.9}
+    - {x: 80.5, y: 44}
+    - {x: 80.2, y: 43}
+    - {x: 80.25, y: 42.2}
+    - {x: 78.5, y: 41.6}
+    - {x: 77.2, y: 41.05}
+    - {x: 76.3, y: 40.45}
+    - {x: 75.6, y: 40.6}
+    - {x: 74.9, y: 40.4}
+    - {x: 73.9, y: 39.8}
+    - {x: 73.65, y: 39.45}
+    - {x: 73.95, y: 38.5}
+    - {x: 74.9, y: 37.4}
+    - {x: 75.3, y: 36.3}
+    - {x: 76.2, y: 35.7}
+    - {x: 77, y: 35}
+    - {x: 90, y: 35}
+    - {x: 90, y: 47.9}
+    - {x: 88.7, y: 48.2}

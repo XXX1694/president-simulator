@@ -4,5 +4,8 @@
 
 | Ассет | Источник | Лицензия | Где используется | Дата |
 |---|---|---|---|---|
-| Cinzel Bold | github.com/NDISCOVER/Cinzel | SIL OFL 1.1 | Заголовки | 2026-11-06 |
-| Montserrat SemiBold | github.com/JulietaUla/Montserrat | SIL OFL 1.1 | Интерфейс | 2026-11-06 |
+| Oswald SemiBold (статический срез 600 из вариативного Oswald) | github.com/google/fonts/tree/main/ofl/oswald | SIL OFL 1.1 | Заголовки, цифры, кнопки | 2026-11-27 |
+| PT Sans Regular, PT Sans Bold | github.com/google/fonts/tree/main/ofl/ptsans | SIL OFL 1.1 | Текст интерфейса | 2026-11-27 |
+| Иконки (26 шт.): coins, factory, growth, public-speaker, calendar, hamburger-menu, fast-forward-button, exit-door, receive-money, pay-money, family-house, three-friends, shaking-hands, save, house — автор Delapouite; crossed-swords, cog, checked-shield, castle, brain, on-target, hourglass, crystal-ball, conversation, quill-ink — автор Lorc | game-icons.net (github.com/game-icons/icons), растеризованы в PNG 128 px | CC BY 3.0 — нужна строка в титрах: «Icons by Delapouite and Lorc, game-icons.net, CC BY 3.0» | `Assets/_Project/Art/Icons` | 2026-11-27 |
+| MenuShade.png, Vignette.png | свои, сгенерированы скриптом | собственные | Затемнение меню и экрана | 2026-11-27 |
+| Карта Центральной Азии (контуры стран) | своя, упрощённые координаты вручную | собственная | `Assets/_Project/Data/World` | 2026-11-27 |

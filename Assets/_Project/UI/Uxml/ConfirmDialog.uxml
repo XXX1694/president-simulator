@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="confirm" class="overlay">
+        <ui:VisualElement class="modal">
+            <ui:Label name="confirm-title" text="ARE YOU SURE?" class="modal__title" />
+            <ui:Label name="confirm-message" text="" class="modal__text" />
+            <ui:VisualElement class="modal__actions">
+                <ui:Button name="confirm-cancel" text="CANCEL" class="btn" />
+                <ui:Button name="confirm-ok" text="CONFIRM" class="btn btn--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

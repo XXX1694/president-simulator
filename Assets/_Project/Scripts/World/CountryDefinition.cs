@@ -1,0 +1,53 @@
+using UnityEngine;
+
+namespace PresidentSimulator.World
+{
+    [CreateAssetMenu(menuName = "President Simulator/Country", fileName = "Country")]
+    public sealed class CountryDefinition : ScriptableObject
+    {
+        [Header("Identity")]
+        [SerializeField] private string _id;
+        [SerializeField] private string _displayName;
+        [SerializeField] private string _capital;
+        [SerializeField] private float _populationMillions;
+        [SerializeField] private bool _isPlayable;
+
+        [Header("Leader")]
+        [SerializeField] private string _leaderName;
+        [SerializeField] private string _leaderTitle;
+        [SerializeField, TextArea] private string _character;
+        [SerializeField, TextArea] private string _focus;
+        [SerializeField, Range(-100, 100)] private int _initialRelation;
+
+        [Header("Start")]
+        [SerializeField] private double _startGdpBillions;
+        [SerializeField] private double _startTreasuryBillions;
+        [SerializeField, Range(0f, 100f)] private float _startApproval;
+        [SerializeField, Range(0f, 100f)] private float _startArmy;
+
+        [Header("Map")]
+        [SerializeField] private Color _mapColor = Color.gray;
+        [SerializeField] private Vector2 _labelPosition;
+        [SerializeField] private Vector2 _capitalPosition;
+        [SerializeField] private GeoPolygon _outline;
+
+        public string Id => _id;
+        public string DisplayName => _displayName;
+        public string Capital => _capital;
+        public float PopulationMillions => _populationMillions;
+        public bool IsPlayable => _isPlayable;
+        public string LeaderName => _leaderName;
+        public string LeaderTitle => _leaderTitle;
+        public string Character => _character;
+        public string Focus => _focus;
+        public int InitialRelation => _initialRelation;
+        public double StartGdpBillions => _startGdpBillions;
+        public double StartTreasuryBillions => _startTreasuryBillions;
+        public float StartApproval => _startApproval;
+        public float StartArmy => _startArmy;
+        public Color MapColor => _mapColor;
+        public Vector2 LabelPosition => _labelPosition;
+        public Vector2 CapitalPosition => _capitalPosition;
+        public GeoPolygon Outline => _outline;
+    }
+}

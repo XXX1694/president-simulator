@@ -1,0 +1,77 @@
+using UnityEngine;
+
+namespace PresidentSimulator.Simulation
+{
+    [CreateAssetMenu(menuName = "President Simulator/Balance Config", fileName = "BalanceConfig")]
+    public sealed class BalanceConfig : ScriptableObject
+    {
+        [Header("Term")]
+        [SerializeField, Min(1)] private int _termLengthMonths = 48;
+        [SerializeField] private int _startYear = 2027;
+
+        [Header("Policy limits")]
+        [SerializeField, Range(0f, 1f)] private float _defaultTaxRate = 0.2f;
+        [SerializeField, Range(0f, 1f)] private float _defaultSpendingRate = 0.2f;
+        [SerializeField, Range(0f, 1f)] private float _minTaxRate = 0.05f;
+        [SerializeField, Range(0f, 1f)] private float _maxTaxRate = 0.4f;
+        [SerializeField, Range(0f, 1f)] private float _minSpendingRate = 0.05f;
+        [SerializeField, Range(0f, 1f)] private float _maxSpendingRate = 0.4f;
+
+        [Header("Economy (annual rates)")]
+        [SerializeField] private float _baseAnnualGrowth = 0.015f;
+        [SerializeField] private float _investmentGrowthFactor = 0.5f;
+        [SerializeField] private float _neutralTaxRate = 0.15f;
+        [SerializeField] private float _taxGrowthDrag = 0.25f;
+        [SerializeField] private float _debtAnnualInterest = 0.08f;
+        [SerializeField] private float _shockBaseAmplitude = 0.01f;
+        [SerializeField] private float _shockAmplitudePerYear = 0.01f;
+
+        [Header("Approval (points per percent of GDP)")]
+        [SerializeField] private float _baseApproval = 40f;
+        [SerializeField] private float _socialApprovalPerPoint = 2f;
+        [SerializeField] private float _taxApprovalPenaltyPerPoint = 1.2f;
+        [SerializeField] private float _growthApprovalPerPoint = 2.5f;
+        [SerializeField] private float _debtApprovalPenaltyPerPoint = 0.4f;
+        [SerializeField] private float _secureArmyLevel = 30f;
+        [SerializeField] private float _insecurityApprovalPenaltyPerPoint = 0.4f;
+        [SerializeField, Range(0f, 1f)] private float _approvalInertia = 0.25f;
+
+        [Header("Army")]
+        [SerializeField] private float _armyPerDefensePoint = 8f;
+        [SerializeField, Range(0f, 1f)] private float _armyInertia = 0.15f;
+
+        [Header("Game over")]
+        [SerializeField, Range(0f, 1f)] private float _bankruptcyDebtRatio = 0.6f;
+        [SerializeField, Range(0f, 100f)] private float _oustedApproval = 20f;
+        [SerializeField, Range(0f, 100f)] private float _reelectionApproval = 50f;
+
+        public int TermLengthMonths => _termLengthMonths;
+        public int StartYear => _startYear;
+        public float DefaultTaxRate => _defaultTaxRate;
+        public float DefaultSpendingRate => _defaultSpendingRate;
+        public float MinTaxRate => _minTaxRate;
+        public float MaxTaxRate => _maxTaxRate;
+        public float MinSpendingRate => _minSpendingRate;
+        public float MaxSpendingRate => _maxSpendingRate;
+        public float BaseAnnualGrowth => _baseAnnualGrowth;
+        public float InvestmentGrowthFactor => _investmentGrowthFactor;
+        public float NeutralTaxRate => _neutralTaxRate;
+        public float TaxGrowthDrag => _taxGrowthDrag;
+        public float DebtAnnualInterest => _debtAnnualInterest;
+        public float ShockBaseAmplitude => _shockBaseAmplitude;
+        public float ShockAmplitudePerYear => _shockAmplitudePerYear;
+        public float BaseApproval => _baseApproval;
+        public float SocialApprovalPerPoint => _socialApprovalPerPoint;
+        public float TaxApprovalPenaltyPerPoint => _taxApprovalPenaltyPerPoint;
+        public float GrowthApprovalPerPoint => _growthApprovalPerPoint;
+        public float DebtApprovalPenaltyPerPoint => _debtApprovalPenaltyPerPoint;
+        public float SecureArmyLevel => _secureArmyLevel;
+        public float InsecurityApprovalPenaltyPerPoint => _insecurityApprovalPenaltyPerPoint;
+        public float ApprovalInertia => _approvalInertia;
+        public float ArmyPerDefensePoint => _armyPerDefensePoint;
+        public float ArmyInertia => _armyInertia;
+        public float BankruptcyDebtRatio => _bankruptcyDebtRatio;
+        public float OustedApproval => _oustedApproval;
+        public float ReelectionApproval => _reelectionApproval;
+    }
+}

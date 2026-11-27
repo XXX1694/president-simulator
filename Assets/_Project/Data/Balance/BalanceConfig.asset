@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e3a2c9f5d4b4a8c9f0e1d2c3b4a5f43, type: 3}
+  m_Name: BalanceConfig
+  m_EditorClassIdentifier: 
+  _termLengthMonths: 48
+  _startYear: 2027
+  _defaultTaxRate: 0.2
+  _defaultSpendingRate: 0.2
+  _minTaxRate: 0.05
+  _maxTaxRate: 0.4
+  _minSpendingRate: 0.05
+  _maxSpendingRate: 0.4
+  _baseAnnualGrowth: 0.015
+  _investmentGrowthFactor: 0.5
+  _neutralTaxRate: 0.15
+  _taxGrowthDrag: 0.25
+  _debtAnnualInterest: 0.08
+  _shockBaseAmplitude: 0.01
+  _shockAmplitudePerYear: 0.01
+  _baseApproval: 40
+  _socialApprovalPerPoint: 2
+  _taxApprovalPenaltyPerPoint: 1.2
+  _growthApprovalPerPoint: 2.5
+  _debtApprovalPenaltyPerPoint: 0.4
+  _secureArmyLevel: 30
+  _insecurityApprovalPenaltyPerPoint: 0.4
+  _approvalInertia: 0.25
+  _armyPerDefensePoint: 8
+  _armyInertia: 0.15
+  _bankruptcyDebtRatio: 0.6
+  _oustedApproval: 20
+  _reelectionApproval: 50

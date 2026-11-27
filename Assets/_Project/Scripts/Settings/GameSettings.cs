@@ -1,0 +1,30 @@
+using System;
+using UnityEngine;
+
+namespace PresidentSimulator.Settings
+{
+    [Serializable]
+    public sealed class GameSettings
+    {
+        public const float MinUiScale = 0.8f;
+        public const float MaxUiScale = 1.3f;
+
+        [field: SerializeField] public float MasterVolume { get; set; } = 0.8f;
+        [field: SerializeField] public bool Fullscreen { get; set; } = true;
+        [field: SerializeField] public int ResolutionWidth { get; set; }
+        [field: SerializeField] public int ResolutionHeight { get; set; }
+        [field: SerializeField] public bool VSync { get; set; } = true;
+        [field: SerializeField] public float UiScale { get; set; } = 1f;
+        [field: SerializeField] public bool Autosave { get; set; } = true;
+
+        public GameSettings Clone() => (GameSettings)MemberwiseClone();
+
+        public void Sanitize()
+        {
+            MasterVolume = Mathf.Clamp01(MasterVolume);
+            UiScale = Mathf.Clamp(UiScale, MinUiScale, MaxUiScale);
+            ResolutionWidth = Mathf.Max(0, ResolutionWidth);
+            ResolutionHeight = Mathf.Max(0, ResolutionHeight);
+        }
+    }
+}

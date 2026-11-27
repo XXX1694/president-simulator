@@ -1,0 +1,295 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:ps="PresidentSimulator.UI">
+    <Style src="../Styles/Game.uss" />
+    <ui:Template name="Settings" src="Settings.uxml" />
+    <ui:Template name="ConfirmDialog" src="ConfirmDialog.uxml" />
+    <ui:VisualElement name="game-root" class="screen game">
+        <ps:MapView name="map" class="game__map" />
+        <ui:VisualElement class="game__vignette" picking-mode="Ignore" />
+
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:VisualElement class="top-bar__identity">
+                <ui:VisualElement class="emblem">
+                    <ui:VisualElement class="emblem__sun" />
+                </ui:VisualElement>
+                <ui:VisualElement>
+                    <ui:Label text="PRESIDENT OF" class="caption" />
+                    <ui:Label name="country-name" text="Kazakhstan" class="top-bar__country" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="top-bar__stats">
+                <ui:VisualElement class="stat">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--treasury icon--small" />
+                        <ui:Label text="TREASURY" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="stat-treasury" text="$0.0B" class="stat__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--gdp icon--small" />
+                        <ui:Label text="GDP" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="stat-gdp" text="$0.0B" class="stat__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--growth icon--small" />
+                        <ui:Label text="GROWTH" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="stat-growth" text="+0.0%" class="stat__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--approval icon--small" />
+                        <ui:Label text="APPROVAL" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="stat-approval" text="0%" class="stat__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--army icon--small" />
+                        <ui:Label text="ARMY" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="stat-army" text="0" class="stat__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="top-bar__time">
+                <ui:VisualElement class="icon-row">
+                    <ui:VisualElement class="icon icon--calendar" />
+                    <ui:Label name="date" text="JANUARY 2027" class="top-bar__date" />
+                </ui:VisualElement>
+                <ui:Label name="term" text="Term · month 1 of 48" class="caption" />
+                <ui:VisualElement class="progress">
+                    <ui:VisualElement name="term-fill" class="progress__fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="menu-button" class="btn btn--small top-bar__menu icon-row">
+                <ui:VisualElement class="icon icon--small icon--menu" />
+                <ui:Label text="MENU" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="policy-panel" class="panel policy-panel">
+            <ui:VisualElement class="icon-row">
+                <ui:VisualElement class="icon icon--large icon--approval" />
+                <ui:Label text="GOVERNMENT POLICY" class="heading" />
+            </ui:VisualElement>
+            <ui:Label text="Changes take effect when the month ends" class="caption" />
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="policy-row">
+                <ui:VisualElement class="policy-row__header">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--tax icon--dim" />
+                        <ui:Label text="Tax rate" class="policy-row__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="tax-rate-value" text="20%" class="policy-row__value" />
+                </ui:VisualElement>
+                <ui:SliderInt name="tax-rate" class="policy-row__slider" />
+            </ui:VisualElement>
+            <ui:VisualElement class="policy-row">
+                <ui:VisualElement class="policy-row__header">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--spending icon--dim" />
+                        <ui:Label text="Public spending" class="policy-row__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="spending-rate-value" text="20%" class="policy-row__value" />
+                </ui:VisualElement>
+                <ui:SliderInt name="spending-rate" class="policy-row__slider" />
+            </ui:VisualElement>
+            <ui:Label text="BUDGET PRIORITIES" class="caption policy-panel__section" />
+            <ui:VisualElement class="policy-row policy-row--compact">
+                <ui:VisualElement class="policy-row__header">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--economy icon--dim" />
+                        <ui:Label text="Economy" class="policy-row__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="economy-share" text="33%" class="policy-row__value" />
+                </ui:VisualElement>
+                <ui:SliderInt name="economy-weight" class="policy-row__slider" />
+            </ui:VisualElement>
+            <ui:VisualElement class="policy-row policy-row--compact">
+                <ui:VisualElement class="policy-row__header">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--social icon--dim" />
+                        <ui:Label text="Social" class="policy-row__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="social-share" text="33%" class="policy-row__value" />
+                </ui:VisualElement>
+                <ui:SliderInt name="social-weight" class="policy-row__slider" />
+            </ui:VisualElement>
+            <ui:VisualElement class="policy-row policy-row--compact">
+                <ui:VisualElement class="policy-row__header">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--defense icon--dim" />
+                        <ui:Label text="Defense" class="policy-row__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="defense-share" text="33%" class="policy-row__value" />
+                </ui:VisualElement>
+                <ui:SliderInt name="defense-weight" class="policy-row__slider" />
+            </ui:VisualElement>
+            <ui:VisualElement class="forecast">
+                <ui:VisualElement class="icon-row forecast__title">
+                    <ui:VisualElement class="icon icon--small icon--forecast" />
+                    <ui:Label text="FORECAST" class="caption" />
+                </ui:VisualElement>
+                <ui:VisualElement class="forecast__row">
+                    <ui:Label text="Budget" class="forecast__label" />
+                    <ui:Label name="forecast-balance" text="+$0.0B / month" class="forecast__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="forecast__row">
+                    <ui:Label text="Growth" class="forecast__label" />
+                    <ui:Label name="forecast-growth" text="+0.0% / year" class="forecast__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="forecast__row">
+                    <ui:Label text="Approval" class="forecast__label" />
+                    <ui:Label name="forecast-approval" text="0% → 0%" class="forecast__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="forecast__row">
+                    <ui:Label text="Army" class="forecast__label" />
+                    <ui:Label name="forecast-army" text="0 → 0" class="forecast__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="country-panel" class="panel country-panel">
+            <ui:VisualElement class="country-panel__header">
+                <ui:VisualElement name="country-swatch" class="country-panel__swatch" />
+                <ui:Label name="country-panel-name" text="Country" class="heading country-panel__name" />
+                <ui:Button name="country-close" text="×" class="btn btn--ghost country-panel__close" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="leader">
+                <ui:VisualElement class="leader__portrait">
+                    <ui:Label name="leader-initial" text="?" class="leader__initial" />
+                </ui:VisualElement>
+                <ui:VisualElement>
+                    <ui:Label name="country-leader" text="Leader" class="leader__name" />
+                    <ui:Label name="country-leader-title" text="President" class="caption" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="facts">
+                <ui:VisualElement class="fact">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--capital icon--small" />
+                        <ui:Label text="CAPITAL" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="country-capital" text="-" class="fact__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="fact">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--population icon--small" />
+                        <ui:Label text="POPULATION" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="country-population" text="-" class="fact__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="icon-row country-panel__section">
+                <ui:VisualElement class="icon icon--character icon--small" />
+                <ui:Label text="CHARACTER" class="stat__label" />
+            </ui:VisualElement>
+            <ui:Label name="country-character" text="-" class="country-panel__text" />
+            <ui:VisualElement class="icon-row country-panel__section">
+                <ui:VisualElement class="icon icon--focus icon--small" />
+                <ui:Label text="PRIORITIES" class="stat__label" />
+            </ui:VisualElement>
+            <ui:Label name="country-focus" text="-" class="country-panel__text" />
+            <ui:VisualElement class="relation">
+                <ui:VisualElement class="relation__header">
+                    <ui:VisualElement class="icon-row">
+                        <ui:VisualElement class="icon icon--small icon--relations" />
+                        <ui:Label text="RELATIONS WITH KAZAKHSTAN" class="stat__label" />
+                    </ui:VisualElement>
+                    <ui:Label name="relation-value" text="0" class="relation__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="relation__track">
+                    <ui:VisualElement name="relation-fill" class="relation__fill" />
+                    <ui:VisualElement class="relation__mid" />
+                </ui:VisualElement>
+                <ui:Button class="btn country-panel__talks icon-row" enabled="false">
+                    <ui:VisualElement class="icon icon--talks" />
+                    <ui:Label text="OPEN TALKS" />
+                </ui:Button>
+                <ui:Label text="Diplomacy opens in a later update" class="caption country-panel__locked" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="bottom-bar" picking-mode="Ignore">
+            <ui:Label text="WHEEL  zoom    ·    DRAG / WASD  move    ·    CLICK  inspect    ·    ESC  menu" class="hint" />
+            <ui:Button name="end-turn" class="btn btn--primary end-turn">
+                <ui:VisualElement class="icon-row">
+                    <ui:VisualElement class="icon icon--end-month icon--dark" />
+                    <ui:Label text="END MONTH" class="end-turn__title" />
+                </ui:VisualElement>
+                <ui:Label text="SPACE" class="end-turn__hint" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="toast" class="toast" picking-mode="Ignore">
+            <ui:Label name="toast-title" text="February 2027" class="toast__title" />
+            <ui:Label name="toast-body" text="" class="toast__body" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause" class="overlay">
+            <ui:VisualElement class="modal modal__stack pause-modal">
+                <ui:Label text="PAUSED" class="modal__title" />
+                <ui:VisualElement class="divider" />
+                <ui:Button name="pause-resume" class="btn btn--primary icon-row">
+                    <ui:VisualElement class="icon icon--continue" />
+                    <ui:Label text="RESUME" />
+                </ui:Button>
+                <ui:Button name="pause-save" class="btn icon-row">
+                    <ui:VisualElement class="icon icon--save" />
+                    <ui:Label text="SAVE GAME" />
+                </ui:Button>
+                <ui:Button name="pause-settings" class="btn icon-row">
+                    <ui:VisualElement class="icon icon--settings" />
+                    <ui:Label text="SETTINGS" />
+                </ui:Button>
+                <ui:Button name="pause-main-menu" class="btn btn--ghost icon-row">
+                    <ui:VisualElement class="icon icon--home" />
+                    <ui:Label text="MAIN MENU" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="end" class="overlay">
+            <ui:VisualElement name="end-card" class="modal end-card">
+                <ui:Label text="END OF TERM" class="caption end-card__eyebrow" />
+                <ui:Label name="end-title" text="RE-ELECTED" class="modal__title end-card__title" />
+                <ui:Label name="end-description" text="" class="modal__text" />
+                <ui:VisualElement class="end-card__stats">
+                    <ui:VisualElement class="fact">
+                        <ui:Label text="DATE" class="stat__label" />
+                        <ui:Label name="end-date" text="-" class="fact__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="fact">
+                        <ui:Label text="APPROVAL" class="stat__label" />
+                        <ui:Label name="end-approval" text="-" class="fact__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="fact">
+                        <ui:Label text="GDP" class="stat__label" />
+                        <ui:Label name="end-gdp" text="-" class="fact__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="fact">
+                        <ui:Label text="TREASURY" class="stat__label" />
+                        <ui:Label name="end-treasury" text="-" class="fact__value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="modal__actions">
+                    <ui:Button name="end-main-menu" class="btn icon-row">
+                        <ui:VisualElement class="icon icon--home" />
+                        <ui:Label text="MAIN MENU" />
+                    </ui:Button>
+                    <ui:Button name="end-new-term" class="btn btn--primary icon-row">
+                        <ui:VisualElement class="icon icon--new-game" />
+                        <ui:Label text="NEW TERM" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Instance template="Settings" picking-mode="Ignore" class="overlay-host" />
+        <ui:Instance template="ConfirmDialog" picking-mode="Ignore" class="overlay-host" />
+        <ui:VisualElement name="screen-fade" class="screen-fade screen-fade--opaque" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

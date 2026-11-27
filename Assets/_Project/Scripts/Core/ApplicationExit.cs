@@ -1,0 +1,16 @@
+using UnityEngine;
+
+namespace PresidentSimulator.Core
+{
+    public static class ApplicationExit
+    {
+        public static void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+    }
+}
