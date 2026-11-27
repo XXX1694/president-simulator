@@ -28,6 +28,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private ConfirmDialog _confirm;
         [SerializeField] private NewGameScreen _newGame;
         [SerializeField] private ScreenFader _fader;
+        [SerializeField] private CanvasGroup _menuGroup;
+        [SerializeField, Min(0.01f)] private float _menuFadeSpeed = 6f;
         [SerializeField, Min(1.1f)] private float _cameraDistance = 4.2f;
 
         private SaveSystem _saves;
@@ -62,6 +64,17 @@ namespace PresidentSimulator.UI
             _version.text = "v" + Application.version;
             RefreshContinue();
             FocusDefault();
+        }
+
+        private void Update()
+        {
+            var covered = _settings.IsOpen || _newGame.IsOpen || _confirm.IsOpen;
+            var target = covered ? 0f : 1f;
+            if (Mathf.Approximately(_menuGroup.alpha, target))
+                return;
+
+            _menuGroup.alpha = Mathf.MoveTowards(_menuGroup.alpha, target, Time.unscaledDeltaTime * _menuFadeSpeed);
+            _menuGroup.blocksRaycasts = !covered;
         }
 
         private void RefreshContinue()

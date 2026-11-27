@@ -13,8 +13,8 @@ Shader "PresidentSimulator/UI/PanelGlass"
         _SweepColor ("Sweep colour", Color) = (0.55, 0.85, 1, 1)
         _Reference ("Reference size", Vector) = (1920, 1080, 0, 0)
         _Density ("Tint density over backdrop", Range(0, 1)) = 0.8
-        _Blur ("Backdrop blur", Range(0, 6)) = 2.6
-        _Spread ("Backdrop spread", Range(0, 0.05)) = 0.012
+        _Blur ("Backdrop blur", Range(0, 6)) = 3
+        _Spread ("Backdrop spread", Range(0, 0.05)) = 0.018
         _Saturation ("Backdrop saturation", Range(0, 1)) = 0.45
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
@@ -132,7 +132,11 @@ Shader "PresidentSimulator/UI/PanelGlass"
                 backdrop += tex2Dlod(_PanelBackdrop, float4(screen - spread, 0, _Blur)).rgb;
                 backdrop += tex2Dlod(_PanelBackdrop, float4(screen + float2(spread.x, -spread.y), 0, _Blur)).rgb;
                 backdrop += tex2Dlod(_PanelBackdrop, float4(screen + float2(-spread.x, spread.y), 0, _Blur)).rgb;
-                backdrop /= 6;
+                backdrop += tex2Dlod(_PanelBackdrop, float4(screen + float2(spread.x * 1.7, 0), 0, _Blur)).rgb;
+                backdrop += tex2Dlod(_PanelBackdrop, float4(screen - float2(spread.x * 1.7, 0), 0, _Blur)).rgb;
+                backdrop += tex2Dlod(_PanelBackdrop, float4(screen + float2(0, spread.y * 1.7), 0, _Blur)).rgb;
+                backdrop += tex2Dlod(_PanelBackdrop, float4(screen - float2(0, spread.y * 1.7), 0, _Blur)).rgb;
+                backdrop /= 10;
                 backdrop = lerp(dot(backdrop, fixed3(0.299, 0.587, 0.114)).xxx, backdrop, _Saturation);
                 color.rgb = lerp(backdrop, color.rgb, lerp(1, _Density, _PanelBackdropOn));
 
