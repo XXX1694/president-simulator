@@ -1937,7 +1937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 67d0a38cf648a4568be53f833f620a1d, type: 2}
+  m_Material: {fileID: 2100000, guid: 7ed2816b54d2641dea4b7bc75e20e829, type: 2}
   m_Color: {r: 0.059, g: 0.082, b: 0.118, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
