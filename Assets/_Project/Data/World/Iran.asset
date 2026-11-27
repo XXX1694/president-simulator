@@ -20,13 +20,14 @@ MonoBehaviour:
   _flag: {fileID: 21300000, guid: 21157e0fbd53c424a8b2a2440340e138, type: 3}
   _neighbors: []
   _portrait: {fileID: 21300000, guid: 52f9081e364614dbbabbd995a82f0575, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: d04124492619d4ea5b7f60ba5c66193d, type: 3}
   _leaderName: "\u0420\u0435\u0437\u0430 \u0424\u0430\u0440\u0430\u0445\u0430\u043D\u0438"
   _leaderTitle: "\u041F\u0440\u0435\u0437\u0438\u0434\u0435\u043D\u0442 \u0418\u0440\u0430\u043D\u0430"
   _character: "\u0423\u0447\u0442\u0438\u0432\u044B\u0439, \u0440\u0430\u0441\u0447\u0451\u0442\u043B\u0438\u0432\u044B\u0439"
   _focus: "\u041F\u043E\u0440\u0442\u044B, \u0433\u0430\u0437, \u043E\u0431\u0445\u043E\u0434 \u0441\u0430\u043D\u043A\u0446\u0438\u0439"
   _initialRelation: 10
   _aidGainMultiplier: 0.9
-  _pressureLossMultiplier: 1.0
+  _pressureLossMultiplier: 1
   _tradeOffset: -10
   _securityOffset: 10
   _startGdpBillions: 0

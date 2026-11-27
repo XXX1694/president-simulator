@@ -24,6 +24,7 @@ MonoBehaviour:
   - TJK
   - UZB
   _portrait: {fileID: 21300000, guid: 4617d7413de6b4e35a7815b0e238a1e3, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: f262d44c21f134103bec43df9260822f, type: 3}
   _leaderName: "\u0422\u0435\u043C\u0438\u0440 \u0410\u0441\u0430\u043D\u043E\u0432"
   _leaderTitle: "\u041F\u0440\u0435\u0437\u0438\u0434\u0435\u043D\u0442 \u041A\u044B\u0440\u0433\u044B\u0437\u0441\u0442\u0430\u043D\u0430"
   _character: "\u041E\u0441\u0442\u043E\u0440\u043E\u0436\u043D\u044B\u0439, \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0439"

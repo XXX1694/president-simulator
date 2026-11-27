@@ -47,6 +47,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private Button _menuButton;
         [SerializeField] private DiplomacyOverview _diplomacy;
         [SerializeField] private SeasonWidget _season;
+        [SerializeField] private LeaderCard _leaderCard;
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
@@ -185,6 +186,7 @@ namespace PresidentSimulator.UI
             _state = state;
             _player = _map.FindCountry(state.CountryId);
             _globe.SetPlayer(_player);
+            _leaderCard.Show(_player);
             _globe.Focus(_player.LabelPosition, _startDistance);
             _globe.Select(null);
             _countryPanel.Hide();
@@ -239,7 +241,7 @@ namespace PresidentSimulator.UI
         {
             var country = _globe.Selected;
             if (country != null && DiplomacyRules.Find(_state, country.Id) != null)
-                _negotiation.Show(country, _state);
+                _negotiation.Show(_player, country, _state);
         }
 
         private void OpenTech()

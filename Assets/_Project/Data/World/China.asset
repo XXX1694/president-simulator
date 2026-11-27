@@ -18,14 +18,16 @@ MonoBehaviour:
   _populationMillions: 1410
   _isPlayable: 0
   _flag: {fileID: 21300000, guid: fb1b90fc6ea5541139b130515affc330, type: 3}
+  _neighbors: []
   _portrait: {fileID: 21300000, guid: c2b2e0a44b4e440b8957f87608b33ffd, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: 634f177d5014c414186e615e670e08ea, type: 3}
   _leaderName: "\u0412\u044D\u043D\u044C \u041B\u0438\u0446\u044F\u043D"
   _leaderTitle: "\u041F\u0440\u0435\u0434\u0441\u0435\u0434\u0430\u0442\u0435\u043B\u044C \u041A\u041D\u0420"
   _character: "\u0422\u0435\u0440\u043F\u0435\u043B\u0438\u0432\u044B\u0439 \u043F\u0440\u0430\u0433\u043C\u0430\u0442\u0438\u043A"
   _focus: "\u0422\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u043A\u043E\u0440\u0438\u0434\u043E\u0440\u044B, \u043A\u0440\u0435\u0434\u0438\u0442\u044B"
   _initialRelation: 25
-  _aidGainMultiplier: 1.0
-  _pressureLossMultiplier: 1.0
+  _aidGainMultiplier: 1
+  _pressureLossMultiplier: 1
   _tradeOffset: -10
   _securityOffset: 10
   _startGdpBillions: 0

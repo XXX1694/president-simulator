@@ -24,6 +24,7 @@ MonoBehaviour:
   - CHN
   - AFG
   _portrait: {fileID: 21300000, guid: d9f082b433ca44d94b1d3e1b0368587e, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: 3272c9fea8fbd4ad19a19fe7ae4bce5d, type: 3}
   _leaderName: "\u0424\u0430\u0440\u0440\u0443\u0445 \u0420\u0430\u0445\u0438\u043C\u043E\u0432"
   _leaderTitle: "\u041F\u0440\u0435\u0437\u0438\u0434\u0435\u043D\u0442 \u0422\u0430\u0434\u0436\u0438\u043A\u0438\u0441\u0442\u0430\u043D\u0430"
   _character: "\u0421\u0442\u0440\u043E\u0433\u0438\u0439, \u043D\u0435\u0434\u043E\u0432\u0435\u0440\u0447\u0438\u0432\u044B\u0439"

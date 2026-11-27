@@ -15,6 +15,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private Image _flag;
         [SerializeField] private TMP_Text _name;
         [SerializeField] private Image _portrait;
+        [SerializeField] private LeaderPortrait _livePortrait;
         [SerializeField] private TMP_Text _initial;
         [SerializeField] private TMP_Text _leader;
         [SerializeField] private TMP_Text _leaderTitle;
@@ -44,7 +45,7 @@ namespace PresidentSimulator.UI
             _flag.sprite = country.Flag;
             _name.text = country.DisplayName;
             _leader.text = country.LeaderName;
-            _portrait.sprite = country.Portrait;
+            _livePortrait.Show(country);
             _portrait.enabled = country.Portrait != null;
             _initial.enabled = country.Portrait == null;
             _initial.text = string.IsNullOrEmpty(country.LeaderName) ? string.Empty : country.LeaderName.Substring(0, 1);

@@ -18,13 +18,14 @@ MonoBehaviour:
   _populationMillions: 36
   _isPlayable: 1
   _flag: {fileID: 21300000, guid: 62b69529dd5ce4251be0f4ea9ea25183, type: 3}
-  _portrait: {fileID: 21300000, guid: 43e2bcce9586e478590c13e7b7745390, type: 3}
   _neighbors:
   - KAZ
   - KGZ
   - TJK
   - AFG
   - TKM
+  _portrait: {fileID: 21300000, guid: 43e2bcce9586e478590c13e7b7745390, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: fd64e56ca3d074c66a83483353128c32, type: 3}
   _leaderName: "\u0414\u0430\u0432\u0440\u043E\u043D \u042E\u0441\u0443\u043F\u043E\u0432"
   _leaderTitle: "\u041F\u0440\u0435\u0437\u0438\u0434\u0435\u043D\u0442 \u0423\u0437\u0431\u0435\u043A\u0438\u0441\u0442\u0430\u043D\u0430"
   _character: "\u0410\u043C\u0431\u0438\u0446\u0438\u043E\u0437\u043D\u044B\u0439 \u0440\u0435\u0444\u043E\u0440\u043C\u0430\u0442\u043E\u0440"

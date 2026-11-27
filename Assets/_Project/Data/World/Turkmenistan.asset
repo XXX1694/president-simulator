@@ -24,6 +24,7 @@ MonoBehaviour:
   - AFG
   - IRN
   _portrait: {fileID: 21300000, guid: 3f0d79b252cac4c50930e062fee79c43, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: c663179ecaa1a4500855285bf3740933, type: 3}
   _leaderName: "\u0411\u0430\u0442\u044B\u0440 \u041E\u0440\u0430\u0437\u043E\u0432"
   _leaderTitle: "\u041F\u0440\u0435\u0437\u0438\u0434\u0435\u043D\u0442 \u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u043D\u0430"
   _character: "\u0421\u0434\u0435\u0440\u0436\u0430\u043D\u043D\u044B\u0439, \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0439"

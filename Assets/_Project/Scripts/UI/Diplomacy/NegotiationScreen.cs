@@ -22,7 +22,11 @@ namespace PresidentSimulator.UI
         [SerializeField] private UiPalette _palette;
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private ModalWindow _window;
-        [SerializeField] private Image _portrait;
+        [SerializeField] private LeaderPortrait _ours;
+        [SerializeField] private Image _ourFlag;
+        [SerializeField] private TMP_Text _ourName;
+        [SerializeField] private TMP_Text _ourTitle;
+        [SerializeField] private LeaderPortrait _theirs;
         [SerializeField] private Image _flag;
         [SerializeField] private TMP_Text _name;
         [SerializeField] private TMP_Text _title;
@@ -68,7 +72,7 @@ namespace PresidentSimulator.UI
             _close.onClick.AddListener(Hide);
         }
 
-        public void Show(CountryDefinition country, GameState state)
+        public void Show(CountryDefinition player, CountryDefinition country, GameState state)
         {
             _state = state;
             _relation = DiplomacyRules.Find(state, country.Id);
@@ -77,7 +81,11 @@ namespace PresidentSimulator.UI
 
             _temperament = country.Temperament;
             _reaction = null;
-            _portrait.sprite = country.Portrait;
+            _ours.Show(player);
+            _ourFlag.sprite = player.Flag;
+            _ourName.text = player.LeaderName;
+            _ourTitle.text = player.LeaderTitle;
+            _theirs.Show(country);
             _flag.sprite = country.Flag;
             _name.text = country.LeaderName;
             _title.text = country.LeaderTitle;

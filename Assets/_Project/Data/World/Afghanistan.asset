@@ -20,6 +20,7 @@ MonoBehaviour:
   _flag: {fileID: 21300000, guid: e719db9adecda416aacaa2a25ac36adf, type: 3}
   _neighbors: []
   _portrait: {fileID: 21300000, guid: b60b497c93a8547078f8cf55c90d6717, type: 3}
+  _portraitVideo: {fileID: 32900000, guid: 842e520d1ecf644b985e4a3abe13477d, type: 3}
   _leaderName: "\u0425\u0430\u0431\u0438\u0431 \u041D\u0443\u0440\u0437\u0430\u0439"
   _leaderTitle: "\u0413\u043B\u0430\u0432\u0430 \u0410\u0444\u0433\u0430\u043D\u0438\u0441\u0442\u0430\u043D\u0430"
   _character: "\u041D\u0430\u0441\u0442\u043E\u0440\u043E\u0436\u0435\u043D\u043D\u044B\u0439, \u0436\u0451\u0441\u0442\u043A\u0438\u0439"

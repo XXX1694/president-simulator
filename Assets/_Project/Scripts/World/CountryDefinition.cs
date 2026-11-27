@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
 using UnityEngine;
+using UnityEngine.Video;
 
 namespace PresidentSimulator.World
 {
@@ -19,6 +20,7 @@ namespace PresidentSimulator.World
         [Header("Leader")]
         [SerializeField] private string[] _neighbors = Array.Empty<string>();
         [SerializeField] private Sprite _portrait;
+        [SerializeField] private VideoClip _portraitVideo;
         [SerializeField] private string _leaderName;
         [SerializeField] private string _leaderTitle;
         [SerializeField, TextArea] private string _character;
@@ -51,6 +53,7 @@ namespace PresidentSimulator.World
         public IReadOnlyList<string> Neighbors => _neighbors;
         public float LabelSize => _labelSize;
         public Sprite Portrait => _portrait;
+        public VideoClip PortraitVideo => _portraitVideo;
         public string LeaderName => _leaderName;
         public string LeaderTitle => _leaderTitle;
         public string Character => _character;
