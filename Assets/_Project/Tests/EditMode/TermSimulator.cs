@@ -30,7 +30,7 @@ namespace PresidentSimulator.Tests
         public IReadOnlyList<TechDefinition> Techs => _techs;
         public BalanceConfig Config => _config;
 
-        public GameState Run(GameState state, Action<GameState, TermSimulator> eachMonth, Func<EventDefinition, int> chooseEvent)
+        public GameState Run(GameState state, Action<GameState, TermSimulator> eachMonth, Func<GameState, EventDefinition, int> chooseEvent)
         {
             if (PromiseRules.NeedsChoice(state, _promises))
                 state.PromiseId = PromiseRules.Offer(state, _promises)[0].Id;
@@ -44,7 +44,7 @@ namespace PresidentSimulator.Tests
 
                 var picked = EventRules.Pick(state, _events);
                 if (picked != null)
-                    EventRules.Apply(state, picked.Choices[chooseEvent(picked)], _config);
+                    EventRules.Apply(state, picked.Choices[chooseEvent(state, picked)], _config);
             }
 
             return state;

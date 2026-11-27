@@ -14726,19 +14726,25 @@ MonoBehaviour:
   _negotiation: {fileID: 1819439935}
   _eventPopup: {fileID: 448360305}
   _events:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e920, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e921, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e922, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e903, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e925, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e924, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e904, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e900, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e906, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e909, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e905, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e911, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e912, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e901, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e902, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e923, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e907, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e910, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e908, type: 2}
   _approvalPanel: {fileID: 763517500}
   _promisePopup: {fileID: 1660313967}
   _promiseTracker: {fileID: 1149857736}

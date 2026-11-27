@@ -53,6 +53,21 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void ArmyCheck_StrongArmy_GetsSuccessEffect()
+        {
+            var choice = new EventChoice("force", 0d, 5f, 0f, 0f, string.Empty, 0, 50f, -7f, -4f);
+            var strong = new GameState { Gdp = 260d, Approval = 50f, Army = 55f };
+            var weak = new GameState { Gdp = 260d, Approval = 50f, Army = 40f };
+
+            EventRules.Apply(strong, choice, _config);
+            EventRules.Apply(weak, choice, _config);
+
+            Assert.That(strong.Approval, Is.EqualTo(55f));
+            Assert.That(weak.Approval, Is.EqualTo(43f));
+            Assert.That(weak.Army, Is.EqualTo(36f));
+        }
+
+        [Test]
         public void Pick_EmptyDeck_ReturnsNull()
         {
             Assert.That(EventRules.Pick(new GameState(), new EventDefinition[0]), Is.Null);

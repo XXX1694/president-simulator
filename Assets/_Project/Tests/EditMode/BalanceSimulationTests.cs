@@ -51,9 +51,12 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void Populist_GoesBankrupt()
+        public void Populist_Collapses()
         {
-            Assert.That(Count(Run(Populist), GameOutcome.Bankrupt), Is.GreaterThanOrEqualTo(MostSeeds));
+            var results = Run(Populist);
+
+            Assert.That(Count(results, GameOutcome.Bankrupt) + Count(results, GameOutcome.Ousted), Is.EqualTo(Seeds));
+            Assert.That(Count(results, GameOutcome.Bankrupt), Is.GreaterThan(Seeds / 2));
         }
 
         [Test]
@@ -148,21 +151,23 @@ namespace PresidentSimulator.Tests
 
         private static int Count(List<GameState> results, GameOutcome outcome) => results.Count(state => state.Outcome == outcome);
 
-        private static int BestChoice(EventDefinition definition)
+        private int BestChoice(GameState state, EventDefinition definition)
         {
             var best = 0;
             for (var i = 1; i < definition.Choices.Count; i++)
             {
-                if (Score(definition.Choices[i]) > Score(definition.Choices[best]))
+                if (Score(state, definition.Choices[i]) > Score(state, definition.Choices[best]))
                     best = i;
             }
 
             return best;
         }
 
-        private static double Score(EventChoice choice)
+        private double Score(GameState state, EventChoice choice)
         {
-            return choice.Approval + choice.TreasuryBillions * 0.5 + choice.GdpPercent * 3 + choice.Relation * 0.1 + choice.Army * 0.2;
+            var effect = EventRules.Outcome(state, choice, _config);
+            var treasury = effect.TreasuryBillions * _config.ReferenceGdpBillions / state.Gdp;
+            return effect.Approval + treasury * 0.5 + effect.GdpPercent * 3 + effect.Relation * 0.1 + effect.Army * 0.2;
         }
 
         private static void Passive(GameState state, TermSimulator sim)

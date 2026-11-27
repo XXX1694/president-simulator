@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4c3d0a6e5f4b9da0f1e2d3c4b5a654, type: 3}
+  m_Name: BorderDisputeKgz
+  m_EditorClassIdentifier: 
+  _id: BorderDisputeKgz
+  _title: "\u0421\u043F\u043E\u0440\u043D\u044B\u0439 \u0443\u0447\u0430\u0441\u0442\u043E\u043A"
+  _text: "\u041A\u044B\u0440\u0433\u044B\u0437\u0441\u0442\u0430\u043D \u0437\u0430\u043D\u044F\u043B \u0441\u043F\u043E\u0440\u043D\u0443\u044E \u0437\u0435\u043C\u043B\u044E."
+  _art: {fileID: 21300000, guid: 9afd0b6809e644c249a4501841d4175e, type: 3}
+  _minMonth: 8
+  _choices:
+  - _label: "\u0412\u044B\u0442\u0435\u0441\u043D\u0438\u0442\u044C"
+    _treasuryBillions: 0
+    _approval: 4
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: KGZ
+    _relation: -8
+    _requiredArmy: 55
+    _failTreasuryBillions: 0
+    _failApproval: -6
+    _failArmy: -3
+    _failRelation: -8
+  - _label: "\u0423\u0441\u0442\u0443\u043F\u0438\u0442\u044C"
+    _treasuryBillions: 0
+    _approval: -4
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: KGZ
+    _relation: 4
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PresidentSimulator.Events;
+using PresidentSimulator.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,7 +32,7 @@ namespace PresidentSimulator.UI
             }
         }
 
-        public void Show(EventDefinition definition, Func<EventChoice, double> treasury, Func<string, string> countryName)
+        public void Show(EventDefinition definition, GameState state, BalanceConfig config, Func<string, string> countryName)
         {
             _current = definition;
             _title.text = definition.Title;
@@ -43,7 +44,7 @@ namespace PresidentSimulator.UI
                 var available = i < definition.Choices.Count;
                 _choices[i].gameObject.SetActive(available);
                 if (available)
-                    _labels[i].text = Describe(definition.Choices[i], treasury(definition.Choices[i]), countryName);
+                    _labels[i].text = Describe(definition.Choices[i], state, config, countryName);
             }
 
             _window.Show();
@@ -60,19 +61,22 @@ namespace PresidentSimulator.UI
             Chosen?.Invoke(choice);
         }
 
-        private static string Describe(EventChoice choice, double treasury, Func<string, string> countryName)
+        private static string Describe(EventChoice choice, GameState state, BalanceConfig config, Func<string, string> countryName)
         {
+            var effect = EventRules.Outcome(state, choice, config);
             var effects = new List<string>();
-            if (treasury != 0d)
-                effects.Add("казна " + Format.SignedMoney(treasury));
-            if (choice.Approval != 0f)
-                effects.Add("рейтинг " + Format.SignedInt(Mathf.RoundToInt(choice.Approval)));
-            if (choice.Army != 0f)
-                effects.Add("армия " + Format.SignedInt(Mathf.RoundToInt(choice.Army)));
-            if (choice.GdpPercent != 0f)
-                effects.Add("ВВП " + Format.SignedPoints(choice.GdpPercent) + "%");
-            if (choice.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
-                effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(choice.Relation));
+            if (choice.NeedsArmy)
+                effects.Add($"армия {Format.Points(state.Army)} из {Format.Points(choice.RequiredArmy)}: {(EventRules.Passes(state, choice) ? "успех" : "провал")}");
+            if (effect.TreasuryBillions != 0d)
+                effects.Add("казна " + Format.SignedMoney(effect.TreasuryBillions));
+            if (effect.Approval != 0f)
+                effects.Add("рейтинг " + Format.SignedInt(Mathf.RoundToInt(effect.Approval)));
+            if (effect.Army != 0f)
+                effects.Add("армия " + Format.SignedInt(Mathf.RoundToInt(effect.Army)));
+            if (effect.GdpPercent != 0f)
+                effects.Add("ВВП " + Format.SignedPoints(effect.GdpPercent) + "%");
+            if (effect.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
+                effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(effect.Relation));
 
             return $"{choice.Label}\n<size=70%><alpha=#AA>{string.Join(", ", effects)}";
         }

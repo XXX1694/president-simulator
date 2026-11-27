@@ -215,7 +215,7 @@ namespace PresidentSimulator.UI
                 return;
 
             AudioDirector.Play(SoundId.Event);
-            _eventPopup.Show(pending, choice => EventRules.ScaledTreasury(_state, choice, _balance), CountryName);
+            _eventPopup.Show(pending, _state, _balance, CountryName);
         }
 
         private void OnEventChosen(EventChoice choice)

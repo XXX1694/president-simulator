@@ -51,6 +51,9 @@ namespace PresidentSimulator.Events
 
         public static bool IsEligible(GameState state, EventDefinition definition)
         {
+            if (state.Month < definition.MinMonth)
+                return false;
+
             foreach (var choice in definition.Choices)
             {
                 if (!string.IsNullOrEmpty(choice.RelationCountryId) && DiplomacyRules.Find(state, choice.RelationCountryId) == null)
@@ -60,21 +63,26 @@ namespace PresidentSimulator.Events
             return true;
         }
 
-        public static double ScaledTreasury(GameState state, EventChoice choice, BalanceConfig config)
+        public static bool Passes(GameState state, EventChoice choice) => !choice.NeedsArmy || state.Army >= choice.RequiredArmy;
+
+        public static EventEffect Outcome(GameState state, EventChoice choice, BalanceConfig config)
         {
-            return choice.TreasuryBillions * state.Gdp / config.ReferenceGdpBillions;
+            var effect = Passes(state, choice) ? choice.Success : choice.Failure;
+            var treasury = effect.TreasuryBillions * state.Gdp / config.ReferenceGdpBillions;
+            return new EventEffect(treasury, effect.Approval, effect.Army, effect.GdpPercent, effect.Relation);
         }
 
         public static void Apply(GameState state, EventChoice choice, BalanceConfig config)
         {
-            state.Treasury += ScaledTreasury(state, choice, config);
-            state.Approval = Mathf.Clamp(state.Approval + choice.Approval, 0f, MaxStat);
-            state.Army = Mathf.Clamp(state.Army + choice.Army, 0f, MaxStat);
-            state.Gdp *= 1d + choice.GdpPercent / Percent;
+            var effect = Outcome(state, choice, config);
+            state.Treasury += effect.TreasuryBillions;
+            state.Approval = Mathf.Clamp(state.Approval + effect.Approval, 0f, MaxStat);
+            state.Army = Mathf.Clamp(state.Army + effect.Army, 0f, MaxStat);
+            state.Gdp *= 1d + effect.GdpPercent / Percent;
 
             var relation = DiplomacyRules.Find(state, choice.RelationCountryId);
             if (relation != null)
-                DiplomacyRules.ChangeRelation(relation, choice.Relation);
+                DiplomacyRules.ChangeRelation(relation, effect.Relation);
 
             state.LastEventId = state.PendingEventId;
             state.PendingEventId = string.Empty;
