@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Flag_UZB
-  m_Shader: {fileID: 4800000, guid: 26170b72718024e6093a9d3354132232, type: 3}
+  m_Shader: {fileID: 4800000, guid: 21df3be6981db4635933b6776ddc00d2, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -55,13 +55,17 @@ Material:
     - _BlendOp: 0
     - _Cull: 0
     - _Cutoff: 0.5
+    - _Disc: 0.86
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _Edge: 0.4
+    - _Focus: -1
     - _Frequency: 6.5
     - _QueueOffset: 0
+    - _RimWidth: 0.11
     - _SampleGI: 0
     - _Shade: 0.3
+    - _Sheen: 0.16
     - _Speed: 4
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
@@ -71,5 +75,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _HaloColor: {r: 0.02, g: 0.05, b: 0.09, a: 0.5}
+    - _RimColor: {r: 0.97, g: 0.98, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

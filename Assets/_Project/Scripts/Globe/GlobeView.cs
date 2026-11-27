@@ -23,6 +23,11 @@ namespace PresidentSimulator.Globe
         [SerializeField] private float _lateralOffset;
         [SerializeField, Range(0f, 40f)] private float _maxTiltDegrees = 22f;
         [SerializeField, Min(0f)] private float _labelVisibility = 0.085f;
+        [SerializeField, Min(0.01f)] private float _referenceHeight = 1.2f;
+        [SerializeField, Range(0f, 1f)] private float _pinZoomExponent = 0.5f;
+        [SerializeField] private Vector2 _pinScaleRange = new(0.75f, 1.45f);
+        [SerializeField, Range(0f, 1f)] private float _borderZoomExponent = 0.75f;
+        [SerializeField] private Vector2 _borderScaleRange = new(0.6f, 1.9f);
 
         private Vector2 _focus;
         private Vector2 _focusVelocity;
@@ -32,6 +37,7 @@ namespace PresidentSimulator.Globe
         private float _currentDistance = 3f;
         private GlobeCountry _selected;
         private bool _spinPaused;
+        private float _scaledHeight = float.NegativeInfinity;
 
         public event Action<CountryDefinition> CountrySelected;
 
@@ -46,6 +52,7 @@ namespace PresidentSimulator.Globe
             _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             PlaceCamera(_currentFocus, _currentDistance);
             UpdateLabels();
+            UpdateZoomScale();
         }
 
         public void Focus(Vector2 geo, float distance)
@@ -146,6 +153,19 @@ namespace PresidentSimulator.Globe
             var height = Mathf.Max(0.01f, _currentDistance - 1f);
             foreach (var country in _countries)
                 country.SetLabelVisible(country.Country.LabelSize / height >= _labelVisibility);
+        }
+
+        private void UpdateZoomScale()
+        {
+            var height = _currentDistance - 1f;
+            if (Mathf.Approximately(height, _scaledHeight))
+                return;
+
+            _scaledHeight = height;
+            var pinScale = GlobeMath.ZoomScale(height, _referenceHeight, _pinZoomExponent, _pinScaleRange);
+            var borderScale = GlobeMath.ZoomScale(height, _referenceHeight, _borderZoomExponent, _borderScaleRange);
+            foreach (var country in _countries)
+                country.SetZoomScale(pinScale, borderScale);
         }
 
         private void PlaceCamera(Vector2 focus, float distance)

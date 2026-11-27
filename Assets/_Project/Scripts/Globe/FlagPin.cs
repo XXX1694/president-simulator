@@ -12,7 +12,7 @@ namespace PresidentSimulator.Globe
         [SerializeField, Min(0f)] private float _introDelay;
         [SerializeField, Min(0.01f)] private float _introDuration = 0.6f;
         [SerializeField, Min(0f)] private float _overshoot = 1.9f;
-        [SerializeField, Min(1f)] private float _highlightScale = 1.35f;
+        [SerializeField, Min(1f)] private float _highlightScale = 1.25f;
         [SerializeField, Min(0.01f)] private float _highlightSpeed = 9f;
 
         private MaterialPropertyBlock _block;
@@ -21,6 +21,7 @@ namespace PresidentSimulator.Globe
         private float _introTime;
         private float _highlight;
         private bool _highlighted;
+        private float _zoomScale = 1f;
 
         private void OnEnable()
         {
@@ -49,6 +50,15 @@ namespace PresidentSimulator.Globe
             _pulse.SetPropertyBlock(_block);
         }
 
+        public void SetZoomScale(float scale)
+        {
+            if (Mathf.Approximately(_zoomScale, scale))
+                return;
+
+            _zoomScale = scale;
+            Apply();
+        }
+
         private void Apply()
         {
             if (!_measured)
@@ -58,8 +68,8 @@ namespace PresidentSimulator.Globe
             }
 
             var intro = Grow(Mathf.Clamp01(_introTime / _introDuration));
-            _body.localScale = Vector3.one * (intro * Mathf.Lerp(1f, _highlightScale, Mathf.SmoothStep(0f, 1f, _highlight)));
-            _pulse.transform.localScale = _pulseSize * Mathf.Clamp01(intro);
+            _body.localScale = Vector3.one * (intro * _zoomScale * Mathf.Lerp(1f, _highlightScale, Mathf.SmoothStep(0f, 1f, _highlight)));
+            _pulse.transform.localScale = _pulseSize * (Mathf.Clamp01(intro) * _zoomScale);
         }
 
         private float Grow(float progress)

@@ -11,14 +11,12 @@ namespace PresidentSimulator.Globe
 
         [SerializeField] private CountryDefinition _country;
         [SerializeField] private MeshRenderer _surface;
-        [SerializeField] private LineRenderer _border;
+        [SerializeField] private CountryBorder _border;
         [SerializeField] private TMP_Text _label;
         [SerializeField] private FlagPin _pin;
         [SerializeField] private Material _labelStyle;
         [SerializeField] private Color _labelColor = Color.white;
         [SerializeField] private Color _playerLabelColor = Color.yellow;
-        [SerializeField, Min(0f)] private float _borderWidth = 0.0035f;
-        [SerializeField, Min(0f)] private float _playerBorderWidth = 0.006f;
         [SerializeField, Min(1f)] private float _playerLabelScale = 1.5f;
         [SerializeField] private Color _playerFill = new(0.18f, 0.7f, 0.78f);
         [SerializeField] private Color _friendlyFill = new(0.4f, 0.7f, 0.42f);
@@ -82,7 +80,6 @@ namespace PresidentSimulator.Globe
         public void SetPlayer(bool isPlayer)
         {
             _isPlayer = isPlayer;
-            _border.widthMultiplier = isPlayer ? _playerBorderWidth : _borderWidth;
             _label.color = isPlayer ? _playerLabelColor : _labelColor;
             _label.transform.localScale = Vector3.one * (isPlayer ? _playerLabelScale : 1f);
             Refresh();
@@ -124,6 +121,15 @@ namespace PresidentSimulator.Globe
         {
             _selected = selected;
             Refresh();
+        }
+
+        public void SetZoomScale(float pinScale, float borderScale)
+        {
+            if (_pin != null)
+                _pin.SetZoomScale(pinScale);
+
+            if (_border != null)
+                _border.SetZoomScale(borderScale);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -193,9 +199,12 @@ namespace PresidentSimulator.Globe
             if (_border == null)
                 return;
 
-            var border = _selected ? _selectedBorderColor : _isPlayer ? _playerBorderColor : _borderColor;
-            _border.startColor = border;
-            _border.endColor = border;
+            if (_selected)
+                _border.Show(_selectedBorderColor, BorderEmphasis.Selected);
+            else if (_isPlayer)
+                _border.Show(_playerBorderColor, BorderEmphasis.Player);
+            else
+                _border.Show(_borderColor, BorderEmphasis.None);
         }
     }
 }
