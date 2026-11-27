@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: Drought
   m_EditorClassIdentifier: 
   _id: Drought
-  _title: 'Засуха'
-  _text: 'Урожай зерна под угрозой.'
+  _title: "\u0417\u0430\u0441\u0443\u0445\u0430"
+  _text: "\u0423\u0440\u043E\u0436\u0430\u0439 \u0437\u0435\u0440\u043D\u0430 \u043F\u043E\u0434 \u0443\u0433\u0440\u043E\u0437\u043E\u0439."
+  _art: {fileID: 21300000, guid: 6da65a21faf5d439ca43ec1656b77832, type: 3}
   _choices:
-  - _label: 'Субсидии фермерам'
+  - _label: "\u0421\u0443\u0431\u0441\u0438\u0434\u0438\u0438 \u0444\u0435\u0440\u043C\u0435\u0440\u0430\u043C"
     _treasuryBillions: -3
     _approval: 3
     _army: 0
     _gdpPercent: 0
     _relationCountryId: 
     _relation: 0
-  - _label: 'Не вмешиваться'
+  - _label: "\u041D\u0435 \u0432\u043C\u0435\u0448\u0438\u0432\u0430\u0442\u044C\u0441\u044F"
     _treasuryBillions: 0
     _approval: -4
     _army: 0

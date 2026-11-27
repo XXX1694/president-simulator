@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: GasTransit
   m_EditorClassIdentifier: 
   _id: GasTransit
-  _title: 'Транзит газа'
-  _text: 'Россия просит снизить тариф.'
+  _title: "\u0422\u0440\u0430\u043D\u0437\u0438\u0442 \u0433\u0430\u0437\u0430"
+  _text: "\u0420\u043E\u0441\u0441\u0438\u044F \u043F\u0440\u043E\u0441\u0438\u0442 \u0441\u043D\u0438\u0437\u0438\u0442\u044C \u0442\u0430\u0440\u0438\u0444."
+  _art: {fileID: 21300000, guid: 46fe421c443184183bff152e71485bcd, type: 3}
   _choices:
-  - _label: 'Снизить'
+  - _label: "\u0421\u043D\u0438\u0437\u0438\u0442\u044C"
     _treasuryBillions: -2
     _approval: 0
     _army: 0
     _gdpPercent: 0
     _relationCountryId: RUS
     _relation: 10
-  - _label: 'Поднять'
+  - _label: "\u041F\u043E\u0434\u043D\u044F\u0442\u044C"
     _treasuryBillions: 3
     _approval: 0
     _army: 0

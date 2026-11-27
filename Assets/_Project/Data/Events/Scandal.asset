@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: Scandal
   m_EditorClassIdentifier: 
   _id: Scandal
-  _title: 'Коррупционный скандал'
-  _text: 'Министра обвиняют во взятках.'
+  _title: "\u041A\u043E\u0440\u0440\u0443\u043F\u0446\u0438\u043E\u043D\u043D\u044B\u0439 \u0441\u043A\u0430\u043D\u0434\u0430\u043B"
+  _text: "\u041C\u0438\u043D\u0438\u0441\u0442\u0440\u0430 \u043E\u0431\u0432\u0438\u043D\u044F\u044E\u0442 \u0432\u043E \u0432\u0437\u044F\u0442\u043A\u0430\u0445."
+  _art: {fileID: 21300000, guid: 01299877b39b945f9ba356f94c15685f, type: 3}
   _choices:
-  - _label: 'Уволить министра'
+  - _label: "\u0423\u0432\u043E\u043B\u0438\u0442\u044C \u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430"
     _treasuryBillions: 0
     _approval: 3
     _army: 0
     _gdpPercent: -0.3
     _relationCountryId: 
     _relation: 0
-  - _label: 'Замять'
+  - _label: "\u0417\u0430\u043C\u044F\u0442\u044C"
     _treasuryBillions: 1
     _approval: -4
     _army: 0

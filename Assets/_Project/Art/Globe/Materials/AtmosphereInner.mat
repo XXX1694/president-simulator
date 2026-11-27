@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: StudioSky
-  m_Shader: {fileID: 103, guid: 0000000000000000f000000000000000, type: 0}
+  m_Name: AtmosphereInner
+  m_Shader: {fileID: 4800000, guid: 093f994be7d5c44c7b783b173b4dde3c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -22,16 +22,13 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _Tex:
-        m_Texture: {fileID: 8900000, guid: 7b93d26a70e7044368e7da42e63a186d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Exposure: 1.1
-    - _Rotation: 0
+    - _Inner: 1
+    - _Intensity: 0.8
+    - _Power: 3.2
     m_Colors:
-    - _Tint: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+    - _Color: {r: 0.3, g: 0.7, b: 0.95, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

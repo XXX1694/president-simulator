@@ -34,12 +34,12 @@ namespace PresidentSimulator.UI
 
             _button.interactable = available && !active;
             _background.color = researched ? _palette.Gold : _palette.PanelLight;
-            _border.color = active ? _palette.GoldBright : _palette.GoldDim;
+            _border.color = active ? _palette.Accent : _palette.GoldDim;
             _progress.fillAmount = researched ? 0f : points / _tech.Cost;
 
             var status = researched
                 ? TechTexts.Effects(_tech)
-                : $"{Format.Decimal(points)} / {Format.Decimal(_tech.Cost)} · {TechTexts.Effects(_tech)}";
+                : $"{Format.Decimal(points)} из {Format.Decimal(_tech.Cost)}, {TechTexts.Effects(_tech)}";
             _label.text = $"{_tech.Title}\n<size=68%><alpha=#BB>{status}";
             _label.color = researched ? _palette.Background : _palette.Text;
             _label.alpha = researched || available ? 1f : LockedAlpha;

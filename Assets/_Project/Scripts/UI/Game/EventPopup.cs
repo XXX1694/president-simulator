@@ -12,6 +12,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private ModalWindow _window;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _text;
+        [SerializeField] private Image _art;
         [SerializeField] private Button[] _choices = Array.Empty<Button>();
         [SerializeField] private TMP_Text[] _labels = Array.Empty<TMP_Text>();
 
@@ -35,6 +36,8 @@ namespace PresidentSimulator.UI
             _current = definition;
             _title.text = definition.Title;
             _text.text = definition.Text;
+            _art.sprite = definition.Art;
+            _art.transform.parent.gameObject.SetActive(definition.Art != null);
             for (var i = 0; i < _choices.Length; i++)
             {
                 var available = i < definition.Choices.Count;
@@ -71,7 +74,7 @@ namespace PresidentSimulator.UI
             if (choice.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
                 effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(choice.Relation));
 
-            return $"{choice.Label}\n<size=70%><alpha=#AA>{string.Join(" · ", effects)}";
+            return $"{choice.Label}\n<size=70%><alpha=#AA>{string.Join(", ", effects)}";
         }
     }
 }

@@ -19,7 +19,7 @@ namespace PresidentSimulator.UI
                 parts.Add("рейтинг " + Format.SignedInt(Mathf.RoundToInt(tech.ApprovalBonus)));
             if (tech.InterestReduction != 0f)
                 parts.Add("проценты по долгу −" + Format.Percentage(tech.InterestReduction));
-            return string.Join(" · ", parts);
+            return string.Join(", ", parts);
         }
     }
 }

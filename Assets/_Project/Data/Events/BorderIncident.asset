@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: BorderIncident
   m_EditorClassIdentifier: 
   _id: BorderIncident
-  _title: 'Инцидент на границе'
-  _text: 'Перестрелка на кыргызском участке.'
+  _title: "\u0418\u043D\u0446\u0438\u0434\u0435\u043D\u0442 \u043D\u0430 \u0433\u0440\u0430\u043D\u0438\u0446\u0435"
+  _text: "\u041F\u0435\u0440\u0435\u0441\u0442\u0440\u0435\u043B\u043A\u0430 \u043D\u0430 \u043A\u044B\u0440\u0433\u044B\u0437\u0441\u043A\u043E\u043C \u0443\u0447\u0430\u0441\u0442\u043A\u0435."
+  _art: {fileID: 21300000, guid: 460c3bf5d0a4e4739b565f9caafe0c9b, type: 3}
   _choices:
-  - _label: 'Переговоры'
+  - _label: "\u041F\u0435\u0440\u0435\u0433\u043E\u0432\u043E\u0440\u044B"
     _treasuryBillions: 0
     _approval: 0
     _army: 0
     _gdpPercent: 0
     _relationCountryId: KGZ
     _relation: 8
-  - _label: 'Усилить границу'
+  - _label: "\u0423\u0441\u0438\u043B\u0438\u0442\u044C \u0433\u0440\u0430\u043D\u0438\u0446\u0443"
     _treasuryBillions: -1
     _approval: 0
     _army: 4

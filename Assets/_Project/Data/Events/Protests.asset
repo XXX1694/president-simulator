@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: Protests
   m_EditorClassIdentifier: 
   _id: Protests
-  _title: 'Протесты'
-  _text: 'Люди вышли на площади.'
+  _title: "\u041F\u0440\u043E\u0442\u0435\u0441\u0442\u044B"
+  _text: "\u041B\u044E\u0434\u0438 \u0432\u044B\u0448\u043B\u0438 \u043D\u0430 \u043F\u043B\u043E\u0449\u0430\u0434\u0438."
+  _art: {fileID: 21300000, guid: 7c02f1182803b4466b08ff7ba0ff9f66, type: 3}
   _choices:
-  - _label: 'Пойти на уступки'
+  - _label: "\u041F\u043E\u0439\u0442\u0438 \u043D\u0430 \u0443\u0441\u0442\u0443\u043F\u043A\u0438"
     _treasuryBillions: -2
     _approval: 4
     _army: 0
     _gdpPercent: 0
     _relationCountryId: 
     _relation: 0
-  - _label: 'Разогнать'
+  - _label: "\u0420\u0430\u0437\u043E\u0433\u043D\u0430\u0442\u044C"
     _treasuryBillions: 0
     _approval: -6
     _army: 3

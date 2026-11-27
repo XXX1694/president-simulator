@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: OilBoom
   m_EditorClassIdentifier: 
   _id: OilBoom
-  _title: 'Нефть подорожала'
-  _text: 'Экспортные доходы растут.'
+  _title: "\u041D\u0435\u0444\u0442\u044C \u043F\u043E\u0434\u043E\u0440\u043E\u0436\u0430\u043B\u0430"
+  _text: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u043D\u044B\u0435 \u0434\u043E\u0445\u043E\u0434\u044B \u0440\u0430\u0441\u0442\u0443\u0442."
+  _art: {fileID: 21300000, guid: 4910368c14f274106b77f18e743a5242, type: 3}
   _choices:
-  - _label: 'В резерв'
+  - _label: "\u0412 \u0440\u0435\u0437\u0435\u0440\u0432"
     _treasuryBillions: 5
     _approval: 0
     _army: 0
     _gdpPercent: 0
     _relationCountryId: 
     _relation: 0
-  - _label: 'Раздать выплаты'
+  - _label: "\u0420\u0430\u0437\u0434\u0430\u0442\u044C \u0432\u044B\u043F\u043B\u0430\u0442\u044B"
     _treasuryBillions: 1
     _approval: 5
     _army: 0

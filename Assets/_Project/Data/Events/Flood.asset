@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: Flood
   m_EditorClassIdentifier: 
   _id: Flood
-  _title: 'Паводок'
-  _text: 'Затоплены посёлки на севере.'
+  _title: "\u041F\u0430\u0432\u043E\u0434\u043E\u043A"
+  _text: "\u0417\u0430\u0442\u043E\u043F\u043B\u0435\u043D\u044B \u043F\u043E\u0441\u0451\u043B\u043A\u0438 \u043D\u0430 \u0441\u0435\u0432\u0435\u0440\u0435."
+  _art: {fileID: 21300000, guid: ab8ab187158774eb793a448c0427a7db, type: 3}
   _choices:
-  - _label: 'Помочь регионам'
+  - _label: "\u041F\u043E\u043C\u043E\u0447\u044C \u0440\u0435\u0433\u0438\u043E\u043D\u0430\u043C"
     _treasuryBillions: -4
     _approval: 4
     _army: 0
     _gdpPercent: 0
     _relationCountryId: 
     _relation: 0
-  - _label: 'Экономить'
+  - _label: "\u042D\u043A\u043E\u043D\u043E\u043C\u0438\u0442\u044C"
     _treasuryBillions: 0
     _approval: -5
     _army: 0

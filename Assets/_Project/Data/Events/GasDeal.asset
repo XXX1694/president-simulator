@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: GasDeal
   m_EditorClassIdentifier: 
   _id: GasDeal
-  _title: 'Газовый контракт'
-  _text: 'Туркменистан предлагает дешёвый газ.'
+  _title: "\u0413\u0430\u0437\u043E\u0432\u044B\u0439 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442"
+  _text: "\u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u043D \u043F\u0440\u0435\u0434\u043B\u0430\u0433\u0430\u0435\u0442 \u0434\u0435\u0448\u0451\u0432\u044B\u0439 \u0433\u0430\u0437."
+  _art: {fileID: 21300000, guid: ff6f9610ae57d473d930cdea8ee9529b, type: 3}
   _choices:
-  - _label: 'Подписать'
+  - _label: "\u041F\u043E\u0434\u043F\u0438\u0441\u0430\u0442\u044C"
     _treasuryBillions: -1
     _approval: 0
     _army: 0
     _gdpPercent: 0.5
     _relationCountryId: TKM
     _relation: 8
-  - _label: 'Отказаться'
+  - _label: "\u041E\u0442\u043A\u0430\u0437\u0430\u0442\u044C\u0441\u044F"
     _treasuryBillions: 0
     _approval: 0
     _army: 0

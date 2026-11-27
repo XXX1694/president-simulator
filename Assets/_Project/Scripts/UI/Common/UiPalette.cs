@@ -12,6 +12,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private Color _gold = new(0.788f, 0.643f, 0.38f);
         [SerializeField] private Color _goldBright = new(0.894f, 0.773f, 0.553f);
         [SerializeField] private Color _goldDim = new(0.553f, 0.459f, 0.282f);
+        [SerializeField] private Color _accent = new(0.184f, 0.702f, 0.776f);
         [SerializeField] private Color _text = new(0.929f, 0.902f, 0.839f);
         [SerializeField] private Color _textDim = new(0.663f, 0.69f, 0.639f);
         [SerializeField] private Color _positive = new(0.525f, 0.753f, 0.541f);
@@ -34,6 +35,7 @@ namespace PresidentSimulator.UI
         public Color Gold => _gold;
         public Color GoldBright => _goldBright;
         public Color GoldDim => _goldDim;
+        public Color Accent => _accent;
         public Color Text => _text;
         public Color TextDim => _textDim;
         public Color Positive => _positive;
