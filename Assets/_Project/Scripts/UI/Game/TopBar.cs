@@ -22,6 +22,21 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _date;
         [SerializeField] private TMP_Text _term;
         [SerializeField] private Image _termFill;
+        [SerializeField] private StatDelta _treasuryDelta;
+        [SerializeField] private StatDelta _gdpDelta;
+        [SerializeField] private StatDelta _approvalDelta;
+        [SerializeField] private StatDelta _armyDelta;
+        [SerializeField] private Image _researchFill;
+        [SerializeField] private GameObject _researchIdle;
+
+        private const double MoneyEpsilon = 0.005d;
+        private const float PointEpsilon = 0.05f;
+
+        private int _lastMonth = -1;
+        private double _lastTreasury;
+        private double _lastGdp;
+        private float _lastApproval;
+        private float _lastArmy;
 
         public void Bind(GameState state, CountryDefinition country)
         {
@@ -40,6 +55,42 @@ namespace PresidentSimulator.UI
             _date.text = GameCalendar.Format(_balance.StartYear, month);
             _term.text = $"Месяц {month + 1} из {_balance.TermLengthMonths}";
             _termFill.fillAmount = (float)state.Month / _balance.TermLengthMonths;
+            ShowDeltas(state);
+        }
+
+        public void ShowResearch(bool active, float progress)
+        {
+            _researchFill.fillAmount = active ? Mathf.Max(0.04f, progress) : 0f;
+            _researchIdle.SetActive(!active);
+        }
+
+        private void ShowDeltas(GameState state)
+        {
+            if (_lastMonth >= 0 && state.Month == _lastMonth + 1)
+            {
+                ShowMoney(_treasuryDelta, state.Treasury - _lastTreasury);
+                ShowMoney(_gdpDelta, state.Gdp - _lastGdp);
+                ShowPoints(_approvalDelta, state.Approval - _lastApproval);
+                ShowPoints(_armyDelta, state.Army - _lastArmy);
+            }
+
+            _lastMonth = state.Month;
+            _lastTreasury = state.Treasury;
+            _lastGdp = state.Gdp;
+            _lastApproval = state.Approval;
+            _lastArmy = state.Army;
+        }
+
+        private void ShowMoney(StatDelta delta, double change)
+        {
+            if (System.Math.Abs(change) >= MoneyEpsilon)
+                delta.Show(Format.SignedAmount(change), _palette.Tone((float)change, _palette.TextDim));
+        }
+
+        private void ShowPoints(StatDelta delta, float change)
+        {
+            if (Mathf.Abs(change) >= PointEpsilon)
+                delta.Show(Format.SignedPoints(change), _palette.Tone(change, _palette.TextDim));
         }
 
         private Color ApprovalColor(float approval)

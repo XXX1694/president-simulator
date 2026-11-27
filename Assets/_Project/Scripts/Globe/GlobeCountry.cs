@@ -18,6 +18,13 @@ namespace PresidentSimulator.Globe
         [SerializeField, Min(0f)] private float _borderWidth = 0.0035f;
         [SerializeField, Min(0f)] private float _playerBorderWidth = 0.006f;
         [SerializeField, Min(1f)] private float _playerLabelScale = 1.5f;
+        [SerializeField] private Color _playerFill = new(0.18f, 0.7f, 0.78f);
+        [SerializeField] private Color _friendlyFill = new(0.4f, 0.7f, 0.42f);
+        [SerializeField] private Color _neutralFill = new(0.79f, 0.64f, 0.38f);
+        [SerializeField] private Color _hostileFill = new(0.71f, 0.28f, 0.24f);
+        [SerializeField] private Color _distantFill = new(0.55f, 0.58f, 0.55f);
+        [SerializeField, Range(0f, 1f)] private float _distantAlphaScale = 0.45f;
+        [SerializeField, Min(0.01f)] private float _labelFadeSpeed = 6f;
         [SerializeField] private bool _isPlayer;
         [SerializeField, Range(0f, 1f)] private float _fillAlpha = 0.45f;
         [SerializeField, Range(0f, 1f)] private float _hoverAlpha = 0.65f;
@@ -33,6 +40,11 @@ namespace PresidentSimulator.Globe
         private bool _hovered;
         private bool _selected;
         private float _lift;
+        private Color _fill;
+        private float _alphaScale = 1f;
+        private bool _hasFill;
+        private float _labelAlpha = 1f;
+        private float _labelTarget = 1f;
 
         public CountryDefinition Country => _country;
 
@@ -45,6 +57,7 @@ namespace PresidentSimulator.Globe
 
         private void Update()
         {
+            FadeLabel();
             var target = _hovered || _selected ? 1f : 0f;
             if (Mathf.Approximately(_lift, target))
                 return;
@@ -61,6 +74,16 @@ namespace PresidentSimulator.Globe
             _label.transform.localScale = Vector3.one * (isPlayer ? _playerLabelScale : 1f);
             Refresh();
         }
+
+        public void ShowRelation(int? relation)
+        {
+            _hasFill = true;
+            _alphaScale = _isPlayer || relation.HasValue ? 1f : _distantAlphaScale;
+            _fill = _isPlayer ? _playerFill : relation.HasValue ? RelationColor(relation.Value) : _distantFill;
+            Refresh();
+        }
+
+        public void SetLabelVisible(bool visible) => _labelTarget = visible ? 1f : 0f;
 
         public void SetSelected(bool selected)
         {
@@ -89,6 +112,23 @@ namespace PresidentSimulator.Globe
                 _globe.SelectFromGlobe(this);
         }
 
+        private void FadeLabel()
+        {
+            if (Mathf.Approximately(_labelAlpha, _labelTarget))
+                return;
+
+            _labelAlpha = Mathf.MoveTowards(_labelAlpha, _labelTarget, Time.unscaledDeltaTime * _labelFadeSpeed);
+            _label.alpha = _labelAlpha;
+        }
+
+        private Color RelationColor(int relation)
+        {
+            const float range = 100f;
+            return relation >= 0
+                ? Color.Lerp(_neutralFill, _friendlyFill, relation / range)
+                : Color.Lerp(_neutralFill, _hostileFill, -relation / range);
+        }
+
         private bool IsInteractive => _globe != null && _globe.Interactive;
 
         private void Refresh()
@@ -96,8 +136,8 @@ namespace PresidentSimulator.Globe
             if (_country == null || _surface == null || _block == null)
                 return;
 
-            var color = _country.MapColor;
-            color.a = _selected ? _selectedAlpha : _hovered ? _hoverAlpha : _fillAlpha;
+            var color = _hasFill ? _fill : _country.MapColor;
+            color.a = (_selected ? _selectedAlpha : _hovered ? _hoverAlpha : _fillAlpha) * (_selected || _hovered ? 1f : _alphaScale);
             _surface.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);
             _surface.SetPropertyBlock(_block);

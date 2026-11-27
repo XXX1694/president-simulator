@@ -21,6 +21,8 @@ namespace PresidentSimulator.UI
             return sign + Magnitude(System.Math.Abs(billions));
         }
 
+        public static string SignedAmount(double billions) => (billions < 0d ? "−" : "+") + System.Math.Abs(billions).ToString("0.00", Culture);
+
         public static string Percentage(float fraction) => (fraction * Percent).ToString("0", Culture) + "%";
 
         public static string SignedPercentage(float fraction)

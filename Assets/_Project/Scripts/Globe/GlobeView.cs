@@ -21,6 +21,8 @@ namespace PresidentSimulator.Globe
         [SerializeField] private float _idleSpinDegreesPerSecond;
         [SerializeField] private Vector2 _viewOffset = new(0f, -6f);
         [SerializeField] private float _lateralOffset;
+        [SerializeField, Range(0f, 40f)] private float _maxTiltDegrees = 22f;
+        [SerializeField, Min(0f)] private float _labelVisibility = 0.085f;
 
         private Vector2 _focus;
         private Vector2 _focusVelocity;
@@ -43,6 +45,7 @@ namespace PresidentSimulator.Globe
             _currentFocus = Vector2.SmoothDamp(_currentFocus, _focus, ref _focusVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             PlaceCamera(_currentFocus, _currentDistance);
+            UpdateLabels();
         }
 
         public void Focus(Vector2 geo, float distance)
@@ -114,10 +117,27 @@ namespace PresidentSimulator.Globe
             CountrySelected?.Invoke(null);
         }
 
+        public void ShowRelations(System.Func<CountryDefinition, int?> relationOf)
+        {
+            foreach (var country in _countries)
+                country.ShowRelation(relationOf(country.Country));
+        }
+
+        private void UpdateLabels()
+        {
+            var height = Mathf.Max(0.01f, _currentDistance - 1f);
+            foreach (var country in _countries)
+                country.SetLabelVisible(country.Country.LabelSize / height >= _labelVisibility);
+        }
+
         private void PlaceCamera(Vector2 focus, float distance)
         {
-            var position = transform.TransformPoint(GlobeMath.ToSphere(focus, distance));
-            var rotation = Quaternion.LookRotation(transform.position - position, transform.up);
+            var zoom = Mathf.InverseLerp(_maxDistance, _minDistance, distance);
+            var tilt = _maxTiltDegrees * zoom;
+            var eye = new Vector2(focus.x, Mathf.Clamp(focus.y - tilt, -MaxLatitude, MaxLatitude));
+            var target = transform.TransformPoint(GlobeMath.ToSphere(focus, 1f) * zoom);
+            var position = transform.TransformPoint(GlobeMath.ToSphere(eye, distance));
+            var rotation = Quaternion.LookRotation(target - position, transform.up);
             _camera.transform.SetPositionAndRotation(position - rotation * Vector3.right * _lateralOffset, rotation);
         }
     }

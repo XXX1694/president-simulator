@@ -418,14 +418,21 @@ MonoBehaviour:
   _label: {fileID: 2055169093023621487}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.65
   _selectedAlpha: 0.75
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -791,7 +798,7 @@ LineRenderer:
   - {x: 0.7027314, y: 0.67433673, z: -0.24588375}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -980,14 +987,21 @@ MonoBehaviour:
   _label: {fileID: 4015305055100333811}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.55
   _selectedAlpha: 0.62
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -1311,7 +1325,7 @@ LineRenderer:
   - {x: 0.62393767, y: 0.6628722, z: -0.42464396}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -1500,14 +1514,21 @@ MonoBehaviour:
   _label: {fileID: 6075328676661088716}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.55
   _selectedAlpha: 0.62
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -1686,7 +1707,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2868615961918967123, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1733,7 +1754,7 @@ MonoBehaviour:
   m_text: "\u0422\u0430\u0434\u0436\u0438\u043A\u0438\u0441\u0442\u0430\u043D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2868615961918967123, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2307,7 +2328,7 @@ LineRenderer:
   - {x: 0.73095447, y: 0.6098527, z: -0.32063302}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -2628,7 +2649,7 @@ LineRenderer:
   - {x: 0.72533184, y: 0.6481962, z: -0.25051093}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -2927,7 +2948,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2868615961918967123, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2974,7 +2995,7 @@ MonoBehaviour:
   m_text: "\u0410\u0444\u0433\u0430\u043D\u0438\u0441\u0442\u0430\u043D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2868615961918967123, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3496,7 +3517,7 @@ LineRenderer:
   - {x: 0.7423152, y: 0.6054217, z: -0.30241188}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -3866,14 +3887,21 @@ MonoBehaviour:
   _label: {fileID: 9211673120012095479}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.65
   _selectedAlpha: 0.75
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -4011,14 +4039,21 @@ MonoBehaviour:
   _label: {fileID: 7079830501703638599}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.55
   _selectedAlpha: 0.62
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -4156,14 +4191,21 @@ MonoBehaviour:
   _label: {fileID: 8303053880710368369}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.65
   _selectedAlpha: 0.75
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -4301,14 +4343,21 @@ MonoBehaviour:
   _label: {fileID: 7442884169818749174}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.55
   _selectedAlpha: 0.62
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -4415,7 +4464,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2868615961918967123, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4462,7 +4511,7 @@ MonoBehaviour:
   m_text: "\u0418\u0440\u0430\u043D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2868615961918967123, guid: ccc4737cc5cd34e1bbba5f9f180d27ac, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4604,6 +4653,8 @@ MonoBehaviour:
   _idleSpinDegreesPerSecond: 0
   _viewOffset: {x: 0, y: -6}
   _lateralOffset: 0
+  _maxTiltDegrees: 22
+  _labelVisibility: 0.085
 --- !u!1 &7068651963577563408
 GameObject:
   m_ObjectHideFlags: 0
@@ -4737,14 +4788,21 @@ MonoBehaviour:
   _label: {fileID: 259702453024009528}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.55
   _selectedAlpha: 0.62
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -5636,7 +5694,7 @@ LineRenderer:
   - {x: 0.70209885, y: 0.6759594, z: -0.24322101}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -6698,7 +6756,7 @@ LineRenderer:
   - {x: 0.88725513, y: 0.3691029, z: 0.29250935}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -6887,14 +6945,21 @@ MonoBehaviour:
   _label: {fileID: 8167732347497071815}
   _labelColor: {r: 0.929, g: 0.902, b: 0.839, a: 1}
   _playerLabelColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
-  _borderWidth: 0.0035
-  _playerBorderWidth: 0.006
+  _borderWidth: 0.0026
+  _playerBorderWidth: 0.0048
   _playerLabelScale: 1.5
+  _playerFill: {r: 0.184, g: 0.702, b: 0.776, a: 1}
+  _friendlyFill: {r: 0.525, g: 0.753, b: 0.541, a: 1}
+  _neutralFill: {r: 0.788, g: 0.643, b: 0.38, a: 1}
+  _hostileFill: {r: 0.878, g: 0.416, b: 0.373, a: 1}
+  _distantFill: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  _distantAlphaScale: 0.45
+  _labelFadeSpeed: 6
   _isPlayer: 0
-  _fillAlpha: 0.36
+  _fillAlpha: 0.42
   _hoverAlpha: 0.55
   _selectedAlpha: 0.62
-  _borderColor: {r: 0.08, g: 0.1, b: 0.08, a: 0.85}
+  _borderColor: {r: 0.93, g: 0.9, b: 0.84, a: 0.55}
   _playerBorderColor: {r: 0.894, g: 0.773, b: 0.553, a: 1}
   _selectedBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _liftScale: 1.006
@@ -7405,7 +7470,7 @@ LineRenderer:
   - {x: 0.6477157, y: 0.60623634, z: -0.4711286}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -9798,7 +9863,7 @@ LineRenderer:
   - {x: 0.55998504, y: 0.6806494, z: 0.48182294}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.0035
+    widthMultiplier: 0.0026
     widthCurve:
       serializedVersion: 2
       m_Curve:

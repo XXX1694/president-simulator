@@ -264,7 +264,17 @@ namespace PresidentSimulator.UI
             _policy.ShowForecast(_resolver.Forecast(_state), _state);
             _approvalPanel.Bind(_resolver, _state);
             _promiseTracker.Bind(_state, PromiseRules.Find(_promises, _state.PromiseId));
+            ShowResearch();
+            _globe.ShowRelations(RelationOf);
         }
+
+        private void ShowResearch()
+        {
+            var active = TechRules.Find(_techs, _state.ActiveTechId);
+            _topBar.ShowResearch(active != null, active != null ? TechRules.Points(_state, active) / active.Cost : 0f);
+        }
+
+        private int? RelationOf(CountryDefinition country) => DiplomacyRules.Find(_state, country.Id)?.Value;
 
         private RecordEntry RegisterRecord()
         {

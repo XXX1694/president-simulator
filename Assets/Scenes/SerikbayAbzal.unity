@@ -686,6 +686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 160840178}
   - component: {fileID: 160840179}
+  - component: {fileID: 160840180}
   m_Layer: 5
   m_Name: MenuPanel
   m_TagString: Untagged
@@ -743,6 +744,21 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &160840180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160840177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aed3fadeb05c43528ccd3e2ede792f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.SlideIn
+  _offset: {x: -160, y: 0}
+  _delay: 0.1
+  _duration: 0.7
 --- !u!1 &195268277
 GameObject:
   m_ObjectHideFlags: 0
@@ -7326,6 +7342,7 @@ GameObject:
   - component: {fileID: 1320483359}
   - component: {fileID: 1320483358}
   - component: {fileID: 1320483362}
+  - component: {fileID: 1320483363}
   m_Layer: 5
   m_Name: MainMenuCanvas
   m_TagString: Untagged
@@ -7450,6 +7467,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Audio.ButtonSounds
   _sound: 0
+--- !u!114 &1320483363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320483356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acecc47561c584c3aba9f835c7d5e593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.UiMotion
 --- !u!1 &1329561188
 GameObject:
   m_ObjectHideFlags: 0

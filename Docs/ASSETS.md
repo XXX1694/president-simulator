@@ -10,7 +10,7 @@
 | Карта Центральной Азии (контуры стран) | своя, упрощённые координаты вручную | собственная | `Assets/_Project/Data/World` | 2026-11-27 |
 | TMP Essential Resources (шейдеры, настройки, LiberationSans) | пакет com.unity.ugui (Unity) | Unity Companion License | `Assets/TextMesh Pro` | 2026-11-27 |
 | RoundedPanel.png, RoundedBorder.png, Circle.png, Ring.png | свои, сгенерированы скриптом | собственные | Панели, кнопки, маркеры | 2026-11-27 |
-| Текстура Земли 2k_earth_daymap.jpg | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
+| Текстуры Земли 8k_earth_daymap.jpg, 2k_earth_normal_map.tif, 2k_earth_specular_map.tif | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
 | HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
 | Флаги KZ, RU, CN, KG, UZ, TM, TJ, AF, IR (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
 | Границы стран (ne_50m_admin_0_countries, упрощены) | naturalearthdata.com | Public domain | `Data/World/*.asset` | 2026-11-27 |
@@ -18,7 +18,7 @@
 | Иконки интерфейса (32 шт.), орнаментальная лента | сгенерированы в Higgsfield (GPT Image 2.6), нарезаны и приведены к одному цвету | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Icons`, `Art/UI/OrnamentBand.png` | 2026-11-27 |
 | Иллюстрации событий, кризисов и обещаний (19 шт.) | сгенерированы в Higgsfield (GPT Image 2.6) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Events` | 2026-11-27 |
 | Портреты лидеров KAZ, TJK, AFG, IRN | сгенерированы в Higgsfield Soul 2.0, вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-11-27 |
-| Облака 2k_earth_clouds.jpg | solarsystemscope.com/textures | CC BY 4.0 — в титрах вместе с текстурой Земли | `Art/Globe/EarthClouds.png` | 2026-11-27 |
+| Облака 8k_earth_clouds.jpg (уменьшены до 4k) | solarsystemscope.com/textures | CC BY 4.0 — в титрах вместе с текстурой Земли | `Art/Globe/EarthClouds.png` | 2026-11-27 |
 | Starfield.png, шейдеры атмосферы и облаков | свои | собственные | `Art/Globe` | 2026-11-27 |
 | Музыка MenuTheme.mp3, GameAmbient.mp3 | сгенерирована в Higgsfield (ElevenLabs Music v2.5) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Audio/Music` | 2026-11-27 |
 | Звуки интерфейса (10 шт.) | свои, синтезированы скриптом (алгоритм Карплуса — Стронга) | собственные | `Audio/Sfx` | 2026-11-27 |

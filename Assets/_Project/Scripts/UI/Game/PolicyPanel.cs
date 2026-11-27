@@ -27,6 +27,9 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _forecastGrowth;
         [SerializeField] private TMP_Text _forecastApproval;
         [SerializeField] private TMP_Text _forecastArmy;
+        [SerializeField] private LayoutElement _economyBar;
+        [SerializeField] private LayoutElement _socialBar;
+        [SerializeField] private LayoutElement _defenseBar;
 
         private Policy _policy;
 
@@ -91,6 +94,9 @@ namespace PresidentSimulator.UI
             _economyShare.text = Format.Percentage(_policy.EconomyShare);
             _socialShare.text = Format.Percentage(_policy.SocialShare);
             _defenseShare.text = Format.Percentage(_policy.DefenseShare);
+            _economyBar.flexibleWidth = _policy.EconomyShare;
+            _socialBar.flexibleWidth = _policy.SocialShare;
+            _defenseBar.flexibleWidth = _policy.DefenseShare;
         }
 
         private static void SetRange(Slider slider, float min, float max)
