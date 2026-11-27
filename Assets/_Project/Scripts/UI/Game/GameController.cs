@@ -8,6 +8,7 @@ using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
 using PresidentSimulator.Globe;
+using PresidentSimulator.Promises;
 using PresidentSimulator.Records;
 using PresidentSimulator.World;
 using UnityEngine;
@@ -35,6 +36,9 @@ namespace PresidentSimulator.UI
         [SerializeField] private EventPopup _eventPopup;
         [SerializeField] private EventDefinition[] _events = Array.Empty<EventDefinition>();
         [SerializeField] private ApprovalPanel _approvalPanel;
+        [SerializeField] private PromisePopup _promisePopup;
+        [SerializeField] private PromiseTracker _promiseTracker;
+        [SerializeField] private PromiseDefinition[] _promises = Array.Empty<PromiseDefinition>();
         [SerializeField] private TechScreen _techScreen;
         [SerializeField] private Button _techButton;
         [SerializeField] private TechDefinition[] _techs = Array.Empty<TechDefinition>();
@@ -57,12 +61,12 @@ namespace PresidentSimulator.UI
 
         public GameState State => _state;
 
-        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen;
+        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen;
 
         private void Awake()
         {
             _saves = SaveSystem.CreateDefault();
-            _resolver = new TurnResolver(_balance, _techs);
+            _resolver = new TurnResolver(_balance, _techs, _promises);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
@@ -77,6 +81,7 @@ namespace PresidentSimulator.UI
             _negotiation.Changed += OnDiplomacyChanged;
             _negotiation.Closed += OnModalClosed;
             _eventPopup.Chosen += OnEventChosen;
+            _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
             _techScreen.Changed += OnDiplomacyChanged;
             _techScreen.Closed += OnModalClosed;
@@ -121,7 +126,7 @@ namespace PresidentSimulator.UI
 
         public void EndMonth()
         {
-            if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId))
+            if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId) || PromiseRules.NeedsChoice(_state, _promises))
                 return;
 
             var report = _resolver.Advance(_state);
@@ -132,7 +137,7 @@ namespace PresidentSimulator.UI
                 _toast.Hide();
                 AudioDirector.Play(_state.Outcome == GameOutcome.Reelected ? SoundId.Victory : SoundId.Defeat);
                 _approvalPanel.Hide();
-                _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1), RegisterRecord());
+                _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1), RegisterRecord(), PromiseRules.Find(_promises, _state.PromiseId));
                 return;
             }
 
@@ -184,6 +189,17 @@ namespace PresidentSimulator.UI
             RefreshAll();
             ClearSelection();
             ShowPendingEvent();
+            if (PromiseRules.NeedsChoice(_state, _promises))
+                _promisePopup.Show(PromiseRules.Offer(_state, _promises));
+        }
+
+        private void OnPromiseChosen(PromiseDefinition promise)
+        {
+            _state.PromiseId = promise.Id;
+            AudioDirector.Play(SoundId.Confirm);
+            Autosave();
+            RefreshAll();
+            OnModalClosed();
         }
 
         private void Autosave()
@@ -247,6 +263,7 @@ namespace PresidentSimulator.UI
         {
             _policy.ShowForecast(_resolver.Forecast(_state), _state);
             _approvalPanel.Bind(_resolver, _state);
+            _promiseTracker.Bind(_state, PromiseRules.Find(_promises, _state.PromiseId));
         }
 
         private RecordEntry RegisterRecord()
@@ -324,7 +341,7 @@ namespace PresidentSimulator.UI
 
         private void OnMenuAction(InputAction.CallbackContext context)
         {
-            if (_end.IsOpen || _eventPopup.IsOpen)
+            if (_end.IsOpen || _eventPopup.IsOpen || _promisePopup.IsOpen)
                 return;
 
             if (_negotiation.IsOpen)

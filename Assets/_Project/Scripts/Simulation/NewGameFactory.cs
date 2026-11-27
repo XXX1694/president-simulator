@@ -15,6 +15,7 @@ namespace PresidentSimulator.Simulation
                 Difficulty = difficulty,
                 Month = 0,
                 Gdp = country.StartGdpBillions,
+                StartGdp = country.StartGdpBillions,
                 Treasury = country.StartTreasuryBillions,
                 Approval = country.StartApproval,
                 Army = country.StartArmy,

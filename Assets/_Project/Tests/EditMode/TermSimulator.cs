@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
+using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
 
@@ -13,13 +14,15 @@ namespace PresidentSimulator.Tests
         private readonly IReadOnlyList<TechDefinition> _techs;
         private readonly IReadOnlyList<EventDefinition> _events;
         private readonly TurnResolver _resolver;
+        private readonly IReadOnlyList<PromiseDefinition> _promises;
 
-        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events)
+        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises)
         {
             _config = config;
             _techs = techs;
             _events = events;
-            _resolver = new TurnResolver(config, techs);
+            _promises = promises;
+            _resolver = new TurnResolver(config, techs, promises);
             Diplomacy = new DiplomacyRules(config);
         }
 
@@ -29,6 +32,9 @@ namespace PresidentSimulator.Tests
 
         public GameState Run(GameState state, Action<GameState, TermSimulator> eachMonth, Func<EventDefinition, int> chooseEvent)
         {
+            if (PromiseRules.NeedsChoice(state, _promises))
+                state.PromiseId = PromiseRules.Offer(state, _promises)[0].Id;
+
             while (!state.IsOver)
             {
                 eachMonth(state, this);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Promises;
 using PresidentSimulator.Technology;
 using UnityEngine;
 
@@ -15,11 +16,13 @@ namespace PresidentSimulator.Simulation
 
         private readonly BalanceConfig _config;
         private readonly IReadOnlyList<TechDefinition> _techs;
+        private readonly IReadOnlyList<PromiseDefinition> _promises;
 
-        public TurnResolver(BalanceConfig config, IReadOnlyList<TechDefinition> techs = null)
+        public TurnResolver(BalanceConfig config, IReadOnlyList<TechDefinition> techs = null, IReadOnlyList<PromiseDefinition> promises = null)
         {
             _config = config;
             _techs = techs;
+            _promises = promises;
         }
 
         public Forecast Forecast(GameState state)
@@ -54,12 +57,22 @@ namespace PresidentSimulator.Simulation
             state.LastAnnualGrowth = growth;
             var completed = TechRules.Advance(state, _techs, _config);
             state.Month++;
+            ApplyPromise(state);
             state.Outcome = EvaluateOutcome(state);
 
             return new MonthReport(state.Month, gdpDelta, treasuryDelta, approvalDelta, armyDelta, growth, shock, state.Outcome, completed != null ? completed.Title : null);
         }
 
         public int MonthsLeft(GameState state) => Math.Max(0, _config.TermLengthMonths - state.Month);
+
+        private void ApplyPromise(GameState state)
+        {
+            if (state.Month < _config.TermLengthMonths)
+                return;
+
+            state.PromiseEffect = PromiseRules.ElectionEffect(state, PromiseRules.Find(_promises, state.PromiseId));
+            state.Approval = Mathf.Clamp(state.Approval + state.PromiseEffect, 0f, MaxStat);
+        }
 
         private GameOutcome EvaluateOutcome(GameState state)
         {

@@ -22,6 +22,9 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public Policy Policy { get; set; } = new();
         [field: SerializeField] public GameOutcome Outcome { get; set; }
         [field: SerializeField] public List<RelationState> Relations { get; set; } = new();
+        [field: SerializeField] public string PromiseId { get; set; }
+        [field: SerializeField] public double StartGdp { get; set; }
+        [field: SerializeField] public float PromiseEffect { get; set; }
         [field: SerializeField] public string PendingEventId { get; set; }
         [field: SerializeField] public string LastEventId { get; set; }
         [field: SerializeField] public List<string> ResearchedTechIds { get; set; } = new();

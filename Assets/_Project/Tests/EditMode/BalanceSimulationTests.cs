@@ -5,6 +5,7 @@ using System.Text;
 using NUnit.Framework;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
+using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
 using PresidentSimulator.World;
@@ -23,6 +24,7 @@ namespace PresidentSimulator.Tests
         private MapDefinition _map;
         private TechDefinition[] _techs;
         private EventDefinition[] _events;
+        private PromiseDefinition[] _promises;
 
         [OneTimeSetUp]
         public void LoadData()
@@ -31,6 +33,7 @@ namespace PresidentSimulator.Tests
             _map = AssetDatabase.LoadAssetAtPath<MapDefinition>(DataRoot + "World/CentralAsiaMap.asset");
             _techs = LoadAll<TechDefinition>("Technology").OrderBy(tech => tech.Cost).ThenBy(tech => tech.Id).ToArray();
             _events = LoadAll<EventDefinition>("Events").OrderBy(item => item.Id).ToArray();
+            _promises = LoadAll<PromiseDefinition>("Promises").OrderBy(item => item.Id).ToArray();
         }
 
         [Test]
@@ -137,7 +140,7 @@ namespace PresidentSimulator.Tests
             for (var seed = 1; seed <= Seeds; seed++)
             {
                 var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty);
-                results.Add(new TermSimulator(_config, _techs, _events).Run(state, play, BestChoice));
+                results.Add(new TermSimulator(_config, _techs, _events, _promises).Run(state, play, BestChoice));
             }
 
             return results;
