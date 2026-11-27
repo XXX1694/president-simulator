@@ -117,6 +117,24 @@ namespace PresidentSimulator.Globe
             CountrySelected?.Invoke(null);
         }
 
+        public void ShowFills(bool visible)
+        {
+            foreach (var country in _countries)
+                country.SetFillVisible(visible);
+        }
+
+        public void ShowLabels(bool visible)
+        {
+            foreach (var country in _countries)
+                country.SetLabelsEnabled(visible);
+        }
+
+        public void ShowPins(bool visible)
+        {
+            foreach (var country in _countries)
+                country.SetPinVisible(visible);
+        }
+
         public void ShowRelations(System.Func<CountryDefinition, int?> relationOf)
         {
             foreach (var country in _countries)

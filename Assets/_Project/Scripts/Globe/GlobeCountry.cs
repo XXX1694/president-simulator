@@ -48,6 +48,9 @@ namespace PresidentSimulator.Globe
         private float _labelAlpha = 1f;
         private float _labelTarget = 1f;
         private Material _labelMaterial;
+        private bool _fillVisible = true;
+        private bool _labelsEnabled = true;
+        private bool _labelWanted = true;
 
         public CountryDefinition Country => _country;
 
@@ -93,7 +96,29 @@ namespace PresidentSimulator.Globe
             Refresh();
         }
 
-        public void SetLabelVisible(bool visible) => _labelTarget = visible ? 1f : 0f;
+        public void SetLabelVisible(bool visible)
+        {
+            _labelWanted = visible;
+            _labelTarget = visible && _labelsEnabled ? 1f : 0f;
+        }
+
+        public void SetLabelsEnabled(bool enabled)
+        {
+            _labelsEnabled = enabled;
+            SetLabelVisible(_labelWanted);
+        }
+
+        public void SetFillVisible(bool visible)
+        {
+            _fillVisible = visible;
+            Refresh();
+        }
+
+        public void SetPinVisible(bool visible)
+        {
+            if (_pin != null)
+                _pin.gameObject.SetActive(visible);
+        }
 
         public void SetSelected(bool selected)
         {
@@ -158,7 +183,7 @@ namespace PresidentSimulator.Globe
                 return;
 
             var color = _hasFill ? _fill : _country.MapColor;
-            color.a = (_selected ? _selectedAlpha : _hovered ? _hoverAlpha : _fillAlpha) * (_selected || _hovered ? 1f : _alphaScale);
+            color.a = (_selected ? _selectedAlpha : _hovered ? _hoverAlpha : _fillAlpha) * (_selected || _hovered ? 1f : _fillVisible ? _alphaScale : 0f);
             _surface.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);
             _surface.SetPropertyBlock(_block);
