@@ -6,3 +6,4 @@
 |---|---|---|---|---|
 | Cinzel Bold | github.com/NDISCOVER/Cinzel | SIL OFL 1.1 | Заголовки | 2026-11-06 |
 | Montserrat SemiBold | github.com/JulietaUla/Montserrat | SIL OFL 1.1 | Интерфейс | 2026-11-06 |
+| RoundedRect.png | свой, сгенерирован | собственный | Кнопки меню | 2026-11-06 |
