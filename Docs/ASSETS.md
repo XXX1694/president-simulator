@@ -31,3 +31,4 @@
 | Фото событий и обещаний (20 шт., заменили гравюры в тех же файлах) | сгенерированы в Higgsfield (GPT Image 2.6) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Events` | 2026-11-27 |
 | Фото сезонов `Season_Winter/Spring/Summer/Autumn.jpg` | сгенерированы в Higgsfield (GPT Image 2.6) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/UI` | 2026-11-27 |
 | Рамки, фон, контролы в плоском стиле (перерисованы в тех же файлах), `MedallionRing.png`, `YearRing.png`, частицы `Snow/Petal/Leaf/Mote.png` | свои, сгенерированы скриптом | собственные | `Art/UI`, `Art/UI/Controls` | 2026-11-27 |
+| Панели со срезанными углами, `HeaderGlow.png`, `WindowGlow.png`, шейдер `PanelGlass.shader` | свои, сгенерированы скриптом | собственные | `Art/UI`, `Art/UI/Shaders` | 2026-11-27 |
