@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PresidentSimulator.Settings;
 using PresidentSimulator.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -46,7 +47,7 @@ namespace PresidentSimulator.Globe
 
         private void LateUpdate()
         {
-            if (!_spinPaused)
+            if (!_spinPaused && !SettingsService.Current.ReducedMotion)
                 _focus.x += _idleSpinDegreesPerSecond * Time.unscaledDeltaTime;
             _currentFocus = Vector2.SmoothDamp(_currentFocus, _focus, ref _focusVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);

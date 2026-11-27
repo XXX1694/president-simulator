@@ -1,3 +1,4 @@
+using PresidentSimulator.Settings;
 using PresidentSimulator.World;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,10 +26,15 @@ namespace PresidentSimulator.UI
                 Restart();
         }
 
-        private void OnEnable() => Restart();
+        private void OnEnable()
+        {
+            SettingsService.Changed += OnSettingsChanged;
+            Restart();
+        }
 
         private void OnDisable()
         {
+            SettingsService.Changed -= OnSettingsChanged;
             _player.Stop();
             SetAlpha(0f);
         }
@@ -51,11 +57,17 @@ namespace PresidentSimulator.UI
             SetAlpha(Mathf.MoveTowards(_alpha, target, Time.unscaledDeltaTime / _fadeSeconds));
         }
 
+        private void OnSettingsChanged(GameSettings settings)
+        {
+            if (settings.ReducedMotion == _player.isPlaying)
+                Restart();
+        }
+
         private void Restart()
         {
             SetAlpha(0f);
             _player.Stop();
-            if (_country == null || _country.PortraitVideo == null)
+            if (_country == null || _country.PortraitVideo == null || MotionPreference.Reduced)
                 return;
 
             if (_texture == null)

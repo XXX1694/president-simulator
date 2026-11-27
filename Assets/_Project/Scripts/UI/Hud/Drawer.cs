@@ -36,7 +36,7 @@ namespace PresidentSimulator.UI
             if (Mathf.Approximately(_progress, target))
                 return;
 
-            _progress = Mathf.MoveTowards(_progress, target, Time.unscaledDeltaTime / _duration);
+            _progress = MotionPreference.Reduced ? target : Mathf.MoveTowards(_progress, target, Time.unscaledDeltaTime / _duration);
             Apply();
         }
 

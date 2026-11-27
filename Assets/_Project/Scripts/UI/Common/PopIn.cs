@@ -12,8 +12,8 @@ namespace PresidentSimulator.UI
 
         private void OnEnable()
         {
-            _elapsed = -_delay;
-            transform.localScale = Vector3.zero;
+            _elapsed = MotionPreference.Reduced ? _duration : -_delay;
+            transform.localScale = MotionPreference.Reduced ? Vector3.one : Vector3.zero;
         }
 
         private void Update()

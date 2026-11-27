@@ -46,7 +46,7 @@ namespace PresidentSimulator.UI
                 return;
 
             var delta = Time.unscaledDeltaTime;
-            _alpha = Mathf.MoveTowards(_alpha, 1f, delta * _fadeSpeed);
+            _alpha = Mathf.MoveTowards(_alpha, MotionPreference.Reduced ? 0f : 1f, delta * _fadeSpeed);
             var half = HalfSize;
             for (var i = 0; i < _style.ParticleCount && i < _motes.Length; i++)
             {

@@ -44,7 +44,8 @@ namespace PresidentSimulator.UI
                 return;
 
             _last = _text.text;
-            _elapsed = 0f;
+            if (!MotionPreference.Reduced)
+                _elapsed = 0f;
         }
     }
 }

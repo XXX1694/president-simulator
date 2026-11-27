@@ -35,6 +35,12 @@ namespace PresidentSimulator.UI
 
         private async Awaitable Play(int id)
         {
+            if (MotionPreference.Reduced)
+            {
+                _rect.anchoredPosition = _home;
+                return;
+            }
+
             _rect.anchoredPosition = _home + _offset;
             if (_delay > 0f)
                 await Awaitable.WaitForSecondsAsync(_delay);

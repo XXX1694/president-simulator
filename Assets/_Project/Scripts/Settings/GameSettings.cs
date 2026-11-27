@@ -17,6 +17,7 @@ namespace PresidentSimulator.Settings
         [field: SerializeField] public bool VSync { get; set; } = true;
         [field: SerializeField] public float UiScale { get; set; } = 1f;
         [field: SerializeField] public bool Autosave { get; set; } = true;
+        [field: SerializeField] public bool ReducedMotion { get; set; }
 
         public GameSettings Clone() => (GameSettings)MemberwiseClone();
 

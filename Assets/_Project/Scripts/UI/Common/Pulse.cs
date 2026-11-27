@@ -13,7 +13,7 @@ namespace PresidentSimulator.UI
 
         private void Update()
         {
-            var wave = 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime / _period * Mathf.PI * 2f);
+            var wave = MotionPreference.Reduced ? 0.5f : 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime / _period * Mathf.PI * 2f);
             var color = _graphic.color;
             color.a = Mathf.Lerp(_minAlpha, _maxAlpha, wave);
             _graphic.color = color;

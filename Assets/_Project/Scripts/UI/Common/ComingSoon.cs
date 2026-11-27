@@ -33,7 +33,7 @@ namespace PresidentSimulator.UI
 
         private void Notify()
         {
-            _elapsed = 0f;
+            _elapsed = MotionPreference.Reduced ? float.MaxValue : 0f;
             AudioDirector.Play(SoundId.Back);
             _toast.Show(_title, Notice);
         }
