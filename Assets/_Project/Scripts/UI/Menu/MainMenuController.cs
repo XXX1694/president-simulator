@@ -29,6 +29,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private NewGameScreen _newGame;
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private CanvasGroup _menuGroup;
+        [SerializeField] private LeaderCard _leader;
         [SerializeField, Min(0.01f)] private float _menuFadeSpeed = 6f;
         [SerializeField, Min(1.1f)] private float _cameraDistance = 4.2f;
 
@@ -43,6 +44,7 @@ namespace PresidentSimulator.UI
             _newGame.Started += OnCountryChosen;
             _newGame.CountryPicked += OnCountryPicked;
             _newGame.Closed += FocusDefault;
+            _newGame.Closed += ShowCurrentLeader;
             _continue.onClick.AddListener(() => StartGame(LaunchMode.Continue));
             _settingsButton.onClick.AddListener(_settings.Show);
             _exit.onClick.AddListener(ApplicationExit.Quit);
@@ -63,6 +65,7 @@ namespace PresidentSimulator.UI
             _globe.Focus(player.LabelPosition, _cameraDistance);
             _version.text = "v" + Application.version;
             RefreshContinue();
+            ShowCurrentLeader();
             FocusDefault();
         }
 
@@ -75,6 +78,12 @@ namespace PresidentSimulator.UI
 
             _menuGroup.alpha = Mathf.MoveTowards(_menuGroup.alpha, target, Time.unscaledDeltaTime * _menuFadeSpeed);
             _menuGroup.blocksRaycasts = !covered;
+        }
+
+        private void ShowCurrentLeader()
+        {
+            var saved = _saves.TryLoad(out var state) ? _map.FindCountry(state.CountryId) : null;
+            _leader.Show(saved != null ? saved : _map.FindPlayableCountry());
         }
 
         private void RefreshContinue()
@@ -109,6 +118,7 @@ namespace PresidentSimulator.UI
         {
             _globe.SetPlayer(country);
             _globe.FlyTo(country.LabelPosition);
+            _leader.Show(country);
         }
 
         private void OnCountryChosen(CountryDefinition country, Difficulty difficulty)
