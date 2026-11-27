@@ -1,0 +1,50 @@
+using System;
+using PresidentSimulator.Simulation;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PresidentSimulator.UI
+{
+    public sealed class EndScreen : MonoBehaviour
+    {
+        [SerializeField] private UiPalette _palette;
+        [SerializeField] private ModalWindow _window;
+        [SerializeField] private Image _cardBorder;
+        [SerializeField] private TMP_Text _title;
+        [SerializeField] private TMP_Text _description;
+        [SerializeField] private TMP_Text _date;
+        [SerializeField] private TMP_Text _approval;
+        [SerializeField] private TMP_Text _gdp;
+        [SerializeField] private TMP_Text _treasury;
+        [SerializeField] private Button _newTerm;
+        [SerializeField] private Button _mainMenu;
+
+        public event Action NewTermRequested;
+        public event Action MainMenuRequested;
+
+        public bool IsOpen => _window.IsOpen;
+
+        private void Awake()
+        {
+            _newTerm.onClick.AddListener(() => NewTermRequested?.Invoke());
+            _mainMenu.onClick.AddListener(() => MainMenuRequested?.Invoke());
+        }
+
+        public void Show(GameState state, string date)
+        {
+            var victory = OutcomeTexts.IsVictory(state.Outcome);
+            _title.text = OutcomeTexts.Title(state.Outcome).ToUpperInvariant();
+            _title.color = victory ? _palette.Gold : _palette.Negative;
+            _cardBorder.color = victory ? _palette.Gold : _palette.Negative;
+            _description.text = OutcomeTexts.Description(state.Outcome);
+            _date.text = date;
+            _approval.text = Format.Points(state.Approval) + "%";
+            _gdp.text = Format.Money(state.Gdp);
+            _treasury.text = Format.Money(state.Treasury);
+            _window.Show();
+        }
+
+        public void Hide() => _window.Hide();
+    }
+}

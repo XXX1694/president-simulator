@@ -9,3 +9,5 @@
 | Иконки (26 шт.): coins, factory, growth, public-speaker, calendar, hamburger-menu, fast-forward-button, exit-door, receive-money, pay-money, family-house, three-friends, shaking-hands, save, house — автор Delapouite; crossed-swords, cog, checked-shield, castle, brain, on-target, hourglass, crystal-ball, conversation, quill-ink — автор Lorc | game-icons.net (github.com/game-icons/icons), растеризованы в PNG 128 px | CC BY 3.0 — нужна строка в титрах: «Icons by Delapouite and Lorc, game-icons.net, CC BY 3.0» | `Assets/_Project/Art/Icons` | 2026-11-27 |
 | MenuShade.png, Vignette.png | свои, сгенерированы скриптом | собственные | Затемнение меню и экрана | 2026-11-27 |
 | Карта Центральной Азии (контуры стран) | своя, упрощённые координаты вручную | собственная | `Assets/_Project/Data/World` | 2026-11-27 |
+| TMP Essential Resources (шейдеры, настройки, LiberationSans) | пакет com.unity.ugui (Unity) | Unity Companion License | `Assets/TextMesh Pro` | 2026-11-27 |
+| RoundedPanel.png, RoundedBorder.png, Circle.png, Ring.png | свои, сгенерированы скриптом | собственные | Панели, кнопки, маркеры | 2026-11-27 |
