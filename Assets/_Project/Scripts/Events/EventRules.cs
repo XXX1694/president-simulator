@@ -24,7 +24,7 @@ namespace PresidentSimulator.Events
             var eligible = new List<EventDefinition>();
             foreach (var item in deck)
             {
-                if (item != null && IsEligible(state, item))
+                if (item != null && item.Id != state.LastEventId && IsEligible(state, item))
                     eligible.Add(item);
             }
 
@@ -76,6 +76,7 @@ namespace PresidentSimulator.Events
             if (relation != null)
                 DiplomacyRules.ChangeRelation(relation, choice.Relation);
 
+            state.LastEventId = state.PendingEventId;
             state.PendingEventId = string.Empty;
         }
     }

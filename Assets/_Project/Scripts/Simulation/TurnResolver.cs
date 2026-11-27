@@ -97,21 +97,36 @@ namespace PresidentSimulator.Simulation
             return state.Treasury * _config.DebtAnnualInterest * TechRules.Effects(state, _techs).InterestMultiplier / MonthsPerYear;
         }
 
+        public List<ApprovalFactor> ApprovalBreakdown(GameState state)
+        {
+            return ApprovalFactors(state, ExpectedAnnualGrowth(state));
+        }
+
         private float ApprovalTarget(GameState state, float annualGrowth)
         {
-            var policy = state.Policy;
-            var social = SocialApproval(policy.SocialSpending);
-            var taxes = TaxApproval(policy.TaxRate);
-            var growth = _config.GrowthApprovalPerPoint * annualGrowth * Percent;
-            var debt = _config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent;
-            var secureLevel = _config.SecureArmyLevel + _config.HostileSecurityDemand * DiplomacyRules.HostileCount(state);
-            var insecurity = _config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, secureLevel - state.Army);
-            var pressure = DifficultyRules.PressureMultiplier(state.Difficulty, _config);
-            var fatigue = _config.ApprovalFatiguePerYear * pressure * state.Month / MonthsPerYear;
-            var difficulty = DifficultyRules.ApprovalOffset(state.Difficulty, _config);
-            var deficit = _config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent;
-            var target = _config.BaseApproval + difficulty + social - taxes + growth - debt - deficit - insecurity - fatigue + TechRules.Effects(state, _techs).Approval;
+            var target = 0f;
+            foreach (var factor in ApprovalFactors(state, annualGrowth))
+                target += factor.Value;
             return Mathf.Clamp(target, 0f, MaxStat);
+        }
+
+        private List<ApprovalFactor> ApprovalFactors(GameState state, float annualGrowth)
+        {
+            var policy = state.Policy;
+            var secureLevel = _config.SecureArmyLevel + _config.HostileSecurityDemand * DiplomacyRules.HostileCount(state);
+            var pressure = DifficultyRules.PressureMultiplier(state.Difficulty, _config);
+            return new List<ApprovalFactor>
+            {
+                new(ApprovalFactorKind.Base, _config.BaseApproval + DifficultyRules.ApprovalOffset(state.Difficulty, _config)),
+                new(ApprovalFactorKind.Social, SocialApproval(policy.SocialSpending)),
+                new(ApprovalFactorKind.Taxes, -TaxApproval(policy.TaxRate)),
+                new(ApprovalFactorKind.Growth, _config.GrowthApprovalPerPoint * annualGrowth * Percent),
+                new(ApprovalFactorKind.Debt, -_config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent),
+                new(ApprovalFactorKind.Deficit, -_config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent),
+                new(ApprovalFactorKind.Security, -_config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, secureLevel - state.Army)),
+                new(ApprovalFactorKind.Fatigue, -_config.ApprovalFatiguePerYear * pressure * state.Month / MonthsPerYear),
+                new(ApprovalFactorKind.Science, TechRules.Effects(state, _techs).Approval)
+            };
         }
 
         private float SocialApproval(float socialSpending)

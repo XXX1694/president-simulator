@@ -23,6 +23,7 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public GameOutcome Outcome { get; set; }
         [field: SerializeField] public List<RelationState> Relations { get; set; } = new();
         [field: SerializeField] public string PendingEventId { get; set; }
+        [field: SerializeField] public string LastEventId { get; set; }
         [field: SerializeField] public List<string> ResearchedTechIds { get; set; } = new();
         [field: SerializeField] public List<TechProgress> TechProgress { get; set; } = new();
         [field: SerializeField] public string ActiveTechId { get; set; }

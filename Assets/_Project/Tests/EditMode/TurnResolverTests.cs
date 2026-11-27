@@ -198,6 +198,17 @@ namespace PresidentSimulator.Tests
             Assert.That(_resolver.Forecast(state).ArmyTarget, Is.EqualTo(0f));
         }
 
+        [Test]
+        public void ApprovalBreakdown_SumsToForecastTarget()
+        {
+            var state = CreateState();
+            var sum = 0f;
+            foreach (var factor in _resolver.ApprovalBreakdown(state))
+                sum += factor.Value;
+
+            Assert.That(sum, Is.EqualTo(_resolver.Forecast(state).ApprovalTarget).Within(1e-3f));
+        }
+
         private GameState CreateState()
         {
             return new GameState

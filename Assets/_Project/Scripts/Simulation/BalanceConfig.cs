@@ -71,7 +71,7 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(0f)] private float _researchPointsPerSpendingPoint = 0.5f;
 
         [Header("Events")]
-        [SerializeField, Min(1)] private int _eventIntervalMonths = 3;
+        [SerializeField, Min(1)] private int _eventIntervalMonths = 2;
 
         [Header("Game over")]
         [SerializeField, Range(0f, 1f)] private float _bankruptcyDebtRatio = 0.6f;

@@ -20,3 +20,5 @@
 | Портреты лидеров KAZ, TJK, AFG, IRN | сгенерированы в Higgsfield Soul 2.0, вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-11-27 |
 | Облака 2k_earth_clouds.jpg | solarsystemscope.com/textures | CC BY 4.0 — в титрах вместе с текстурой Земли | `Art/Globe/EarthClouds.png` | 2026-11-27 |
 | Starfield.png, шейдеры атмосферы и облаков | свои | собственные | `Art/Globe` | 2026-11-27 |
+| Музыка MenuTheme.mp3, GameAmbient.mp3 | сгенерирована в Higgsfield (ElevenLabs Music v2.5) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Audio/Music` | 2026-11-27 |
+| Звуки интерфейса (10 шт.) | свои, синтезированы скриптом (алгоритм Карплуса — Стронга) | собственные | `Audio/Sfx` | 2026-11-27 |

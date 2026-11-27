@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Audio;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
@@ -81,6 +82,9 @@ namespace PresidentSimulator.UI
         {
             if (!Rules.TryDo(_state, _relation, action))
                 return;
+
+            if (action is DiplomaticAction.Trade or DiplomaticAction.Security)
+                AudioDirector.Play(SoundId.Treaty);
 
             Refresh();
             Changed?.Invoke();

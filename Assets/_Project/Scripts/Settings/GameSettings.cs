@@ -10,6 +10,7 @@ namespace PresidentSimulator.Settings
         public const float MaxUiScale = 1.3f;
 
         [field: SerializeField] public float MasterVolume { get; set; } = 0.8f;
+        [field: SerializeField] public float MusicVolume { get; set; } = 0.6f;
         [field: SerializeField] public bool Fullscreen { get; set; } = true;
         [field: SerializeField] public int ResolutionWidth { get; set; }
         [field: SerializeField] public int ResolutionHeight { get; set; }
@@ -22,6 +23,7 @@ namespace PresidentSimulator.Settings
         public void Sanitize()
         {
             MasterVolume = Mathf.Clamp01(MasterVolume);
+            MusicVolume = Mathf.Clamp01(MusicVolume);
             UiScale = Mathf.Clamp(UiScale, MinUiScale, MaxUiScale);
             ResolutionWidth = Mathf.Max(0, ResolutionWidth);
             ResolutionHeight = Mathf.Max(0, ResolutionHeight);

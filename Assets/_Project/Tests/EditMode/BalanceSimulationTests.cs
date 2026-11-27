@@ -38,7 +38,7 @@ namespace PresidentSimulator.Tests
         {
             var wins = Count(Run(Passive), GameOutcome.Reelected);
 
-            Assert.That(wins, Is.LessThanOrEqualTo(Seeds - MostSeeds));
+            Assert.That(wins, Is.LessThanOrEqualTo(Seeds / 4));
         }
 
         [Test]

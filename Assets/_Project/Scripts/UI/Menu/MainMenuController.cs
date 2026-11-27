@@ -1,3 +1,4 @@
+using PresidentSimulator.Audio;
 using PresidentSimulator.Core;
 using PresidentSimulator.Save;
 using PresidentSimulator.Simulation;
@@ -106,6 +107,7 @@ namespace PresidentSimulator.UI
 
         private void StartGame(LaunchMode mode)
         {
+            AudioDirector.Play(SoundId.Confirm);
             GameSession.LaunchMode = mode;
             _ = _fader.FadeOutAndLoadAsync(SceneNames.Game);
         }

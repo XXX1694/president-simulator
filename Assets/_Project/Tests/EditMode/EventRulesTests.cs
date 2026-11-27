@@ -49,6 +49,7 @@ namespace PresidentSimulator.Tests
             Assert.That(state.Gdp, Is.EqualTo(202d).Within(1e-6));
             Assert.That(DiplomacyRules.Find(state, "CHN").Value, Is.EqualTo(6));
             Assert.That(state.PendingEventId, Is.Empty);
+            Assert.That(state.LastEventId, Is.EqualTo("x"));
         }
 
         [Test]

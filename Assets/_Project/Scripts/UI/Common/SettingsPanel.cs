@@ -16,6 +16,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private ModalWindow _window;
         [SerializeField] private Slider _volume;
         [SerializeField] private TMP_Text _volumeValue;
+        [SerializeField] private Slider _music;
+        [SerializeField] private TMP_Text _musicValue;
         [SerializeField] private Toggle _fullscreen;
         [SerializeField] private TMP_Dropdown _resolution;
         [SerializeField] private Toggle _vsync;
@@ -44,6 +46,7 @@ namespace PresidentSimulator.UI
             _uiScale.maxValue = GameSettings.MaxUiScale;
 
             _volume.onValueChanged.AddListener(v => Change(s => s.MasterVolume = v));
+            _music.onValueChanged.AddListener(v => Change(s => s.MusicVolume = v));
             _fullscreen.onValueChanged.AddListener(v => Change(s => s.Fullscreen = v));
             _resolution.onValueChanged.AddListener(i => Change(s => ApplyResolution(s, i)));
             _vsync.onValueChanged.AddListener(v => Change(s => s.VSync = v));
@@ -87,6 +90,7 @@ namespace PresidentSimulator.UI
         private void Refresh(GameSettings settings)
         {
             _volume.SetValueWithoutNotify(settings.MasterVolume);
+            _music.SetValueWithoutNotify(settings.MusicVolume);
             _fullscreen.SetIsOnWithoutNotify(settings.Fullscreen);
             _vsync.SetIsOnWithoutNotify(settings.VSync);
             _uiScale.SetValueWithoutNotify(settings.UiScale);
@@ -98,6 +102,7 @@ namespace PresidentSimulator.UI
         private void RefreshValueLabels(GameSettings settings)
         {
             _volumeValue.text = Mathf.RoundToInt(settings.MasterVolume * Percent) + "%";
+            _musicValue.text = Mathf.RoundToInt(settings.MusicVolume * Percent) + "%";
             _uiScaleValue.text = Mathf.RoundToInt(settings.UiScale * Percent) + "%";
         }
 

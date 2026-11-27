@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Audio;
 using PresidentSimulator.Core;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
@@ -7,6 +8,7 @@ using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
 using PresidentSimulator.Globe;
+using PresidentSimulator.Records;
 using PresidentSimulator.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -32,6 +34,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private NegotiationScreen _negotiation;
         [SerializeField] private EventPopup _eventPopup;
         [SerializeField] private EventDefinition[] _events = Array.Empty<EventDefinition>();
+        [SerializeField] private ApprovalPanel _approvalPanel;
         [SerializeField] private TechScreen _techScreen;
         [SerializeField] private Button _techButton;
         [SerializeField] private TechDefinition[] _techs = Array.Empty<TechDefinition>();
@@ -127,7 +130,9 @@ namespace PresidentSimulator.UI
                 _saves.Delete();
                 RefreshAll();
                 _toast.Hide();
-                _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1));
+                AudioDirector.Play(_state.Outcome == GameOutcome.Reelected ? SoundId.Victory : SoundId.Defeat);
+                _approvalPanel.Hide();
+                _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1), RegisterRecord());
                 return;
             }
 
@@ -136,6 +141,7 @@ namespace PresidentSimulator.UI
 
             Autosave();
             RefreshAll();
+            AudioDirector.Play(string.IsNullOrEmpty(report.CompletedTech) ? SoundId.MonthEnd : SoundId.Research);
             _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
             ClearSelection();
             ShowPendingEvent();
@@ -189,8 +195,11 @@ namespace PresidentSimulator.UI
         private void ShowPendingEvent()
         {
             var pending = EventRules.Find(_events, _state.PendingEventId);
-            if (pending != null)
-                _eventPopup.Show(pending, choice => EventRules.ScaledTreasury(_state, choice, _balance), CountryName);
+            if (pending == null)
+                return;
+
+            AudioDirector.Play(SoundId.Event);
+            _eventPopup.Show(pending, choice => EventRules.ScaledTreasury(_state, choice, _balance), CountryName);
         }
 
         private void OnEventChosen(EventChoice choice)
@@ -234,7 +243,19 @@ namespace PresidentSimulator.UI
                 ShowCountry(_globe.Selected);
         }
 
-        private void RefreshForecast() => _policy.ShowForecast(_resolver.Forecast(_state), _state);
+        private void RefreshForecast()
+        {
+            _policy.ShowForecast(_resolver.Forecast(_state), _state);
+            _approvalPanel.Bind(_resolver, _state);
+        }
+
+        private RecordEntry RegisterRecord()
+        {
+            var book = RecordStore.Load();
+            if (book.Register(_state) || _state.Outcome == GameOutcome.Reelected)
+                RecordStore.Save(book);
+            return book.Find(_state.CountryId, _state.Difficulty);
+        }
 
         private void OnCountrySelected(CountryDefinition country)
         {
@@ -244,6 +265,7 @@ namespace PresidentSimulator.UI
                 return;
             }
 
+            AudioDirector.Play(SoundId.Select);
             ShowCountry(country);
         }
 
@@ -314,6 +336,12 @@ namespace PresidentSimulator.UI
             if (_techScreen.IsOpen)
             {
                 _techScreen.Hide();
+                return;
+            }
+
+            if (_approvalPanel.IsOpen)
+            {
+                _approvalPanel.Hide();
                 return;
             }
 

@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Records;
 using PresidentSimulator.Simulation;
 using TMPro;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _approval;
         [SerializeField] private TMP_Text _gdp;
         [SerializeField] private TMP_Text _treasury;
+        [SerializeField] private TMP_Text _record;
         [SerializeField] private Button _newTerm;
         [SerializeField] private Button _mainMenu;
 
@@ -31,7 +33,7 @@ namespace PresidentSimulator.UI
             _mainMenu.onClick.AddListener(() => MainMenuRequested?.Invoke());
         }
 
-        public void Show(GameState state, string date)
+        public void Show(GameState state, string date, RecordEntry record)
         {
             var victory = OutcomeTexts.IsVictory(state.Outcome);
             _title.text = OutcomeTexts.Title(state.Outcome);
@@ -42,6 +44,7 @@ namespace PresidentSimulator.UI
             _approval.text = Format.Points(state.Approval) + "%";
             _gdp.text = Format.Money(state.Gdp);
             _treasury.text = Format.Money(state.Treasury);
+            _record.text = record == null ? string.Empty : $"Лучший результат: {Format.Points(record.BestApproval)}%, побед: {record.Wins}";
             _window.Show();
         }
 
