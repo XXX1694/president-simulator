@@ -39,7 +39,7 @@ namespace PresidentSimulator.UI
             _talks.onClick.AddListener(() => TalksRequested?.Invoke());
         }
 
-        public void Show(CountryDefinition country, bool isPlayer, int relation)
+        public void Show(CountryDefinition country, bool isNeighbor, int relation)
         {
             _flag.sprite = country.Flag;
             _name.text = country.DisplayName;
@@ -54,7 +54,7 @@ namespace PresidentSimulator.UI
             _character.text = country.Character;
             _focus.text = country.Focus;
 
-            _relationBlock.SetActive(!isPlayer);
+            _relationBlock.SetActive(isNeighbor);
             _relationValue.text = Format.SignedInt(relation);
             _relationFill.fillAmount = (relation + RelationOffset) / RelationRange;
             _relationFill.color = relation < 0 ? _palette.Negative : _palette.Positive;

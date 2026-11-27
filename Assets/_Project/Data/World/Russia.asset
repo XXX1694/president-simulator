@@ -29,6 +29,7 @@ MonoBehaviour:
   _startApproval: 0
   _startArmy: 0
   _mapColor: {r: 0.3686, g: 0.3255, b: 0.4706, a: 1}
+  _labelSize: 0.32
   _labelPosition: {x: 56, y: 53.8}
   _capitalPosition: {x: 37.62, y: 55.75}
   _outline:

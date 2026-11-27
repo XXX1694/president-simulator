@@ -16,19 +16,25 @@ MonoBehaviour:
   _displayName: "\u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u043D"
   _capital: "\u0410\u0448\u0445\u0430\u0431\u0430\u0434"
   _populationMillions: 6.5
-  _isPlayable: 0
+  _isPlayable: 1
   _flag: {fileID: 21300000, guid: 47f2f1062738a404197d65904d1b24d8, type: 3}
   _portrait: {fileID: 21300000, guid: 3f0d79b252cac4c50930e062fee79c43, type: 3}
+  _neighbors:
+  - KAZ
+  - UZB
+  - AFG
+  - IRN
   _leaderName: "\u0411\u0430\u0442\u044B\u0440 \u041E\u0440\u0430\u0437\u043E\u0432"
   _leaderTitle: "\u041F\u0440\u0435\u0437\u0438\u0434\u0435\u043D\u0442 \u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u043D\u0430"
   _character: "\u0421\u0434\u0435\u0440\u0436\u0430\u043D\u043D\u044B\u0439, \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0439"
   _focus: "\u0413\u0430\u0437, \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u0438\u0442\u0435\u0442, \u041A\u0430\u0441\u043F\u0438\u0439"
   _initialRelation: 5
-  _startGdpBillions: 0
-  _startTreasuryBillions: 0
-  _startApproval: 0
-  _startArmy: 0
+  _startGdpBillions: 60
+  _startTreasuryBillions: 8
+  _startApproval: 55
+  _startArmy: 40
   _mapColor: {r: 0.5412, g: 0.4275, b: 0.2627, a: 1}
+  _labelSize: 0.15
   _labelPosition: {x: 59.3, y: 39.2}
   _capitalPosition: {x: 58.38, y: 37.95}
   _outline:

@@ -21,8 +21,18 @@ namespace PresidentSimulator.Events
             if (deck == null || deck.Count == 0)
                 return null;
 
+            var eligible = new List<EventDefinition>();
+            foreach (var item in deck)
+            {
+                if (item != null && IsEligible(state, item))
+                    eligible.Add(item);
+            }
+
+            if (eligible.Count == 0)
+                return null;
+
             var random = new System.Random(unchecked(state.Seed * SeedMultiplier + state.Month));
-            return deck[random.Next(deck.Count)];
+            return eligible[random.Next(eligible.Count)];
         }
 
         public static EventDefinition Find(IReadOnlyList<EventDefinition> deck, string id)
@@ -39,9 +49,25 @@ namespace PresidentSimulator.Events
             return null;
         }
 
-        public static void Apply(GameState state, EventChoice choice)
+        public static bool IsEligible(GameState state, EventDefinition definition)
         {
-            state.Treasury += choice.TreasuryBillions;
+            foreach (var choice in definition.Choices)
+            {
+                if (!string.IsNullOrEmpty(choice.RelationCountryId) && DiplomacyRules.Find(state, choice.RelationCountryId) == null)
+                    return false;
+            }
+
+            return true;
+        }
+
+        public static double ScaledTreasury(GameState state, EventChoice choice, BalanceConfig config)
+        {
+            return choice.TreasuryBillions * state.Gdp / config.ReferenceGdpBillions;
+        }
+
+        public static void Apply(GameState state, EventChoice choice, BalanceConfig config)
+        {
+            state.Treasury += ScaledTreasury(state, choice, config);
             state.Approval = Mathf.Clamp(state.Approval + choice.Approval, 0f, MaxStat);
             state.Army = Mathf.Clamp(state.Army + choice.Army, 0f, MaxStat);
             state.Gdp *= 1d + choice.GdpPercent / Percent;

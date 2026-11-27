@@ -28,6 +28,18 @@ namespace PresidentSimulator.World
             return null;
         }
 
+        public List<CountryDefinition> PlayableCountries()
+        {
+            var playable = new List<CountryDefinition>();
+            foreach (var country in _countries)
+            {
+                if (country != null && country.IsPlayable)
+                    playable.Add(country);
+            }
+
+            return playable;
+        }
+
         public CountryDefinition FindPlayableCountry()
         {
             foreach (var country in _countries)

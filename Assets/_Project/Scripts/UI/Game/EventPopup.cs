@@ -31,7 +31,7 @@ namespace PresidentSimulator.UI
             }
         }
 
-        public void Show(EventDefinition definition, Func<string, string> countryName)
+        public void Show(EventDefinition definition, Func<EventChoice, double> treasury, Func<string, string> countryName)
         {
             _current = definition;
             _title.text = definition.Title;
@@ -43,7 +43,7 @@ namespace PresidentSimulator.UI
                 var available = i < definition.Choices.Count;
                 _choices[i].gameObject.SetActive(available);
                 if (available)
-                    _labels[i].text = Describe(definition.Choices[i], countryName);
+                    _labels[i].text = Describe(definition.Choices[i], treasury(definition.Choices[i]), countryName);
             }
 
             _window.Show();
@@ -60,11 +60,11 @@ namespace PresidentSimulator.UI
             Chosen?.Invoke(choice);
         }
 
-        private static string Describe(EventChoice choice, Func<string, string> countryName)
+        private static string Describe(EventChoice choice, double treasury, Func<string, string> countryName)
         {
             var effects = new List<string>();
-            if (choice.TreasuryBillions != 0d)
-                effects.Add("казна " + Format.SignedMoney(choice.TreasuryBillions));
+            if (treasury != 0d)
+                effects.Add("казна " + Format.SignedMoney(treasury));
             if (choice.Approval != 0f)
                 effects.Add("рейтинг " + Format.SignedInt(Mathf.RoundToInt(choice.Approval)));
             if (choice.Army != 0f)

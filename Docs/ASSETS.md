@@ -12,11 +12,11 @@
 | RoundedPanel.png, RoundedBorder.png, Circle.png, Ring.png | свои, сгенерированы скриптом | собственные | Панели, кнопки, маркеры | 2026-11-27 |
 | Текстура Земли 2k_earth_daymap.jpg | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
 | HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
-| Флаги KZ, RU, CN, KG, UZ, TM (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
+| Флаги KZ, RU, CN, KG, UZ, TM, TJ, AF, IR (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
 | Границы стран (ne_50m_admin_0_countries, упрощены) | naturalearthdata.com | Public domain | `Data/World/*.asset` | 2026-11-27 |
 | Портреты лидеров RUS, CHN, KGZ, UZB, TKM (512 px) | сгенерированы в Higgsfield Soul 2.0, вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом в Steam сверить условия коммерческого использования | `Art/Portraits` | 2026-11-27 |
 | Иконки интерфейса (32 шт.), орнаментальная лента | сгенерированы в Higgsfield (GPT Image 2.6), нарезаны и приведены к одному цвету | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Icons`, `Art/UI/OrnamentBand.png` | 2026-11-27 |
-| Иллюстрации событий (10 шт.) | сгенерированы в Higgsfield (GPT Image 2.6) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Events` | 2026-11-27 |
+| Иллюстрации событий (13 шт.) | сгенерированы в Higgsfield (GPT Image 2.6) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Events` | 2026-11-27 |
 | Портреты лидеров KAZ, TJK, AFG, IRN | сгенерированы в Higgsfield Soul 2.0, вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-11-27 |
 | Облака 2k_earth_clouds.jpg | solarsystemscope.com/textures | CC BY 4.0 — в титрах вместе с текстурой Земли | `Art/Globe/EarthClouds.png` | 2026-11-27 |
 | Starfield.png, шейдеры атмосферы и облаков | свои | собственные | `Art/Globe` | 2026-11-27 |

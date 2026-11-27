@@ -17,7 +17,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private InputActionAsset _input;
         [SerializeField] private GlobeView _globe;
-        [SerializeField] private Button _newGame;
+        [SerializeField] private Button _newGameButton;
         [SerializeField] private Button _continue;
         [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _exit;
@@ -25,6 +25,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _version;
         [SerializeField] private SettingsPanel _settings;
         [SerializeField] private ConfirmDialog _confirm;
+        [SerializeField] private NewGameScreen _newGame;
         [SerializeField] private ScreenFader _fader;
         [SerializeField, Min(1.1f)] private float _cameraDistance = 4.2f;
 
@@ -35,7 +36,10 @@ namespace PresidentSimulator.UI
         {
             _saves = SaveSystem.CreateDefault();
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
-            _newGame.onClick.AddListener(OnNewGame);
+            _newGameButton.onClick.AddListener(OnNewGame);
+            _newGame.Started += OnCountryChosen;
+            _newGame.CountryPicked += OnCountryPicked;
+            _newGame.Closed += FocusDefault;
             _continue.onClick.AddListener(() => StartGame(LaunchMode.Continue));
             _settingsButton.onClick.AddListener(_settings.Show);
             _exit.onClick.AddListener(ApplicationExit.Quit);
@@ -69,14 +73,14 @@ namespace PresidentSimulator.UI
         private void FocusDefault()
         {
             if (EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject(_newGame.gameObject);
+                EventSystem.current.SetSelectedGameObject(_newGameButton.gameObject);
         }
 
         private void OnNewGame()
         {
             if (!_saves.HasSave)
             {
-                StartGame(LaunchMode.NewGame);
+                _newGame.Show();
                 return;
             }
 
@@ -84,7 +88,20 @@ namespace PresidentSimulator.UI
                 "Начать новый срок?",
                 "Текущая партия будет стёрта.",
                 "Начать",
-                () => StartGame(LaunchMode.NewGame));
+                _newGame.Show);
+        }
+
+        private void OnCountryPicked(CountryDefinition country)
+        {
+            _globe.SetPlayer(country);
+            _globe.FlyTo(country.LabelPosition);
+        }
+
+        private void OnCountryChosen(CountryDefinition country, Difficulty difficulty)
+        {
+            GameSession.CountryId = country.Id;
+            GameSession.Difficulty = difficulty;
+            StartGame(LaunchMode.NewGame);
         }
 
         private void StartGame(LaunchMode mode)
@@ -99,6 +116,12 @@ namespace PresidentSimulator.UI
             {
                 _confirm.Hide();
                 FocusDefault();
+                return;
+            }
+
+            if (_newGame.IsOpen)
+            {
+                _newGame.Hide();
                 return;
             }
 

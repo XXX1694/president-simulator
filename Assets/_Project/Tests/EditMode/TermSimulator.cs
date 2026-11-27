@@ -38,7 +38,7 @@ namespace PresidentSimulator.Tests
 
                 var picked = EventRules.Pick(state, _events);
                 if (picked != null)
-                    EventRules.Apply(state, picked.Choices[chooseEvent(picked)]);
+                    EventRules.Apply(state, picked.Choices[chooseEvent(picked)], _config);
             }
 
             return state;

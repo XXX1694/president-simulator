@@ -158,7 +158,8 @@ namespace PresidentSimulator.UI
 
         private void StartNewTerm()
         {
-            var state = NewGameFactory.Create(_map.FindPlayableCountry(), _map.Countries, _balance, Environment.TickCount);
+            var country = _map.FindCountry(GameSession.CountryId) ?? _map.FindPlayableCountry();
+            var state = NewGameFactory.Create(country, _map.Countries, _balance, Environment.TickCount, GameSession.Difficulty);
             _saves.Save(state);
             _end.Hide();
             OnModalClosed();
@@ -169,6 +170,7 @@ namespace PresidentSimulator.UI
         {
             _state = state;
             _player = _map.FindCountry(state.CountryId);
+            _globe.SetPlayer(_player);
             _globe.Focus(_player.LabelPosition, _startDistance);
             _globe.Select(null);
             _countryPanel.Hide();
@@ -188,12 +190,12 @@ namespace PresidentSimulator.UI
         {
             var pending = EventRules.Find(_events, _state.PendingEventId);
             if (pending != null)
-                _eventPopup.Show(pending, CountryName);
+                _eventPopup.Show(pending, choice => EventRules.ScaledTreasury(_state, choice, _balance), CountryName);
         }
 
         private void OnEventChosen(EventChoice choice)
         {
-            EventRules.Apply(_state, choice);
+            EventRules.Apply(_state, choice, _balance);
             Autosave();
             RefreshAll();
             OnModalClosed();
@@ -208,7 +210,7 @@ namespace PresidentSimulator.UI
         private void OpenTalks()
         {
             var country = _globe.Selected;
-            if (country != null && country != _player)
+            if (country != null && DiplomacyRules.Find(_state, country.Id) != null)
                 _negotiation.Show(country, _state);
         }
 
@@ -248,7 +250,7 @@ namespace PresidentSimulator.UI
         private void ShowCountry(CountryDefinition country)
         {
             var relation = DiplomacyRules.Find(_state, country.Id);
-            _countryPanel.Show(country, country == _player, relation?.Value ?? 0);
+            _countryPanel.Show(country, relation != null, relation?.Value ?? 0);
         }
 
         private void CloseCountryPanel()

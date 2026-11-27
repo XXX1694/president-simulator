@@ -1,4 +1,5 @@
 using PresidentSimulator.World;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -11,6 +12,12 @@ namespace PresidentSimulator.Globe
         [SerializeField] private CountryDefinition _country;
         [SerializeField] private MeshRenderer _surface;
         [SerializeField] private LineRenderer _border;
+        [SerializeField] private TMP_Text _label;
+        [SerializeField] private Color _labelColor = Color.white;
+        [SerializeField] private Color _playerLabelColor = Color.yellow;
+        [SerializeField, Min(0f)] private float _borderWidth = 0.0035f;
+        [SerializeField, Min(0f)] private float _playerBorderWidth = 0.006f;
+        [SerializeField, Min(1f)] private float _playerLabelScale = 1.5f;
         [SerializeField] private bool _isPlayer;
         [SerializeField, Range(0f, 1f)] private float _fillAlpha = 0.45f;
         [SerializeField, Range(0f, 1f)] private float _hoverAlpha = 0.65f;
@@ -44,6 +51,15 @@ namespace PresidentSimulator.Globe
 
             _lift = Mathf.MoveTowards(_lift, target, Time.unscaledDeltaTime * _animationSpeed);
             transform.localScale = Vector3.one * Mathf.Lerp(1f, _liftScale, _lift);
+        }
+
+        public void SetPlayer(bool isPlayer)
+        {
+            _isPlayer = isPlayer;
+            _border.widthMultiplier = isPlayer ? _playerBorderWidth : _borderWidth;
+            _label.color = isPlayer ? _playerLabelColor : _labelColor;
+            _label.transform.localScale = Vector3.one * (isPlayer ? _playerLabelScale : 1f);
+            Refresh();
         }
 
         public void SetSelected(bool selected)

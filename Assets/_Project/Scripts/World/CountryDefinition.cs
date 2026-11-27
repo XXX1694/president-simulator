@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PresidentSimulator.World
@@ -14,6 +16,7 @@ namespace PresidentSimulator.World
         [SerializeField] private Sprite _flag;
 
         [Header("Leader")]
+        [SerializeField] private string[] _neighbors = Array.Empty<string>();
         [SerializeField] private Sprite _portrait;
         [SerializeField] private string _leaderName;
         [SerializeField] private string _leaderTitle;
@@ -29,6 +32,7 @@ namespace PresidentSimulator.World
 
         [Header("Map")]
         [SerializeField] private Color _mapColor = Color.gray;
+        [SerializeField, Min(0.01f)] private float _labelSize = 0.15f;
         [SerializeField] private Vector2 _labelPosition;
         [SerializeField] private Vector2 _capitalPosition;
         [SerializeField] private GeoPolygon _outline;
@@ -39,6 +43,8 @@ namespace PresidentSimulator.World
         public float PopulationMillions => _populationMillions;
         public bool IsPlayable => _isPlayable;
         public Sprite Flag => _flag;
+        public IReadOnlyList<string> Neighbors => _neighbors;
+        public float LabelSize => _labelSize;
         public Sprite Portrait => _portrait;
         public string LeaderName => _leaderName;
         public string LeaderTitle => _leaderTitle;

@@ -29,6 +29,7 @@ namespace PresidentSimulator.Globe
         private float _distanceVelocity;
         private float _currentDistance = 3f;
         private GlobeCountry _selected;
+        private bool _spinPaused;
 
         public event Action<CountryDefinition> CountrySelected;
 
@@ -37,7 +38,8 @@ namespace PresidentSimulator.Globe
 
         private void LateUpdate()
         {
-            _focus.x += _idleSpinDegreesPerSecond * Time.unscaledDeltaTime;
+            if (!_spinPaused)
+                _focus.x += _idleSpinDegreesPerSecond * Time.unscaledDeltaTime;
             _currentFocus = Vector2.SmoothDamp(_currentFocus, _focus, ref _focusVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
             PlaceCamera(_currentFocus, _currentDistance);
@@ -50,6 +52,20 @@ namespace PresidentSimulator.Globe
             _currentFocus = _focus;
             _currentDistance = _distance;
             PlaceCamera(_currentFocus, _currentDistance);
+        }
+
+        public void FlyTo(Vector2 geo)
+        {
+            _spinPaused = true;
+            var target = geo + _viewOffset;
+            target.x = _focus.x + Mathf.DeltaAngle(_focus.x, target.x);
+            _focus = target;
+        }
+
+        public void SetPlayer(CountryDefinition player)
+        {
+            foreach (var country in _countries)
+                country.SetPlayer(country.Country == player);
         }
 
         public void Rotate(Vector2 screenDelta)

@@ -90,6 +90,16 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void EveryPlayableCountry_CanBeWonAndLost()
+        {
+            foreach (var country in _map.PlayableCountries())
+            {
+                Assert.That(Count(Run(Engaged, Difficulty.Normal, country), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(Seeds / 2), country.Id + " engaged");
+                Assert.That(Count(Run(Passive, Difficulty.Normal, country), GameOutcome.Reelected), Is.LessThan(Seeds / 2), country.Id + " passive");
+            }
+        }
+
+        [Test]
         public void Report()
         {
             var strategies = new (string Name, Action<GameState, TermSimulator> Play)[]
@@ -105,6 +115,13 @@ namespace PresidentSimulator.Tests
                 text.AppendLine($"BALANCE {difficulty,-12} | engaged wins {Count(results, GameOutcome.Reelected)} approval {results.Average(s => s.Approval):0.0} | passive wins {Count(passive, GameOutcome.Reelected)} approval {passive.Average(s => s.Approval):0.0}");
             }
 
+            foreach (var country in _map.PlayableCountries())
+            {
+                var engaged = Run(Engaged, Difficulty.Normal, country);
+                var passive = Run(Passive, Difficulty.Normal, country);
+                text.AppendLine($"BALANCE {country.Id,-12} | engaged wins {Count(engaged, GameOutcome.Reelected)} approval {engaged.Average(s => s.Approval):0.0} | passive wins {Count(passive, GameOutcome.Reelected)} approval {passive.Average(s => s.Approval):0.0}");
+            }
+
             foreach (var (name, play) in strategies)
             {
                 var results = Run(play);
@@ -114,12 +131,12 @@ namespace PresidentSimulator.Tests
             Debug.Log(text.ToString());
         }
 
-        private List<GameState> Run(Action<GameState, TermSimulator> play, Difficulty difficulty = Difficulty.Normal)
+        private List<GameState> Run(Action<GameState, TermSimulator> play, Difficulty difficulty = Difficulty.Normal, CountryDefinition country = null)
         {
             var results = new List<GameState>();
             for (var seed = 1; seed <= Seeds; seed++)
             {
-                var state = NewGameFactory.Create(_map.FindPlayableCountry(), _map.Countries, _config, seed, difficulty);
+                var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty);
                 results.Add(new TermSimulator(_config, _techs, _events).Run(state, play, BestChoice));
             }
 
@@ -168,7 +185,7 @@ namespace PresidentSimulator.Tests
             {
                 if (sim.Diplomacy.TryDo(state, relation, DiplomaticAction.Trade))
                     continue;
-                if (!relation.HasTrade && state.Treasury > 10d)
+                if (!relation.HasTrade && state.Treasury > state.Gdp * 0.04)
                     sim.Diplomacy.TryDo(state, relation, DiplomaticAction.Aid);
             }
         }

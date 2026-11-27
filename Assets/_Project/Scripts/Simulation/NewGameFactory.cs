@@ -29,11 +29,22 @@ namespace PresidentSimulator.Simulation
             state.Policy.Sanitize(config);
             foreach (var other in world)
             {
-                if (other != null && other != country)
+                if (other != null && IsNeighbor(country, other))
                     state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.InitialRelation });
             }
 
             return state;
+        }
+
+        private static bool IsNeighbor(CountryDefinition country, CountryDefinition other)
+        {
+            foreach (var id in country.Neighbors)
+            {
+                if (id == other.Id)
+                    return true;
+            }
+
+            return false;
         }
     }
 }

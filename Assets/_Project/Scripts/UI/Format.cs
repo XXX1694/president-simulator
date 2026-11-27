@@ -6,6 +6,7 @@ namespace PresidentSimulator.UI
     {
         private const double BillionsPerTrillion = 1000d;
         private const float Percent = 100f;
+        private const double SmallAmount = 10d;
         private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("ru-RU");
 
         public static string Money(double billions)
@@ -42,7 +43,7 @@ namespace PresidentSimulator.UI
         {
             return billions >= BillionsPerTrillion
                 ? "$" + (billions / BillionsPerTrillion).ToString("0.00", Culture) + " трлн"
-                : "$" + billions.ToString("0.0", Culture) + " млрд";
+                : "$" + billions.ToString(billions < SmallAmount ? "0.00" : "0.0", Culture) + " млрд";
         }
     }
 }

@@ -30,7 +30,7 @@ namespace PresidentSimulator.Tests
         {
             Assert.That(_rules.TryDo(_state, _relation, DiplomaticAction.Aid), Is.True);
 
-            Assert.That(_state.Treasury, Is.EqualTo(30d - _config.AidCostBillions));
+            Assert.That(_state.Treasury, Is.EqualTo(30d - 260d * _config.AidCostShare).Within(1e-6));
             Assert.That(_relation.Value, Is.EqualTo(20 + _config.AidRelationGain));
         }
 

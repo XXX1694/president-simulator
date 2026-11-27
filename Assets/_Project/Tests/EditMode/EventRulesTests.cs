@@ -41,9 +41,9 @@ namespace PresidentSimulator.Tests
             state.Relations.Add(new RelationState { CountryId = "CHN", Value = 10 });
             var choice = new EventChoice("a", -3d, 5f, 2f, 1f, "CHN", -4);
 
-            EventRules.Apply(state, choice);
+            EventRules.Apply(state, choice, _config);
 
-            Assert.That(state.Treasury, Is.EqualTo(7d));
+            Assert.That(state.Treasury, Is.EqualTo(10d - 3d * 200d / _config.ReferenceGdpBillions).Within(1e-6));
             Assert.That(state.Approval, Is.EqualTo(100f));
             Assert.That(state.Army, Is.EqualTo(42f));
             Assert.That(state.Gdp, Is.EqualTo(202d).Within(1e-6));

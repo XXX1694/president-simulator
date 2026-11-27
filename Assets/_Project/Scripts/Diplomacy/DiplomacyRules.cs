@@ -37,6 +37,8 @@ namespace PresidentSimulator.Diplomacy
             relation.HasSecurity = false;
         }
 
+        public double AidCost(GameState state) => state.Gdp * _config.AidCostShare;
+
         public bool CanDo(GameState state, RelationState relation, DiplomaticAction action)
         {
             if (state.IsOver || relation == null || relation.LastActionMonth == state.Month)
@@ -44,7 +46,7 @@ namespace PresidentSimulator.Diplomacy
 
             return action switch
             {
-                DiplomaticAction.Aid => state.Treasury >= _config.AidCostBillions && relation.Value < MaxRelation,
+                DiplomaticAction.Aid => state.Treasury >= AidCost(state) && relation.Value < MaxRelation,
                 DiplomaticAction.Trade => !relation.HasTrade && relation.Value >= _config.TradeRelationRequired,
                 DiplomaticAction.Security => !relation.HasSecurity && relation.Value >= _config.SecurityRelationRequired,
                 DiplomaticAction.Pressure => relation.Value > MinRelation && state.LastPressureMonth != state.Month,
@@ -60,7 +62,7 @@ namespace PresidentSimulator.Diplomacy
             switch (action)
             {
                 case DiplomaticAction.Aid:
-                    state.Treasury -= _config.AidCostBillions;
+                    state.Treasury -= AidCost(state);
                     ChangeRelation(relation, _config.AidRelationGain);
                     break;
                 case DiplomaticAction.Trade:

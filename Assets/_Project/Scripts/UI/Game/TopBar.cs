@@ -12,6 +12,7 @@ namespace PresidentSimulator.UI
 
         [SerializeField] private UiPalette _palette;
         [SerializeField] private BalanceConfig _balance;
+        [SerializeField] private Image _flag;
         [SerializeField] private TMP_Text _country;
         [SerializeField] private TMP_Text _treasury;
         [SerializeField] private TMP_Text _gdp;
@@ -24,6 +25,7 @@ namespace PresidentSimulator.UI
 
         public void Bind(GameState state, CountryDefinition country)
         {
+            _flag.sprite = country.Flag;
             _country.text = country.DisplayName;
             _treasury.text = Format.Money(state.Treasury);
             _treasury.color = state.Treasury < 0d ? _palette.Negative : _palette.Text;

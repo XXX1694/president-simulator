@@ -58,7 +58,8 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(-100, 100)] private int _tradeRelationRequired = 30;
         [SerializeField, Range(-100, 100)] private int _securityRelationRequired = 50;
         [SerializeField, Min(0)] private int _treatyRelationGain = 5;
-        [SerializeField, Min(0f)] private double _aidCostBillions = 2d;
+        [SerializeField, Range(0f, 0.1f)] private float _aidCostShare = 0.008f;
+        [SerializeField, Min(1f)] private double _referenceGdpBillions = 260d;
         [SerializeField, Min(0)] private int _aidRelationGain = 10;
         [SerializeField, Min(0f)] private float _pressureApprovalGain = 1.5f;
         [SerializeField, Min(0f)] private float _hostileGrowthPenalty = 0.008f;
@@ -82,7 +83,8 @@ namespace PresidentSimulator.Simulation
         public int TradeRelationRequired => _tradeRelationRequired;
         public int SecurityRelationRequired => _securityRelationRequired;
         public int TreatyRelationGain => _treatyRelationGain;
-        public double AidCostBillions => _aidCostBillions;
+        public float AidCostShare => _aidCostShare;
+        public double ReferenceGdpBillions => _referenceGdpBillions;
         public int AidRelationGain => _aidRelationGain;
         public float PressureApprovalGain => _pressureApprovalGain;
         public int PressureRelationLoss => _pressureRelationLoss;

@@ -94,7 +94,7 @@ namespace PresidentSimulator.UI
             _relationFill.color = value < 0 ? _palette.Negative : _palette.Positive;
             _quote.text = Quote(value);
 
-            _aidLabel.text = $"Помощь: {Format.Money(_balance.AidCostBillions)}";
+            _aidLabel.text = $"Помощь: {Format.Money(Rules.AidCost(_state))}";
             _tradeLabel.text = _relation.HasTrade ? "Торговля: подписано" : $"Торговля: от {Format.SignedInt(_balance.TradeRelationRequired)}";
             _securityLabel.text = _relation.HasSecurity ? "Безопасность: подписано" : $"Безопасность: от {Format.SignedInt(_balance.SecurityRelationRequired)}";
 

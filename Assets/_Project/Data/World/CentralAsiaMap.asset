@@ -26,6 +26,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e804, type: 2}
   - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e805, type: 2}
   - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e806, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e807, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e808, type: 2}
+  - {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e809, type: 2}
   _waters:
   - _name: 'Каспийское море'
     _points:
