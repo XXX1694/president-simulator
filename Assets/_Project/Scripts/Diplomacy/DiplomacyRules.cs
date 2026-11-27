@@ -23,6 +23,8 @@ namespace PresidentSimulator.Diplomacy
 
         public static int TradeCount(GameState state) => state.Relations.FindAll(relation => relation.HasTrade).Count;
 
+        public static int HostileCount(GameState state) => state.Relations.FindAll(relation => relation.Value < 0).Count;
+
         public static int SecurityCount(GameState state) => state.Relations.FindAll(relation => relation.HasSecurity).Count;
 
         public static void ChangeRelation(RelationState relation, int delta)
@@ -45,7 +47,7 @@ namespace PresidentSimulator.Diplomacy
                 DiplomaticAction.Aid => state.Treasury >= _config.AidCostBillions && relation.Value < MaxRelation,
                 DiplomaticAction.Trade => !relation.HasTrade && relation.Value >= _config.TradeRelationRequired,
                 DiplomaticAction.Security => !relation.HasSecurity && relation.Value >= _config.SecurityRelationRequired,
-                DiplomaticAction.Pressure => relation.Value > MinRelation,
+                DiplomaticAction.Pressure => relation.Value > MinRelation && state.LastPressureMonth != state.Month,
                 _ => false
             };
         }
@@ -72,6 +74,7 @@ namespace PresidentSimulator.Diplomacy
                 case DiplomaticAction.Pressure:
                     state.Approval = Mathf.Clamp(state.Approval + _config.PressureApprovalGain, 0f, MaxStat);
                     ChangeRelation(relation, -_config.PressureRelationLoss);
+                    state.LastPressureMonth = state.Month;
                     break;
             }
 

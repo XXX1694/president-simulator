@@ -6,12 +6,13 @@ namespace PresidentSimulator.Simulation
 {
     public static class NewGameFactory
     {
-        public static GameState Create(CountryDefinition country, IEnumerable<CountryDefinition> world, BalanceConfig config, int seed)
+        public static GameState Create(CountryDefinition country, IEnumerable<CountryDefinition> world, BalanceConfig config, int seed, Difficulty difficulty = Difficulty.Normal)
         {
             var state = new GameState
             {
                 CountryId = country.Id,
                 Seed = seed,
+                Difficulty = difficulty,
                 Month = 0,
                 Gdp = country.StartGdpBillions,
                 Treasury = country.StartTreasuryBillions,

@@ -80,16 +80,13 @@ namespace PresidentSimulator.Tests
         public void Advance_ApprovalMovesTowardTargetGradually()
         {
             var state = CreateState();
-            state.Policy.SocialWeight = 1f;
-            state.Policy.EconomyWeight = 0f;
-            state.Policy.DefenseWeight = 0f;
-            state.Policy.SpendingRate = _config.MaxSpendingRate;
+            state.Approval = 90f;
             var target = _resolver.Forecast(state).ApprovalTarget;
 
             _resolver.Advance(state);
 
-            Assert.That(state.Approval, Is.GreaterThan(StartApproval));
-            Assert.That(state.Approval, Is.LessThan(target));
+            Assert.That(state.Approval, Is.LessThan(90f));
+            Assert.That(state.Approval, Is.GreaterThan(target));
         }
 
         [Test]

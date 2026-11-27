@@ -27,11 +27,11 @@ MonoBehaviour:
   _debtAnnualInterest: 0.08
   _shockBaseAmplitude: 0.01
   _shockAmplitudePerYear: 0.01
-  _baseApproval: 40
+  _baseApproval: 38
   _socialApprovalPerPoint: 2
   _taxApprovalPenaltyPerPoint: 1.2
   _growthApprovalPerPoint: 2.5
-  _debtApprovalPenaltyPerPoint: 0.4
+  _debtApprovalPenaltyPerPoint: 0.5
   _secureArmyLevel: 30
   _insecurityApprovalPenaltyPerPoint: 0.4
   _approvalInertia: 0.25

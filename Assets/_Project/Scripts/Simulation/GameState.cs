@@ -10,6 +10,8 @@ namespace PresidentSimulator.Simulation
     public sealed class GameState
     {
         [field: SerializeField] public string CountryId { get; set; }
+        [field: SerializeField] public Difficulty Difficulty { get; set; } = Difficulty.Normal;
+        [field: SerializeField] public int LastPressureMonth { get; set; } = RelationState.NeverActed;
         [field: SerializeField] public int Seed { get; set; }
         [field: SerializeField] public int Month { get; set; }
         [field: SerializeField] public double Gdp { get; set; }

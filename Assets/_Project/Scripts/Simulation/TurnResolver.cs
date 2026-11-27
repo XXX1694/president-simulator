@@ -79,7 +79,8 @@ namespace PresidentSimulator.Simulation
             var investment = _config.InvestmentGrowthFactor * policy.EconomySpending;
             var taxDrag = _config.TaxGrowthDrag * Mathf.Max(0f, policy.TaxRate - _config.NeutralTaxRate);
             var trade = _config.TradeGrowthBonus * DiplomacyRules.TradeCount(state);
-            return _config.BaseAnnualGrowth + investment - taxDrag + trade + TechRules.Effects(state, _techs).Growth;
+            var hostility = _config.HostileGrowthPenalty * DiplomacyRules.HostileCount(state);
+            return _config.BaseAnnualGrowth + investment - taxDrag + trade - hostility + TechRules.Effects(state, _techs).Growth;
         }
 
         private double MonthlyBudgetBalance(GameState state)
@@ -99,13 +100,32 @@ namespace PresidentSimulator.Simulation
         private float ApprovalTarget(GameState state, float annualGrowth)
         {
             var policy = state.Policy;
-            var social = _config.SocialApprovalPerPoint * policy.SocialSpending * Percent;
-            var taxes = _config.TaxApprovalPenaltyPerPoint * (policy.TaxRate - _config.NeutralTaxRate) * Percent;
+            var social = SocialApproval(policy.SocialSpending);
+            var taxes = TaxApproval(policy.TaxRate);
             var growth = _config.GrowthApprovalPerPoint * annualGrowth * Percent;
             var debt = _config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent;
-            var insecurity = _config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, _config.SecureArmyLevel - state.Army);
-            var target = _config.BaseApproval + social - taxes + growth - debt - insecurity + TechRules.Effects(state, _techs).Approval;
+            var secureLevel = _config.SecureArmyLevel + _config.HostileSecurityDemand * DiplomacyRules.HostileCount(state);
+            var insecurity = _config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, secureLevel - state.Army);
+            var pressure = DifficultyRules.PressureMultiplier(state.Difficulty, _config);
+            var fatigue = _config.ApprovalFatiguePerYear * pressure * state.Month / MonthsPerYear;
+            var difficulty = DifficultyRules.ApprovalOffset(state.Difficulty, _config);
+            var deficit = _config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent;
+            var target = _config.BaseApproval + difficulty + social - taxes + growth - debt - deficit - insecurity - fatigue + TechRules.Effects(state, _techs).Approval;
             return Mathf.Clamp(target, 0f, MaxStat);
+        }
+
+        private float SocialApproval(float socialSpending)
+        {
+            var capped = Mathf.Min(socialSpending, _config.SocialSoftCap);
+            var excess = Mathf.Max(0f, socialSpending - _config.SocialSoftCap);
+            return (_config.SocialApprovalPerPoint * capped + _config.SocialApprovalAboveCap * excess) * Percent;
+        }
+
+        private float TaxApproval(float taxRate)
+        {
+            var delta = (taxRate - _config.NeutralTaxRate) * Percent;
+            var perPoint = _config.TaxApprovalPenaltyPerPoint;
+            return delta >= 0f ? perPoint * delta : perPoint * _config.TaxCutApprovalShare * delta;
         }
 
         private float ArmyTarget(GameState state)
@@ -118,7 +138,7 @@ namespace PresidentSimulator.Simulation
         private float RollShock(GameState state)
         {
             var years = (float)state.Month / MonthsPerYear;
-            var amplitude = _config.ShockBaseAmplitude + _config.ShockAmplitudePerYear * years;
+            var amplitude = (_config.ShockBaseAmplitude + _config.ShockAmplitudePerYear * years) * DifficultyRules.PressureMultiplier(state.Difficulty, _config);
             var random = new System.Random(unchecked(state.Seed * SeedMultiplier + state.Month));
             var unit = (float)random.NextDouble() * 2f - 1f;
             return unit * amplitude;

@@ -35,6 +35,18 @@ namespace PresidentSimulator.Simulation
         [SerializeField] private float _secureArmyLevel = 30f;
         [SerializeField] private float _insecurityApprovalPenaltyPerPoint = 0.4f;
         [SerializeField, Range(0f, 1f)] private float _approvalInertia = 0.25f;
+        [SerializeField, Range(0f, 1f)] private float _socialSoftCap = 0.1f;
+        [SerializeField] private float _socialApprovalAboveCap = 0.25f;
+        [SerializeField, Range(0f, 1f)] private float _taxCutApprovalShare = 0.5f;
+        [SerializeField] private float _approvalFatiguePerYear = 2.5f;
+        [SerializeField, Range(0f, 1f)] private float _toleratedDeficit = 0.03f;
+        [SerializeField] private float _deficitApprovalPenaltyPerPoint = 0.5f;
+
+        [Header("Difficulty")]
+        [SerializeField] private float _easyApprovalBonus = 4f;
+        [SerializeField] private float _hardApprovalPenalty = 3f;
+        [SerializeField] private float _easyPressureMultiplier = 0.5f;
+        [SerializeField] private float _hardPressureMultiplier = 1.5f;
 
         [Header("Army")]
         [SerializeField] private float _armyPerDefensePoint = 8f;
@@ -48,7 +60,9 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(0)] private int _treatyRelationGain = 5;
         [SerializeField, Min(0f)] private double _aidCostBillions = 2d;
         [SerializeField, Min(0)] private int _aidRelationGain = 10;
-        [SerializeField, Min(0f)] private float _pressureApprovalGain = 3f;
+        [SerializeField, Min(0f)] private float _pressureApprovalGain = 1.5f;
+        [SerializeField, Min(0f)] private float _hostileGrowthPenalty = 0.008f;
+        [SerializeField, Min(0f)] private float _hostileSecurityDemand = 10f;
         [SerializeField, Min(0)] private int _pressureRelationLoss = 15;
 
         [Header("Research")]
@@ -98,6 +112,18 @@ namespace PresidentSimulator.Simulation
         public float SecureArmyLevel => _secureArmyLevel;
         public float InsecurityApprovalPenaltyPerPoint => _insecurityApprovalPenaltyPerPoint;
         public float ApprovalInertia => _approvalInertia;
+        public float SocialSoftCap => _socialSoftCap;
+        public float SocialApprovalAboveCap => _socialApprovalAboveCap;
+        public float TaxCutApprovalShare => _taxCutApprovalShare;
+        public float ApprovalFatiguePerYear => _approvalFatiguePerYear;
+        public float ToleratedDeficit => _toleratedDeficit;
+        public float DeficitApprovalPenaltyPerPoint => _deficitApprovalPenaltyPerPoint;
+        public float EasyApprovalBonus => _easyApprovalBonus;
+        public float HardApprovalPenalty => _hardApprovalPenalty;
+        public float EasyPressureMultiplier => _easyPressureMultiplier;
+        public float HardPressureMultiplier => _hardPressureMultiplier;
+        public float HostileGrowthPenalty => _hostileGrowthPenalty;
+        public float HostileSecurityDemand => _hostileSecurityDemand;
         public float ArmyPerDefensePoint => _armyPerDefensePoint;
         public float ArmyInertia => _armyInertia;
         public float BankruptcyDebtRatio => _bankruptcyDebtRatio;
