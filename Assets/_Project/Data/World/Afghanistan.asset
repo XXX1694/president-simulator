@@ -35,7 +35,7 @@ MonoBehaviour:
   _startArmy: 0
   _mapColor: {r: 0.4314, g: 0.4157, b: 0.2824, a: 1}
   _labelSize: 0.17
-  _labelPosition: {x: 66, y: 33.8}
+  _labelPosition: {x: 65.3, y: 33.5}
   _capitalPosition: {x: 69.17, y: 34.53}
   _outline:
     _name: "\u0410\u0444\u0433\u0430\u043D\u0438\u0441\u0442\u0430\u043D"

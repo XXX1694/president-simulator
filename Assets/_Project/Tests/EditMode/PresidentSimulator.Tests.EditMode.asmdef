@@ -4,6 +4,7 @@
     "references": [
         "PresidentSimulator",
         "UnityEngine.UI",
+        "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

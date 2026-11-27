@@ -26,9 +26,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _Inner: 0
-    - _Intensity: 2.4
-    - _Power: 2.6
+    - _Intensity: 1.25
+    - _Power: 3.4
     m_Colors:
-    - _Color: {r: 0.25, g: 0.7, b: 0.9, a: 1}
+    - _Color: {r: 0.3, g: 0.62, b: 0.9, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

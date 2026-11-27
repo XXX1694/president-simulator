@@ -20,6 +20,12 @@ namespace PresidentSimulator.Globe
             return new Vector2(lon, lat);
         }
 
+        public static float ZoomScale(float height, float referenceHeight, float exponent, Vector2 range)
+        {
+            var ratio = Mathf.Max(height, 0f) / Mathf.Max(referenceHeight, Mathf.Epsilon);
+            return Mathf.Clamp(Mathf.Pow(ratio, exponent), range.x, range.y);
+        }
+
         public static Quaternion SurfaceRotation(Vector2 geo)
         {
             var normal = ToSphere(geo, 1f);
