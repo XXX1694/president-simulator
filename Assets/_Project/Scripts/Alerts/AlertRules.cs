@@ -82,7 +82,7 @@ namespace PresidentSimulator.Alerts
             }
         }
 
-        private static string Rate(float fraction) => (fraction * Percent).ToString("0.#", Culture);
+        private static string Rate(float fraction) => (fraction * Percent).ToString("0.0", Culture);
 
         private static bool IsResearchIdle(GameState state, IReadOnlyList<TechDefinition> techs)
         {

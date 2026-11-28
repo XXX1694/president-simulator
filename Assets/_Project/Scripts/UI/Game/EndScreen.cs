@@ -44,10 +44,9 @@ namespace PresidentSimulator.UI
             _title.color = tone;
             _cardBorder.color = tone;
             _cardCrest.color = tone;
-            _description.text = OutcomeTexts.Description(state.Outcome);
+            _description.text = Description(state);
             _date.text = date;
-            var voted = state.Outcome is GameOutcome.Reelected or GameOutcome.LostElection;
-            _approval.text = Format.Points(voted ? state.ElectionResult : state.Approval) + "%";
+            _approval.text = Format.Points(state.Approval) + "%";
             _gdp.text = Format.Money(state.Gdp);
             _treasury.text = Format.Money(state.Treasury);
             _promise.text = PromiseLine(state, promise);
@@ -57,6 +56,13 @@ namespace PresidentSimulator.UI
         }
 
         public void Hide() => _window.Hide();
+
+        private static string Description(GameState state)
+        {
+            var text = OutcomeTexts.Description(state.Outcome);
+            var voted = state.Outcome is GameOutcome.Reelected or GameOutcome.LostElection;
+            return voted ? $"{text} Итог выборов: {Format.Points(state.ElectionResult)}%." : text;
+        }
 
         private static string PromiseLine(GameState state, PromiseDefinition promise)
         {

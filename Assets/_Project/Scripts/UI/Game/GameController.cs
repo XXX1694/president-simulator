@@ -60,7 +60,7 @@ namespace PresidentSimulator.UI
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
 
         private const string SaveFailedTitle = "Не удалось сохранить";
-        private const string SaveFailedBody = "Проверьте место на диске";
+        private const string SaveFailedBody = "Диск заполнен или недоступен";
 
         private SaveSystem _saves;
         private TurnResolver _resolver;

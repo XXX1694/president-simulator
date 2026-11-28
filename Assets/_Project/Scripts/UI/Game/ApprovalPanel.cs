@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Society;
 using TMPro;
@@ -49,7 +48,7 @@ namespace PresidentSimulator.UI
 
             _labels.text = labels.ToString().TrimEnd();
             _values.text = values.ToString().TrimEnd();
-            _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}%. Выборы: {Format.Points(ElectionRules.Score(state, _balance))}% из {Format.Points(_balance.ReelectionApproval)}%";
+            _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · Выборы {Format.Points(ElectionRules.Score(state, _balance))}% из {Format.Points(_balance.ReelectionApproval)}%";
             ShowGroups(state, groups);
         }
 
@@ -92,7 +91,7 @@ namespace PresidentSimulator.UI
                 parts.Add("армия " + Format.SignedCompact(influence.Army));
             if (influence.Research != 0f)
                 parts.Add("наука " + Format.SignedCompact(influence.Research));
-            return JournalTexts.Name(mood) + " · " + string.Join(", ", parts);
+            return string.Join(", ", parts);
         }
 
         private static string Label(ApprovalFactorKind kind) => kind switch
