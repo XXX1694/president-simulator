@@ -132,6 +132,25 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void PastFavour_DoesNotKeepIndifferentGroupInSupport()
+        {
+            _state.Policy.EconomyWeight = 0.7f;
+            _state.Policy.SocialWeight = 0.7f;
+            for (var i = 0; i < 6; i++)
+                SocietyRules.Advance(_state, _groups, _config, _config.TrendGrowth);
+            Assert.That(SocietyRules.Find(_state, "Security").Lean, Is.GreaterThan(_config.GroupStakeMargin));
+
+            _state.Policy.EconomyWeight = 1f;
+            _state.Policy.SocialWeight = 1f;
+            _state.Inflation = 0.25f;
+            for (var i = 0; i < 12; i++)
+                SocietyRules.Advance(_state, _groups, _config, _config.TrendGrowth);
+
+            Assert.That(SocietyRules.Find(_state, "Security").Offset, Is.GreaterThan(_config.GroupMoodMargin));
+            Assert.That(SocietyRules.Mood(_state, _security, _config), Is.EqualTo(GroupMood.Neutral));
+        }
+
+        [Test]
         public void GroupBehindOthers_ButNotHurt_IsNotDiscontent()
         {
             var entry = SocietyRules.Find(_state, "Business");

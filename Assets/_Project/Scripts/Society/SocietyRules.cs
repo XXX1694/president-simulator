@@ -39,10 +39,10 @@ namespace PresidentSimulator.Society
             var entry = Find(state, group.Id);
             if (entry == null)
                 return GroupMood.Neutral;
-            if (entry.Offset <= -config.GroupMoodMargin && entry.Lean < 0f)
+            if (entry.Offset <= -config.GroupMoodMargin && entry.Lean <= -config.GroupStakeMargin)
                 return GroupMood.Discontent;
 
-            return entry.Offset >= config.GroupMoodMargin && entry.Lean > 0f ? GroupMood.Support : GroupMood.Neutral;
+            return entry.Offset >= config.GroupMoodMargin && entry.Lean >= config.GroupStakeMargin ? GroupMood.Support : GroupMood.Neutral;
         }
 
         public static SocietyLevers Levers(GameState state, BalanceConfig config, float annualGrowth)
@@ -100,7 +100,7 @@ namespace PresidentSimulator.Society
                     continue;
 
                 entry.Offset = Mathf.Lerp(entry.Offset, TargetOffset(group, groups, levers, config), config.GroupInertia);
-                entry.Lean = Mathf.Lerp(entry.Lean, group.Lean(levers), config.GroupInertia);
+                entry.Lean = group.Lean(levers);
             }
         }
 

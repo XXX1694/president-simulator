@@ -150,7 +150,7 @@ namespace PresidentSimulator.UI
             var report = _resolver.Advance(_state);
             if (_state.IsOver)
             {
-                _saves.Delete();
+                _saves.Finish(_state);
                 RefreshAll();
                 _toast.Hide();
                 AudioDirector.Play(_state.Outcome == GameOutcome.Reelected ? SoundId.Victory : SoundId.Defeat);
@@ -373,14 +373,13 @@ namespace PresidentSimulator.UI
 
         private void ExitToMenu()
         {
-            if (!_state.IsOver && !_saves.Save(_state))
-            {
-                ShowSaveFailed();
-                return;
-            }
-
-            _ = _fader.FadeOutAndLoadAsync(SceneNames.MainMenu);
+            if (_state.IsOver || _saves.Save(_state))
+                LeaveToMenu();
+            else
+                _confirm.Show(SaveFailedTitle, "Выйти без сохранения?", "Выйти", LeaveToMenu);
         }
+
+        private void LeaveToMenu() => _ = _fader.FadeOutAndLoadAsync(SceneNames.MainMenu);
 
         private void FocusPauseIfOpen()
         {

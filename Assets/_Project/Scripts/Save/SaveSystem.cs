@@ -78,11 +78,17 @@ namespace PresidentSimulator.Save
             return true;
         }
 
+        public void Finish(GameState finished)
+        {
+            Save(finished);
+            Delete();
+        }
+
         public void Delete()
         {
-            DeleteFile(BackupPath);
             DeleteFile(TempPath);
-            DeleteFile(_path);
+            if (DeleteFile(BackupPath))
+                DeleteFile(_path);
         }
 
         private void Write(string json)
@@ -126,16 +132,18 @@ namespace PresidentSimulator.Save
             return Probe.Ready;
         }
 
-        private static void DeleteFile(string path)
+        private static bool DeleteFile(string path)
         {
             try
             {
                 if (File.Exists(path))
                     File.Delete(path);
+                return true;
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
                 Debug.LogWarning($"Save file could not be deleted: {exception.Message}");
+                return false;
             }
         }
 

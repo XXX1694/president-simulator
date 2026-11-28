@@ -52,6 +52,7 @@ MonoBehaviour:
   _maxUnemployment: 0.3
   _groupInertia: 0.2
   _groupMoodMargin: 8
+  _groupStakeMargin: 1.5
   _maxGroupOffset: 40
   _baseApproval: 38
   _socialApprovalPerPoint: 2

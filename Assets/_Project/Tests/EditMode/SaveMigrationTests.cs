@@ -162,6 +162,18 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Finish_LeavesNothingToContinue()
+        {
+            _saves.Save(new GameState { CountryId = "KAZ", Month = 46 });
+            _saves.Save(new GameState { CountryId = "KAZ", Month = 47 });
+
+            _saves.Finish(new GameState { CountryId = "KAZ", Month = 48, Outcome = GameOutcome.Reelected });
+
+            Assert.That(_saves.HasSave, Is.False);
+            Assert.That(Directory.GetFiles(_directory), Is.Empty);
+        }
+
+        [Test]
         public void Delete_RemovesBackupToo()
         {
             _saves.Save(new GameState { CountryId = "KAZ", Month = 1 });

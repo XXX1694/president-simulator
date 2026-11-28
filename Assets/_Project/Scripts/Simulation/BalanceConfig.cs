@@ -56,6 +56,7 @@ namespace PresidentSimulator.Simulation
         [Header("Society")]
         [SerializeField, Range(0f, 1f)] private float _groupInertia = 0.2f;
         [SerializeField, Range(0f, 50f)] private float _groupMoodMargin = 8f;
+        [SerializeField, Range(0f, 20f)] private float _groupStakeMargin = 1.5f;
         [SerializeField, Range(0f, 100f)] private float _maxGroupOffset = 40f;
 
         [Header("Approval (points per percent of GDP)")]
@@ -179,6 +180,7 @@ namespace PresidentSimulator.Simulation
         public float MaxUnemployment => _maxUnemployment;
         public float GroupInertia => _groupInertia;
         public float GroupMoodMargin => _groupMoodMargin;
+        public float GroupStakeMargin => _groupStakeMargin;
         public float MaxGroupOffset => _maxGroupOffset;
         public int LawIntervalMonths => _lawIntervalMonths;
         public float DrillsCostShare => _drillsCostShare;
