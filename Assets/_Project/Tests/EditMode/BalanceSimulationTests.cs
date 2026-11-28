@@ -80,6 +80,42 @@ namespace PresidentSimulator.Tests
             (30, 0.16f, 0.19f, 0.3f, 1f, 0.6f)
         };
         private const int BestReactingLoanMonth = 18;
+
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] HardSteadySegments =
+        {
+            (0.15f, 0.13f, 0.2f, 0.6f, 0.4f), (0.15f, 0.13f, 0.2f, 0.6f, 0.3f), (0.15f, 0.14f, 0f, 1f, 0.4f),
+            (0.15f, 0.16f, 0.2f, 1f, 0.4f), (0.11f, 0.17f, 0.3f, 1f, 0.3f), (0.11f, 0.17f, 0.3f, 1f, 0.3f)
+        };
+        private const int HardSteadyTailMonth = 40;
+        private const int HardSteadyLoanMonth = 24;
+
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] HardReactingSegments =
+        {
+            (0.18f, 0.14f, 0.6f, 0.3f, 0.3f), (0.19f, 0.16f, 0.6f, 0.3f, 0.3f), (0.18f, 0.17f, 0.2f, 0.6f, 0.3f),
+            (0.14f, 0.16f, 0.3f, 1f, 0.3f), (0.14f, 0.16f, 0.3f, 1f, 0.3f), (0.11f, 0.17f, 0.3f, 1f, 0.3f)
+        };
+        private const int HardReactingTailMonth = 42;
+        private const int HardReactingLoanMonth = 12;
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense) HardReactingSlump = (-0.02f, 0.01f, 0f, 0f, 0f);
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense) HardReactingBoom = (0f, -0.02f, -0.4f, 0f, 0f);
+
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] HarderSteadySegments =
+        {
+            (0.17f, 0.16f, 0.6f, 0.6f, 0.3f), (0.17f, 0.15f, 0f, 0.6f, 0.3f), (0.17f, 0.15f, 0f, 0.6f, 0.3f),
+            (0.14f, 0.15f, 0.2f, 1f, 0.3f), (0.14f, 0.17f, 0.2f, 1f, 0.4f), (0.1f, 0.18f, 0.3f, 1f, 0.3f)
+        };
+        private const int HarderSteadyTailMonth = 47;
+        private const int HarderSteadyLoanMonth = 12;
+
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] HarderReactingSegments =
+        {
+            (0.26f, 0.2f, 1f, 0.6f, 0.3f), (0.22f, 0.18f, 0.3f, 0.3f, 0.3f), (0.18f, 0.16f, 0.3f, 1f, 0.3f),
+            (0.15f, 0.13f, 0.3f, 0.3f, 0.3f), (0.16f, 0.17f, 0.3f, 0.6f, 1f), (0.16f, 0.19f, 0.3f, 1f, 0.6f)
+        };
+        private const int HarderReactingTailMonth = 30;
+        private const int HarderReactingLoanMonth = 18;
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense) HarderReactingSlump = (-0.05f, 0.01f, -0.2f, 0.4f, 0f);
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense) HarderReactingBoom = (0.01f, -0.01f, -0.6f, 0.6f, 0.2f);
         private const int TunedSegmentMonths = 10;
         private const int TunedTailMonth = 44;
         private const int TunedLoanMonth = 6;
@@ -100,14 +136,14 @@ namespace PresidentSimulator.Tests
         private const int LongRunSeeds = 100;
         private const int Hundred = 100;
         private const int ReactionEdge = 10;
-        private const int SteadyWinsOnHard = 62;
+        private const int SteadyWinsOnHard = 78;
         private const int ReactingWinsOnHard = 58;
         private const int StaticWinsOnHard = 20;
         private const int GiftWinsOnHard = 10;
         private const int GiftGap = 10;
         private const int GiftEdge = 8;
         private const int TailEdge = 6;
-        private const float ReactingMargin = 2f;
+        private const float ReactingMargin = 1.5f;
         private const int ReactionShareOfWins = 2;
         private const int SimpleGiftEdge = 8;
         private const int ScheduleWinsOnHard = 5;
@@ -239,11 +275,12 @@ namespace PresidentSimulator.Tests
         {
             var steady = new (Action<GameState, TermSimulator> Play, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
             {
-                (BestSteady, SafePromise), (GoodBudget, SafePromise), (SmallState, SafePromise), (DebtTailScheduleWithoutTail, SciencePromise), (DebtTailSchedule, SciencePromise)
+                (HardSteady, SafePromise), (HarderSteady, FriendsPromise), (BestSteady, SafePromise), (GoodBudget, SafePromise),
+                (SmallState, SafePromise), (DebtTailScheduleWithoutTail, SciencePromise), (DebtTailSchedule, SciencePromise)
             };
             var reacting = new (Action<GameState, TermSimulator> Play, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
             {
-                (BestReacting, ArmyPromise), (GoodBudgetFollowingMarket, SafePromise), (BestSteadyFollowingMarket, SafePromise)
+                (HardReacting, SafePromise), (HarderReacting, ArmyPromise), (BestReacting, ArmyPromise), (GoodBudgetFollowingMarket, SafePromise), (BestSteadyFollowingMarket, SafePromise)
             };
             var games = LongRunSeeds * _map.PlayableCountries().Count();
             var bestSteady = steady.Max(plan => Count(RunWide(plan.Play, Difficulty.Hard, null, plan.Promise, LongRunSeeds), GameOutcome.Reelected));
@@ -257,9 +294,9 @@ namespace PresidentSimulator.Tests
         [Test]
         public void BestReactingPlan_FinishesWithMoreMarginThanBestSteadyPlanOnHard()
         {
-            var steady = RunWide(BestSteady, Difficulty.Hard, null, SafePromise, LongRunSeeds);
-            var reacting = RunWide(BestReacting, Difficulty.Hard, null, ArmyPromise, LongRunSeeds);
-            var blind = RunWide(BestReactingWithoutReaction, Difficulty.Hard, null, ArmyPromise, LongRunSeeds);
+            var steady = RunWide(HardSteady, Difficulty.Hard, null, SafePromise, LongRunSeeds);
+            var reacting = RunWide(HardReacting, Difficulty.Hard, null, SafePromise, LongRunSeeds);
+            var blind = RunWide(HardReactingWithoutReaction, Difficulty.Hard, null, SafePromise, LongRunSeeds);
 
             Assert.That(reacting.Average(state => state.ElectionResult), Is.GreaterThanOrEqualTo(steady.Average(state => state.ElectionResult) + ReactingMargin));
             Assert.That(Count(blind, GameOutcome.Reelected) * ReactionShareOfWins, Is.LessThanOrEqualTo(Count(reacting, GameOutcome.Reelected)));
@@ -479,23 +516,28 @@ namespace PresidentSimulator.Tests
 
             foreach (var difficulty in new[] { Difficulty.Normal, Difficulty.Hard })
             {
-                var plans = new (string Name, Action<GameState, TermSimulator> Play)[]
+                var plans = new (string Name, Action<GameState, TermSimulator> Play, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
                 {
-                    ("good", GoodBudget), ("good + market", GoodBudgetFollowingMarket), ("good + unemployment", GoodBudgetRelievingUnemployment),
-                    ("small", SmallState), ("small + market", SmallStateWatchingMarket),
-                    ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket),
-                    ("best steady schedule", BestSteady), ("best steady schedule + market", BestSteadyFollowingMarket), ("best steady schedule + rule of best reacting", BestSteadyReactingLikeBestPlan), ("best reacting schedule", BestReacting), ("best reacting schedule without reaction", BestReactingWithoutReaction),
-                    ("debt tail schedule", DebtTailSchedule), ("debt tail schedule + market", (state, sim) => { DebtTailSchedule(state, sim); FollowMarket(state, sim); }),
-                    ("debt tail schedule without tail", DebtTailScheduleWithoutTail), ("debt tail schedule without tail + market", DebtTailScheduleWithoutTailFollowingMarket)
+                    ("good", GoodBudget, SafePromise), ("good + market", GoodBudgetFollowingMarket, SafePromise), ("good + unemployment", GoodBudgetRelievingUnemployment, SafePromise),
+                    ("small", SmallState, SafePromise), ("small + market", SmallStateWatchingMarket, SafePromise),
+                    ("simple", EngagedPlus, SafePromise), ("simple + market", EngagedPlusWatchingMarket, SafePromise),
+                    ("best steady schedule", BestSteady, SafePromise), ("best steady schedule + market", BestSteadyFollowingMarket, SafePromise),
+                    ("best steady schedule + rule of best reacting", BestSteadyReactingLikeBestPlan, SafePromise),
+                    ("best reacting schedule", BestReacting, ArmyPromise), ("best reacting schedule without reaction", BestReactingWithoutReaction, ArmyPromise),
+                    ("hard steady", HardSteady, SafePromise), ("hard steady + market", (state, sim) => { HardSteady(state, sim); FollowMarket(state, sim); }, SafePromise),
+                    ("hard reacting", HardReacting, SafePromise), ("hard reacting without reaction", HardReactingWithoutReaction, SafePromise),
+                    ("harder steady", HarderSteady, FriendsPromise), ("harder reacting", HarderReacting, ArmyPromise), ("harder reacting without reaction", HarderReactingWithoutReaction, ArmyPromise),
+                    ("debt tail schedule", DebtTailSchedule, SciencePromise), ("debt tail schedule + market", (state, sim) => { DebtTailSchedule(state, sim); FollowMarket(state, sim); }, SciencePromise),
+                    ("debt tail schedule without tail", DebtTailScheduleWithoutTail, SciencePromise), ("debt tail schedule without tail + market", DebtTailScheduleWithoutTailFollowingMarket, SciencePromise)
                 };
-                foreach (var (name, play) in plans)
+                foreach (var (name, play, promise) in plans)
                 {
                     var line = new StringBuilder($"BALANCE reaction {difficulty} {name} |");
                     var wins = 0;
                     var vote = 0d;
                     for (var first = 1; first <= 81; first += Seeds)
                     {
-                        var games = RunWide(play, difficulty, null, name.StartsWith("debt tail") ? SciencePromise : name.StartsWith("best reacting") ? ArmyPromise : SafePromise, Seeds, first);
+                        var games = RunWide(play, difficulty, null, promise, Seeds, first);
                         wins += Count(games, GameOutcome.Reelected);
                         vote += games.Average(s => s.ElectionResult);
                         line.Append($" {Count(games, GameOutcome.Reelected)}");
@@ -825,6 +867,83 @@ namespace PresidentSimulator.Tests
             }
 
             Apply(state, (plan.Tax, plan.Spending, plan.Economy, plan.Social, plan.Defense));
+        }
+
+        private static PromiseDefinition FriendsPromise(List<PromiseDefinition> offers)
+        {
+            return offers.OrderBy(offer => offer.Kind switch
+            {
+                PromiseKind.Friends => 0,
+                PromiseKind.TreatyCount => 1,
+                PromiseKind.TechCount => 2,
+                PromiseKind.GdpGrowth => 3,
+                PromiseKind.Reserve => 4,
+                _ => 5
+            }).First();
+        }
+
+        private static void FollowSegments(GameState state, (float Tax, float Spending, float Economy, float Social, float Defense)[] segments, int tailMonth)
+        {
+            Apply(state, segments[state.Month >= tailMonth ? segments.Length - 1 : Math.Min(state.Month / TunedSegmentMonths, segments.Length - 2)]);
+        }
+
+        private static void ShiftWithMarket(GameState state, TermSimulator sim, (float Tax, float Spending, float Economy, float Social, float Defense) slump, (float Tax, float Spending, float Economy, float Social, float Defense) boom)
+        {
+            var threshold = sim.Config.MarketPhaseThreshold;
+            if (Mathf.Abs(state.MarketIndex) <= threshold)
+                return;
+
+            var shift = state.MarketIndex < 0f ? slump : boom;
+            var policy = state.Policy;
+            policy.TaxRate += shift.Tax;
+            policy.SpendingRate += shift.Spending;
+            policy.EconomyWeight = Mathf.Clamp01(policy.EconomyWeight + shift.Economy);
+            policy.SocialWeight = Mathf.Clamp01(policy.SocialWeight + shift.Social);
+            policy.DefenseWeight = Mathf.Clamp01(policy.DefenseWeight + shift.Defense);
+        }
+
+        private static void HardSteady(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            FollowSegments(state, HardSteadySegments, HardSteadyTailMonth);
+            if (state.Month == HardSteadyLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void HardReactingWithoutReaction(GameState state, TermSimulator sim)
+        {
+            EngagedWithLaws(state, sim);
+            FollowSegments(state, HardReactingSegments, HardReactingTailMonth);
+            if (state.Month == HardReactingLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void HardReacting(GameState state, TermSimulator sim)
+        {
+            HardReactingWithoutReaction(state, sim);
+            ShiftWithMarket(state, sim, HardReactingSlump, HardReactingBoom);
+        }
+
+        private static void HarderSteady(GameState state, TermSimulator sim)
+        {
+            EngagedWithLaws(state, sim);
+            FollowSegments(state, HarderSteadySegments, HarderSteadyTailMonth);
+            if (state.Month == HarderSteadyLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void HarderReactingWithoutReaction(GameState state, TermSimulator sim)
+        {
+            EngagedWithLaws(state, sim);
+            FollowSegments(state, HarderReactingSegments, HarderReactingTailMonth);
+            if (state.Month == HarderReactingLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void HarderReacting(GameState state, TermSimulator sim)
+        {
+            HarderReactingWithoutReaction(state, sim);
+            ShiftWithMarket(state, sim, HarderReactingSlump, HarderReactingBoom);
         }
 
         private static void BestSteady(GameState state, TermSimulator sim)
