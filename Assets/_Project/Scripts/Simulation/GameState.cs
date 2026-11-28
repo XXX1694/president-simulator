@@ -56,7 +56,7 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public float ResourceShare { get; set; }
         [field: SerializeField] public List<ScheduledEvent> Scheduled { get; set; } = new();
         [field: SerializeField] public List<ScheduledEvent> EventLog { get; set; } = new();
-        [field: SerializeField] public MonthChange LastChange { get; set; } = new();
+        [field: SerializeField] public IndicatorSnapshot BeforeTurn { get; set; } = new();
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
         public bool HasLoan => LoanDueMonth != Never;

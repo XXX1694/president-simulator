@@ -36,7 +36,7 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void Advance_RemembersWhatTheMonthChanged()
+        public void Advance_RemembersValuesBeforeTheTurn()
         {
             var state = CreateState();
             state.Inflation = 0.05f;
@@ -51,8 +51,7 @@ namespace PresidentSimulator.Tests
 
             _resolver.Advance(state);
 
-            var change = state.LastChange;
-            Assert.That(change.Month, Is.EqualTo(state.Month));
+            Assert.That(MonthChange.TryRead(state, out var change), Is.True);
             Assert.That(change.Treasury, Is.EqualTo(state.Treasury - treasury).Within(1e-9d));
             Assert.That(change.Gdp, Is.EqualTo(state.Gdp - gdp).Within(1e-9d));
             Assert.That(change.Approval, Is.EqualTo(state.Approval - approval).Within(1e-5f));
@@ -64,25 +63,70 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void ChangeSinceTheTurn_IncludesWhatHappenedAfterIt()
+        {
+            var state = CreateState();
+            _resolver.Advance(state);
+            MonthChange.TryRead(state, out var afterTurn);
+
+            state.Treasury -= 3d;
+            state.Approval += 5f;
+
+            Assert.That(MonthChange.TryRead(state, out var afterEvent), Is.True);
+            Assert.That(afterEvent.Treasury, Is.EqualTo(afterTurn.Treasury - 3d).Within(1e-9d));
+            Assert.That(afterEvent.Approval, Is.EqualTo(afterTurn.Approval + 5f).Within(1e-5f));
+        }
+
+        [Test]
+        public void Change_CoversALoanRepaidDuringTheTurn()
+        {
+            var state = CreateState();
+            state.LoanDue = 5d;
+            state.LoanDueMonth = 1;
+            var treasury = state.Treasury;
+
+            var report = _resolver.Advance(state);
+
+            Assert.That(state.HasLoan, Is.False);
+            MonthChange.TryRead(state, out var change);
+            Assert.That(change.Treasury, Is.EqualTo(state.Treasury - treasury).Within(1e-9d));
+            Assert.That(change.Treasury, Is.EqualTo(report.TreasuryDelta).Within(1e-9d));
+        }
+
+        [Test]
+        public void FirstTurn_DoesNotShowInflationAppearingFromNothing()
+        {
+            var state = CreateState();
+            Assert.That(state.Inflation, Is.EqualTo(0f));
+
+            _resolver.Advance(state);
+
+            MonthChange.TryRead(state, out var change);
+            Assert.That(state.Inflation, Is.GreaterThan(0.02f));
+            Assert.That(Mathf.Abs(change.Inflation), Is.LessThan(0.02f));
+            Assert.That(Mathf.Abs(change.Unemployment), Is.LessThan(0.02f));
+        }
+
+        [Test]
         public void NewGame_HasNoMonthChangeToShow()
         {
             var state = CreateState();
 
-            Assert.That(state.LastChange.Month, Is.Not.EqualTo(state.Month));
+            Assert.That(MonthChange.TryRead(state, out _), Is.False);
         }
 
         [Test]
-        public void Outlook_LeavesTheRememberedChangeUntouched()
+        public void Outlook_LeavesTheRememberedValuesUntouched()
         {
             var state = CreateState();
             _resolver.Advance(state);
-            var month = state.LastChange.Month;
-            var treasury = state.LastChange.Treasury;
+            var month = state.BeforeTurn.Month;
+            var treasury = state.BeforeTurn.Treasury;
 
             _resolver.Outlook(state);
 
-            Assert.That(state.LastChange.Month, Is.EqualTo(month));
-            Assert.That(state.LastChange.Treasury, Is.EqualTo(treasury));
+            Assert.That(state.BeforeTurn.Month, Is.EqualTo(month));
+            Assert.That(state.BeforeTurn.Treasury, Is.EqualTo(treasury));
         }
 
         [Test]

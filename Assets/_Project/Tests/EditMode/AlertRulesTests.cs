@@ -44,6 +44,30 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void DebtCloseToBankruptcy_IsDanger_AndNamesTheLimit()
+        {
+            _state.Treasury = -_state.Gdp * (_config.BankruptcyDebtRatio - _config.AlertDebtMargin + 0.05f);
+
+            var alerts = AlertRules.Evaluate(_state, _config, null, null, id => id);
+
+            var debt = alerts.Find(alert => alert.Kind == AlertKind.Debt);
+            Assert.That(debt.Severity, Is.EqualTo(AlertSeverity.Danger));
+            Assert.That(debt.Text, Does.Contain("банкротство"));
+            Assert.That(alerts[0].Severity, Is.EqualTo(AlertSeverity.Danger));
+        }
+
+        [Test]
+        public void EveryRelationAlert_NamesItsCountry_SoItCanLeadThere()
+        {
+            _state.Relations[0].Value = _config.AlertHostileRelation - 5;
+
+            var alerts = AlertRules.Evaluate(_state, _config, null, null, id => id);
+
+            var relation = alerts.Find(alert => alert.Kind == AlertKind.Relation);
+            Assert.That(relation.Subject, Is.EqualTo("RUS"));
+        }
+
+        [Test]
         public void CalmState_HasNoAlerts()
         {
             Assert.That(Evaluate(), Is.Empty);

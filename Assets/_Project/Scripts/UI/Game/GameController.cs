@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PresidentSimulator.Alerts;
 using PresidentSimulator.Audio;
 using PresidentSimulator.Core;
@@ -12,6 +13,7 @@ using PresidentSimulator.Technology;
 using PresidentSimulator.Globe;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Records;
+using PresidentSimulator.Reports;
 using PresidentSimulator.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -54,8 +56,10 @@ namespace PresidentSimulator.UI
         [SerializeField] private LawsPanel _lawsPanel;
         [SerializeField] private IntelPanel _intel;
         [SerializeField] private JournalPanel _journal;
-        [SerializeField] private AlertsPanel _alerts;
+        [SerializeField] private AlertsPanel _alertsPanel;
         [SerializeField] private HudDock _mapDock;
+        [SerializeField] private HudDock _sectionDock;
+        [SerializeField] private MonthSummaryWindow _summary;
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
@@ -72,10 +76,13 @@ namespace PresidentSimulator.UI
         private InputAction _panAction;
         private InputAction _zoomAction;
         private int _modalClosedFrame = -1;
+        private readonly MonthTracker _tracker = new();
+        private List<Alert> _alerts = new();
+        private MonthSummary _lastSummary;
 
         public GameState State => _state;
 
-        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen;
+        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen || _summary.IsOpen;
 
         private void Awake()
         {
@@ -96,6 +103,10 @@ namespace PresidentSimulator.UI
             _negotiation.Changed += OnDiplomacyChanged;
             _negotiation.Closed += OnModalClosed;
             _eventPopup.Chosen += OnEventChosen;
+            _summary.Closed += OnSummaryClosed;
+            _summary.BreakdownRequested += _approvalPanel.Show;
+            _summary.AlertChosen += OpenAlertTarget;
+            _toast.ReportClicked += ReopenSummary;
             _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
             _techScreen.Changed += OnDiplomacyChanged;
@@ -150,6 +161,7 @@ namespace PresidentSimulator.UI
             if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId) || PromiseRules.NeedsChoice(_state, _content.Promises))
                 return;
 
+            _tracker.BeforeTurn(_state, _resolver.Budget(_state));
             var report = _resolver.Advance(_state);
             if (_state.IsOver)
             {
@@ -169,11 +181,68 @@ namespace PresidentSimulator.UI
             _mapDock.CloseAll();
             RefreshAll();
             AudioDirector.Play(string.IsNullOrEmpty(report.CompletedTech) ? SoundId.MonthEnd : SoundId.Research);
-            _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
+            _lastSummary = _tracker.AfterTurn(_state, _resolver.ApprovalBreakdown(_state), _alerts, _resolver.Forecast(_state).ApprovalTarget);
+            ClearSelection();
+            if (_lastSummary.IsSignificant)
+            {
+                _toast.Hide();
+                ShowSummary();
+            }
+            else
+            {
+                _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
+                ShowPendingEvent();
+            }
+
             if (!saved)
                 ShowSaveFailed();
-            ClearSelection();
+        }
+
+        private void ShowSummary()
+        {
+            var month = _lastSummary.Month;
+            _summary.Show(_lastSummary, SummaryTexts.Date(GameCalendar.Format(_balance.StartYear, month), month + 1, _balance.TermLengthMonths));
+        }
+
+        private void ReopenSummary()
+        {
+            if (_lastSummary != null && !IsModalOpen)
+                ShowSummary();
+        }
+
+        private void OnSummaryClosed()
+        {
+            OnModalClosed();
             ShowPendingEvent();
+        }
+
+        private void OpenAlertTarget(Alert alert)
+        {
+            switch (alert.Kind)
+            {
+                case AlertKind.Resignation:
+                case AlertKind.Election:
+                case AlertKind.Group:
+                    _approvalPanel.Show();
+                    break;
+                case AlertKind.Debt:
+                case AlertKind.Inflation:
+                case AlertKind.Unemployment:
+                    _sectionDock.Open(_policy);
+                    break;
+                case AlertKind.Market:
+                    _sectionDock.Open(_economy);
+                    break;
+                case AlertKind.Relation:
+                    _sectionDock.Open(_diplomacy);
+                    var country = _map.FindCountry(alert.Subject);
+                    if (country != null)
+                        OnNeighborPicked(country);
+                    break;
+                case AlertKind.Research:
+                    OpenTech();
+                    break;
+            }
         }
 
         private void BeginSession()
@@ -214,6 +283,8 @@ namespace PresidentSimulator.UI
             _policy.Bind(_state.Policy);
             EventRules.ClearUnknownPending(_state, _content.Events);
             RefreshAll();
+            _tracker.Start(_state, _resolver.ApprovalBreakdown(_state), _alerts);
+            _lastSummary = null;
             ClearSelection();
             ShowPendingEvent();
             if (PromiseRules.NeedsChoice(_state, _content.Promises))
@@ -317,7 +388,8 @@ namespace PresidentSimulator.UI
             _lawsPanel.Bind(_state, _content.Laws);
             _intel.Bind(_state, _map, _content.Events);
             _journal.Bind(_state);
-            _alerts.Bind(AlertRules.Evaluate(_state, _balance, _content.Techs, promise, CountryName, _content.Groups, _resolver.ElectionForecast(_state)));
+            _alerts = AlertRules.Evaluate(_state, _balance, _content.Techs, promise, CountryName, _content.Groups, _resolver.ElectionForecast(_state));
+            _alertsPanel.Bind(_alerts);
             ShowResearch();
             _globe.ShowRelations(RelationOf);
         }
@@ -417,6 +489,12 @@ namespace PresidentSimulator.UI
 
         private void OnMenuAction(InputAction.CallbackContext context)
         {
+            if (_summary.IsOpen)
+            {
+                _summary.Close();
+                return;
+            }
+
             if (_end.IsOpen || _eventPopup.IsOpen || _promisePopup.IsOpen)
                 return;
 
@@ -469,6 +547,12 @@ namespace PresidentSimulator.UI
 
         private void OnEndTurnAction(InputAction.CallbackContext context)
         {
+            if (_summary.IsOpen)
+            {
+                _summary.Dismiss();
+                return;
+            }
+
             if (IsModalOpen || _modalClosedFrame == Time.frameCount)
                 return;
 

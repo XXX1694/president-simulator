@@ -23,6 +23,17 @@ namespace PresidentSimulator.UI
                 entry.Icon.SetSelected(entry.Drawer.IsOpen);
         }
 
+        public void Open(Component panel)
+        {
+            foreach (var entry in _entries)
+            {
+                if (entry.Drawer.gameObject == panel.gameObject)
+                    entry.Drawer.Open();
+                else
+                    entry.Drawer.Close();
+            }
+        }
+
         public void CloseAll()
         {
             foreach (var entry in _entries)

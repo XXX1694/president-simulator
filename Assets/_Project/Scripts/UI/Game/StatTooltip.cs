@@ -64,6 +64,18 @@ namespace PresidentSimulator.UI
             Place();
         }
 
+        public void Refresh(RectTransform anchor, string body, string note)
+        {
+            if (_anchor != anchor)
+                return;
+
+            _body.text = body;
+            _note.text = note;
+            _note.gameObject.SetActive(!string.IsNullOrEmpty(note));
+            if (_wait <= 0f)
+                Place();
+        }
+
         public void Hide(RectTransform anchor)
         {
             if (_anchor != anchor)

@@ -1,44 +1,44 @@
-using System;
-using UnityEngine;
-
 namespace PresidentSimulator.Simulation
 {
-    [Serializable]
-    public sealed class MonthChange
+    public readonly struct MonthChange
     {
-        [field: SerializeField] public int Month { get; set; } = GameState.Never;
-        [field: SerializeField] public double Treasury { get; set; }
-        [field: SerializeField] public double Gdp { get; set; }
-        [field: SerializeField] public float Growth { get; set; }
-        [field: SerializeField] public float Inflation { get; set; }
-        [field: SerializeField] public float Unemployment { get; set; }
-        [field: SerializeField] public float Approval { get; set; }
-        [field: SerializeField] public float Army { get; set; }
-
-        public static MonthChange Start(GameState state)
+        public MonthChange(double treasury, double gdp, float growth, float inflation, float unemployment, float approval, float army)
         {
-            return new MonthChange
-            {
-                Treasury = state.Treasury,
-                Gdp = state.Gdp,
-                Growth = state.LastAnnualGrowth,
-                Inflation = state.Inflation,
-                Unemployment = state.Unemployment,
-                Approval = state.Approval,
-                Army = state.Army
-            };
+            Treasury = treasury;
+            Gdp = gdp;
+            Growth = growth;
+            Inflation = inflation;
+            Unemployment = unemployment;
+            Approval = approval;
+            Army = army;
         }
 
-        public void Finish(GameState state)
+        public double Treasury { get; }
+        public double Gdp { get; }
+        public float Growth { get; }
+        public float Inflation { get; }
+        public float Unemployment { get; }
+        public float Approval { get; }
+        public float Army { get; }
+
+        public static bool TryRead(GameState state, out MonthChange change)
         {
-            Month = state.Month;
-            Treasury = state.Treasury - Treasury;
-            Gdp = state.Gdp - Gdp;
-            Growth = state.LastAnnualGrowth - Growth;
-            Inflation = state.Inflation - Inflation;
-            Unemployment = state.Unemployment - Unemployment;
-            Approval = state.Approval - Approval;
-            Army = state.Army - Army;
+            var before = state.BeforeTurn;
+            if (before == null || before.Month != state.Month)
+            {
+                change = default;
+                return false;
+            }
+
+            change = new MonthChange(
+                state.Treasury - before.Treasury,
+                state.Gdp - before.Gdp,
+                state.LastAnnualGrowth - before.Growth,
+                state.Inflation - before.Inflation,
+                state.Unemployment - before.Unemployment,
+                state.Approval - before.Approval,
+                state.Army - before.Army);
+            return true;
         }
     }
 }

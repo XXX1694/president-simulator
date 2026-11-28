@@ -13,8 +13,12 @@ namespace PresidentSimulator.Simulation
 
         public static IndicatorLevel Treasury(GameState state, BalanceConfig config)
         {
+            if (state.DebtRatio > DangerousDebt(config))
+                return IndicatorLevel.Danger;
             return state.DebtRatio > config.ToleratedDebt ? IndicatorLevel.Attention : IndicatorLevel.Normal;
         }
+
+        public static float DangerousDebt(BalanceConfig config) => config.BankruptcyDebtRatio - config.AlertDebtMargin;
 
         public static IndicatorLevel Inflation(GameState state, BalanceConfig config)
         {

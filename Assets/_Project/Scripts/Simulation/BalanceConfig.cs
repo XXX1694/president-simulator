@@ -146,6 +146,7 @@ namespace PresidentSimulator.Simulation
 
         [Header("Alerts")]
         [SerializeField, Min(0f)] private float _alertApprovalMargin = 10f;
+        [SerializeField, Range(0f, 1f)] private float _alertDebtMargin = 0.2f;
         [SerializeField, Min(1)] private int _alertMonthsLeft = 12;
         [SerializeField, Range(-100, 0)] private int _alertHostileRelation = -30;
 
@@ -234,6 +235,7 @@ namespace PresidentSimulator.Simulation
         public int ExposureRelationLoss => _exposureRelationLoss;
         public float ExposureApprovalLoss => _exposureApprovalLoss;
         public float AlertApprovalMargin => _alertApprovalMargin;
+        public float AlertDebtMargin => _alertDebtMargin;
         public int AlertMonthsLeft => _alertMonthsLeft;
         public int AlertHostileRelation => _alertHostileRelation;
         public float TradeGrowthBonus => _tradeGrowthBonus;

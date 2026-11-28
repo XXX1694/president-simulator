@@ -121,25 +121,24 @@ namespace PresidentSimulator.Tests
 
             Assert.That(_saves.TryLoad(out var state), Is.True);
 
-            Assert.That(state.LastChange, Is.Not.Null);
-            Assert.That(state.LastChange.Month, Is.Not.EqualTo(state.Month));
+            Assert.That(state.BeforeTurn, Is.Not.Null);
+            Assert.That(MonthChange.TryRead(state, out _), Is.False);
         }
 
         [Test]
-        public void SaveThenLoad_KeepsTheMonthChange()
+        public void SaveThenLoad_KeepsTheValuesBeforeTheTurn()
         {
             Write(Legacy(9, Core + Sections));
             Assert.That(_saves.TryLoad(out var state), Is.True);
-            state.LastChange = new MonthChange { Month = state.Month, Treasury = -1.5d, Approval = 0.4f, Army = 1f, Inflation = 0.002f };
+            state.BeforeTurn = new IndicatorSnapshot { Month = state.Month, Treasury = state.Treasury + 1.5d, Approval = state.Approval - 0.5f, Army = state.Army - 1f };
 
             Assert.That(_saves.Save(state), Is.True);
             Assert.That(_saves.TryLoad(out var restored), Is.True);
 
-            Assert.That(restored.LastChange.Month, Is.EqualTo(state.Month));
-            Assert.That(restored.LastChange.Treasury, Is.EqualTo(-1.5d));
-            Assert.That(restored.LastChange.Approval, Is.EqualTo(0.4f));
-            Assert.That(restored.LastChange.Army, Is.EqualTo(1f));
-            Assert.That(restored.LastChange.Inflation, Is.EqualTo(0.002f));
+            Assert.That(MonthChange.TryRead(restored, out var change), Is.True);
+            Assert.That(change.Treasury, Is.EqualTo(-1.5d).Within(1e-9d));
+            Assert.That(change.Approval, Is.EqualTo(0.5f).Within(1e-5f));
+            Assert.That(change.Army, Is.EqualTo(1f).Within(1e-5f));
         }
 
         [Test]

@@ -120,6 +120,7 @@ MonoBehaviour:
   _exposureRelationLoss: 10
   _exposureApprovalLoss: 3
   _alertApprovalMargin: 10
+  _alertDebtMargin: 0.2
   _alertMonthsLeft: 12
   _alertHostileRelation: -30
   _marketMinPeriodMonths: 30

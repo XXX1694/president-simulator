@@ -23,6 +23,8 @@ namespace PresidentSimulator.UI
 
         public static string SignedAmount(double billions) => (billions < 0d ? "−" : "+") + System.Math.Abs(billions).ToString("0.00", Culture);
 
+        public static string SignedShare(float fraction) => (fraction >= 0f ? "+" : "−") + System.Math.Abs(fraction * Percent).ToString("0.0", Culture) + " п. п.";
+
         public static string Amount(double billions) => System.Math.Abs(billions).ToString("0.00", Culture);
 
         public static string Magnitude(float value) => System.Math.Abs(value).ToString("0.0", Culture);

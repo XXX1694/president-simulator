@@ -10,7 +10,7 @@ namespace PresidentSimulator.UI
 
         public static string Treasury(BalanceConfig config)
         {
-            return $"Долг выше {Share(config.ToleratedDebt)}% ВВП отнимает рейтинг, выше {Share(config.BankruptcyDebtRatio)}% — банкротство.";
+            return $"Долг до {Share(config.ToleratedDebt)}% ВВП рейтингу не вредит, выше отнимает его, выше {Share(config.BankruptcyDebtRatio)}% — банкротство.";
         }
 
         public static string Gdp() => "Размер экономики. От него зависят налоговые сборы.";
@@ -32,10 +32,14 @@ namespace PresidentSimulator.UI
             return $"Ниже {Share(config.OustedApproval / Percent)}% — отставка, на выборах нужно {Share(config.ReelectionApproval / Percent)}%. Нажмите, чтобы увидеть, из чего он складывается.";
         }
 
-        public static string Army(float secureLevel)
+        public static string Army(float secureLevel, int hostileNeighbours, BalanceConfig config)
         {
-            return $"Боеспособность от 0 до 100. Ниже {secureLevel.ToString("0", Culture)} отнимает рейтинг. Растёт от расходов на оборону.";
+            var level = secureLevel.ToString("0", Culture);
+            var reason = hostileNeighbours > 0 ? $" Каждый враждебный сосед поднимает порог на {config.HostileSecurityDemand.ToString("0", Culture)}." : string.Empty;
+            return $"Боеспособность от 0 до 100. Ниже {level} отнимает рейтинг.{reason} Растёт от расходов на оборону.";
         }
+
+        public static string Since(string change) => $"С прошлого хода: {change}";
 
         private static string Share(float fraction) => (fraction * Percent).ToString("0.#", Culture);
     }

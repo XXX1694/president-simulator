@@ -54,7 +54,7 @@ namespace PresidentSimulator.Simulation
             state.Policy.Sanitize(_config);
             MacroRules.EnsureStarted(state, _config);
 
-            var change = MonthChange.Start(state);
+            var before = IndicatorSnapshot.BeforeTurn(state);
             var shock = RollShock(state);
             var expected = ExpectedAnnualGrowth(state);
             var growth = expected + shock;
@@ -82,8 +82,7 @@ namespace PresidentSimulator.Simulation
             ReportMoods(state);
             Record(state, lawBudget);
             ApplyPromise(state);
-            change.Finish(state);
-            state.LastChange = change;
+            state.BeforeTurn = before;
             state.Outcome = EvaluateOutcome(state);
 
             return new MonthReport(state.Month, gdpDelta, treasuryDelta, approvalDelta, armyDelta, growth, shock, state.Outcome, completed != null ? completed.Title : null);

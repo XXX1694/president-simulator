@@ -1,3 +1,4 @@
+using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
 using TMPro;
@@ -52,7 +53,7 @@ namespace PresidentSimulator.UI
             _inflation.Show(Format.Rate(state.Inflation), _palette.Text, IndicatorRules.Inflation(state, _balance), TopBarTexts.Inflation(_balance));
             _unemployment.Show(Format.Rate(state.Unemployment), _palette.Text, IndicatorRules.Unemployment(state, _balance), TopBarTexts.Unemployment(_balance));
             _approval.Show(Format.Points(state.Approval) + "%", _palette.Text, approval, TopBarTexts.Approval(_balance));
-            _army.Show(Format.Points(state.Army), _palette.Text, IndicatorRules.Army(state, _balance), TopBarTexts.Army(IndicatorRules.SecureArmyLevel(state, _balance)));
+            _army.Show(Format.Points(state.Army), _palette.Text, IndicatorRules.Army(state, _balance), TopBarTexts.Army(IndicatorRules.SecureArmyLevel(state, _balance), DiplomacyRules.HostileCount(state), _balance));
             _approvalFill.fillAmount = state.Approval / MaxStat;
             _approvalFill.color = approval switch
             {
@@ -76,21 +77,20 @@ namespace PresidentSimulator.UI
 
         private void ShowChanges(GameState state)
         {
-            var change = state.LastChange;
-            var known = change != null && change.Month == state.Month;
+            var known = MonthChange.TryRead(state, out var change);
             ShowMoney(_treasury, known ? change.Treasury : 0d);
             ShowMoney(_gdp, known ? change.Gdp : 0d);
             ShowRate(_growth, known ? change.Growth : 0f);
             ShowRate(_inflation, known ? change.Inflation : 0f);
             ShowRate(_unemployment, known ? change.Unemployment : 0f);
-            ShowPoints(_approval, known ? change.Approval : 0f);
+            ShowShare(_approval, known ? change.Approval : 0f);
             ShowPoints(_army, known ? change.Army : 0f);
         }
 
         private static void ShowMoney(StatCell cell, double change)
         {
             if (System.Math.Abs(change) >= MoneyEpsilon)
-                cell.ShowChange(change, Format.Amount(change));
+                cell.ShowChange(change, Format.Amount(change), TopBarTexts.Since(Format.SignedMoney(change)));
             else
                 cell.HideChange();
         }
@@ -98,7 +98,15 @@ namespace PresidentSimulator.UI
         private static void ShowRate(StatCell cell, float change)
         {
             if (Mathf.Abs(change) >= RateEpsilon)
-                cell.ShowChange(change, Format.Magnitude(change * Percent));
+                cell.ShowChange(change, Format.Magnitude(change * Percent), TopBarTexts.Since(Format.SignedShare(change)));
+            else
+                cell.HideChange();
+        }
+
+        private static void ShowShare(StatCell cell, float change)
+        {
+            if (Mathf.Abs(change) >= PointEpsilon)
+                cell.ShowChange(change, Format.Magnitude(change), TopBarTexts.Since(Format.SignedShare(change / Percent)));
             else
                 cell.HideChange();
         }
@@ -106,7 +114,7 @@ namespace PresidentSimulator.UI
         private static void ShowPoints(StatCell cell, float change)
         {
             if (Mathf.Abs(change) >= PointEpsilon)
-                cell.ShowChange(change, Format.Magnitude(change));
+                cell.ShowChange(change, Format.Magnitude(change), TopBarTexts.Since(Format.SignedPoints(change)));
             else
                 cell.HideChange();
         }

@@ -36,6 +36,12 @@ namespace PresidentSimulator.UI
 
         public void Hide() => _panel.SetActive(false);
 
+        public void Show()
+        {
+            if (!_panel.activeSelf)
+                Toggle();
+        }
+
         public void Bind(TurnResolver resolver, GameState state, IReadOnlyList<SocialGroupDefinition> groups)
         {
             var labels = new StringBuilder();
@@ -45,20 +51,22 @@ namespace PresidentSimulator.UI
                 if (factor.Kind != ApprovalFactorKind.Base && Mathf.Abs(factor.Value) < HiddenThreshold)
                     continue;
 
-                labels.AppendLine(factor.Kind == ApprovalFactorKind.Taxes ? TaxLabel(state) : Label(factor.Kind));
+                labels.AppendLine(factor.Kind == ApprovalFactorKind.Taxes ? TaxLabel(state) : ApprovalTexts.Label(factor.Kind));
                 values.AppendLine(factor.Kind == ApprovalFactorKind.Base ? Format.Points(factor.Value) : Format.SignedPoints(factor.Value));
             }
 
             _labels.text = labels.ToString().TrimEnd();
             _values.text = values.ToString().TrimEnd();
-            _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · Выборы {Format.Points(resolver.ElectionForecast(state))}% из {Format.Points(_balance.ReelectionApproval)}%";
+            var election = resolver.ElectionForecast(state);
+            _goal.text = $"Стремится к {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · прогноз выборов {Format.Points(election)}%, нужно {Format.Points(_balance.ReelectionApproval)}%";
+            _goal.color = election < _balance.ReelectionApproval ? _palette.Warning : _palette.Text;
             ShowGroups(state, groups);
         }
 
         private string TaxLabel(GameState state)
         {
             var habit = Format.Percentage(MacroRules.HabitualTax(state, _balance));
-            var label = Label(ApprovalFactorKind.Taxes);
+            var label = ApprovalTexts.Label(ApprovalFactorKind.Taxes);
             return habit == Format.Percentage(state.Policy.TaxRate) ? label : $"{label} (привычка {habit})";
         }
 
@@ -111,24 +119,5 @@ namespace PresidentSimulator.UI
                 parts.Add("наука " + Format.SignedCompact(influence.Research));
             return string.Join(", ", parts);
         }
-
-        private static string Label(ApprovalFactorKind kind) => kind switch
-        {
-            ApprovalFactorKind.Base => "База",
-            ApprovalFactorKind.Social => "Соцсфера",
-            ApprovalFactorKind.Taxes => "Налоги",
-            ApprovalFactorKind.Growth => "Рост экономики",
-            ApprovalFactorKind.Debt => "Долг",
-            ApprovalFactorKind.Deficit => "Дефицит",
-            ApprovalFactorKind.Security => "Безопасность",
-            ApprovalFactorKind.Fatigue => "Усталость избирателей",
-            ApprovalFactorKind.Science => "Наука",
-            ApprovalFactorKind.Laws => "Законы",
-            ApprovalFactorKind.Inflation => "Инфляция",
-            ApprovalFactorKind.Unemployment => "Безработица",
-            ApprovalFactorKind.Society => "Общество",
-            ApprovalFactorKind.Reserves => "Запас в казне",
-            _ => string.Empty
-        };
     }
 }

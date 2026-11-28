@@ -25,24 +25,24 @@ namespace PresidentSimulator.Alerts
             var electionNear = monthsLeft <= config.AlertMonthsLeft;
 
             if (state.Approval < config.OustedApproval + config.AlertApprovalMargin)
-                alerts.Add(new Alert(AlertSeverity.Danger, "Рейтинг близок к отставке"));
+                alerts.Add(new Alert(AlertSeverity.Danger, "Рейтинг близок к отставке", AlertKind.Resignation));
             if (state.Treasury < 0d)
                 alerts.Add(DebtAlert(state, config));
             if (electionNear && (electionForecast ?? ElectionRules.Score(state, config)) < config.ReelectionApproval)
-                alerts.Add(new Alert(AlertSeverity.Warning, $"Рейтинг ниже проходного, до выборов {monthsLeft} мес."));
+                alerts.Add(new Alert(AlertSeverity.Warning, $"Рейтинг ниже проходного, до выборов {monthsLeft} мес.", AlertKind.Election));
             foreach (var relation in state.Relations)
             {
                 if (relation.Value <= config.AlertHostileRelation)
-                    alerts.Add(new Alert(AlertSeverity.Warning, $"{countryName(relation.CountryId)}: отношения {relation.Value}"));
+                    alerts.Add(new Alert(AlertSeverity.Warning, $"{countryName(relation.CountryId)}: отношения {relation.Value}", AlertKind.Relation, relation.CountryId));
             }
 
             if (electionNear && promise != null && !IsOnTrack(state, promise, config))
-                alerts.Add(new Alert(AlertSeverity.Warning, "Обещание под угрозой"));
+                alerts.Add(new Alert(AlertSeverity.Warning, "Обещание под угрозой", AlertKind.Promise));
             AddEconomy(alerts, state, config);
             AddMarket(alerts, state, config);
             AddSociety(alerts, state, config, groups);
             if (IsResearchIdle(state, techs))
-                alerts.Add(new Alert(AlertSeverity.Info, "Наука простаивает"));
+                alerts.Add(new Alert(AlertSeverity.Info, "Наука простаивает", AlertKind.Research));
 
             return alerts.OrderByDescending(alert => alert.Severity).ToList();
         }
@@ -68,26 +68,29 @@ namespace PresidentSimulator.Alerts
         private static void AddEconomy(List<Alert> alerts, GameState state, BalanceConfig config)
         {
             if (state.Inflation > config.ToleratedInflation)
-                alerts.Add(new Alert(AlertSeverity.Warning, $"Инфляция {Rate(state.Inflation)}%"));
+                alerts.Add(new Alert(AlertSeverity.Warning, $"Инфляция {Rate(state.Inflation)}%", AlertKind.Inflation));
             if (state.Unemployment > config.ToleratedUnemployment)
-                alerts.Add(new Alert(AlertSeverity.Warning, $"Безработица {Rate(state.Unemployment)}%"));
+                alerts.Add(new Alert(AlertSeverity.Warning, $"Безработица {Rate(state.Unemployment)}%", AlertKind.Unemployment));
         }
 
         private static Alert DebtAlert(GameState state, BalanceConfig config)
         {
             var debt = Share((float)state.DebtRatio);
+            if (state.DebtRatio > IndicatorRules.DangerousDebt(config))
+                return new Alert(AlertSeverity.Danger, $"Долг {debt}% ВВП: банкротство при {Share(config.BankruptcyDebtRatio)}%", AlertKind.Debt);
+
             return state.DebtRatio > config.ToleratedDebt
-                ? new Alert(AlertSeverity.Warning, $"Долг {debt}% ВВП отнимает рейтинг")
-                : new Alert(AlertSeverity.Info, $"Долг {debt}% ВВП, терпимо до {Share(config.ToleratedDebt)}%");
+                ? new Alert(AlertSeverity.Warning, $"Долг {debt}% ВВП отнимает рейтинг", AlertKind.Debt)
+                : new Alert(AlertSeverity.Info, $"Долг {debt}% ВВП, терпимо до {Share(config.ToleratedDebt)}%", AlertKind.Debt);
         }
 
         private static void AddMarket(List<Alert> alerts, GameState state, BalanceConfig config)
         {
             var phase = MarketRules.Phase(state, config);
             if (phase == MarketPhase.Slump)
-                alerts.Add(new Alert(AlertSeverity.Info, "Спад на рынке: дефицит даёт больше роста"));
+                alerts.Add(new Alert(AlertSeverity.Info, "Спад на рынке: дефицит даёт больше роста", AlertKind.Market, nameof(MarketPhase.Slump)));
             else if (phase == MarketPhase.Boom)
-                alerts.Add(new Alert(AlertSeverity.Info, "Подъём на рынке: дефицит разгоняет цены"));
+                alerts.Add(new Alert(AlertSeverity.Info, "Подъём на рынке: дефицит разгоняет цены", AlertKind.Market, nameof(MarketPhase.Boom)));
         }
 
         private static void AddSociety(List<Alert> alerts, GameState state, BalanceConfig config, IReadOnlyList<SocialGroupDefinition> groups)
@@ -98,7 +101,7 @@ namespace PresidentSimulator.Alerts
             foreach (var group in groups)
             {
                 if (group != null && SocietyRules.Find(state, group.Id) != null && SocietyRules.Mood(state, group, config) == GroupMood.Discontent)
-                    alerts.Add(new Alert(AlertSeverity.Warning, $"{group.Title}: недовольство"));
+                    alerts.Add(new Alert(AlertSeverity.Warning, $"{group.Title}: недовольство", AlertKind.Group, group.Id));
             }
         }
 
