@@ -15,9 +15,14 @@ namespace PresidentSimulator.Simulation
             return Mathf.Clamp(Mathf.Lerp(RecentAverage(state, config), TermAverage(state), config.ElectionMemoryWeight), 0f, MaxStat);
         }
 
-        public static float Result(GameState state, BalanceConfig config, float promiseEffect)
+        public static float Forecast(GameState state, BalanceConfig config, float outlook)
         {
-            return Mathf.Clamp(Score(state, config) + promiseEffect, 0f, MaxStat);
+            return Mathf.Clamp(Mathf.Lerp(Score(state, config), outlook, config.ElectionOutlookWeight), 0f, MaxStat);
+        }
+
+        public static float Result(GameState state, BalanceConfig config, float outlook, float promiseEffect)
+        {
+            return Mathf.Clamp(Forecast(state, config, outlook) + promiseEffect, 0f, MaxStat);
         }
 
         private static float Average(GameState state, int months)

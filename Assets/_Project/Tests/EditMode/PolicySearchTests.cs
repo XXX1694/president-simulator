@@ -69,7 +69,9 @@ namespace PresidentSimulator.Tests
             ("current", new (string, float)[0]),
             ("no debt allowance", new[] { ("_toleratedDebt", 0f) }),
             ("weak slump stimulus", new[] { ("_slumpStimulusBoost", 3f) }),
-            ("narrow market swing", new[] { ("_marketGrowthSwing", 0.02f) })
+            ("narrow market swing", new[] { ("_marketGrowthSwing", 0.02f) }),
+            ("outlook 25", new[] { ("_electionOutlookWeight", 0.25f) }),
+            ("outlook 40", new[] { ("_electionOutlookWeight", 0.4f) })
         };
 
         private BalanceConfig _config;

@@ -51,6 +51,15 @@ namespace PresidentSimulator.Tests
             (0.15f, 0.23f, 1f, 1f, 0.3f),
             (0.05f, 0.26f, 1f, 1f, 0.3f)
         };
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] DebtTailPlans =
+        {
+            (0.16f, 0.16f, 0.6f, 1f, 0.4f),
+            (0.18f, 0.15f, 0.2f, 0.6f, 0.3f),
+            (0.17f, 0.16f, 0.2f, 1f, 0.4f),
+            (0.14f, 0.16f, 0.2f, 1f, 0.4f),
+            (0.14f, 0.21f, 0.3f, 0.3f, 0f)
+        };
+        private const int DebtTailLoanMonth = 24;
         private const int TunedSegmentMonths = 10;
         private const int TunedTailMonth = 44;
         private const int TunedLoanMonth = 6;
@@ -75,7 +84,8 @@ namespace PresidentSimulator.Tests
         private const int StaticWinsOnHard = 20;
         private const int GiftWinsOnHard = 25;
         private const int GiftGap = 10;
-        private const int GiftEdge = 5;
+        private const int GiftEdge = 12;
+        private const int TailEdge = 6;
         private const int SimpleGiftEdge = 15;
         private const int ScheduleWinsOnHard = 5;
         private const int MoodMonthsShare = 5;
@@ -194,6 +204,15 @@ namespace PresidentSimulator.Tests
                 Assert.That(Count(with, GameOutcome.Reelected), Is.GreaterThanOrEqualTo(Count(without, GameOutcome.Reelected) + edge), steady.Method.Name);
                 Assert.That(Count(without, GameOutcome.Reelected), Is.LessThanOrEqualTo(SteadyWinsOnHard * without.Count / Hundred), steady.Method.Name);
             }
+        }
+
+        [Test]
+        public void SpendingTheDebtAllowanceBeforeTheVote_AddsLittleOnHard()
+        {
+            var plain = RunWide(DebtTailScheduleWithoutTail, Difficulty.Hard, null, SciencePromise, LongRunSeeds);
+            var tail = RunWide(DebtTailSchedule, Difficulty.Hard, null, SciencePromise, LongRunSeeds);
+
+            Assert.That(Count(tail, GameOutcome.Reelected) - Count(plain, GameOutcome.Reelected), Is.LessThanOrEqualTo(TailEdge * plain.Count / Hundred));
         }
 
         [Test]
@@ -405,7 +424,9 @@ namespace PresidentSimulator.Tests
                 {
                     ("good", GoodBudget), ("good + market", GoodBudgetFollowingMarket), ("good + unemployment", GoodBudgetRelievingUnemployment),
                     ("small", SmallState), ("small + market", SmallStateWatchingMarket),
-                    ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket)
+                    ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket),
+                    ("debt tail schedule", DebtTailSchedule), ("debt tail schedule + market", (state, sim) => { DebtTailSchedule(state, sim); FollowMarket(state, sim); }),
+                    ("debt tail schedule without tail", DebtTailScheduleWithoutTail), ("debt tail schedule without tail + market", (state, sim) => { DebtTailScheduleWithoutTail(state, sim); FollowMarket(state, sim); })
                 };
                 foreach (var (name, play) in plans)
                 {
@@ -414,7 +435,7 @@ namespace PresidentSimulator.Tests
                     var vote = 0d;
                     for (var first = 1; first <= 81; first += Seeds)
                     {
-                        var games = RunWide(play, difficulty, null, SafePromise, Seeds, first);
+                        var games = RunWide(play, difficulty, null, name.StartsWith("debt tail") ? SciencePromise : SafePromise, Seeds, first);
                         wins += Count(games, GameOutcome.Reelected);
                         vote += games.Average(s => s.ElectionResult);
                         line.Append($" {Count(games, GameOutcome.Reelected)}");
@@ -705,6 +726,22 @@ namespace PresidentSimulator.Tests
             EngagedPlus(state, sim);
             Apply(state, TunedPlans[state.Month >= TunedTailMonth ? TunedPlans.Length - 1 : Math.Min(state.Month / TunedSegmentMonths, TunedPlans.Length - 2)]);
             if (state.Month == TunedLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void DebtTailSchedule(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Apply(state, DebtTailPlans[Math.Min(state.Month / TunedSegmentMonths, DebtTailPlans.Length - 1)]);
+            if (state.Month == DebtTailLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void DebtTailScheduleWithoutTail(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Apply(state, DebtTailPlans[Math.Min(state.Month / TunedSegmentMonths, DebtTailPlans.Length - 2)]);
+            if (state.Month == DebtTailLoanMonth)
                 sim.Loans.TryTake(state);
         }
 

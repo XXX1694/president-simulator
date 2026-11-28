@@ -77,7 +77,7 @@ MonoBehaviour:
   _reserveApprovalPenaltyPerPoint: 0.5
   _deficitApprovalPenaltyPerPoint: 0.25
   _toleratedDebt: 0.1
-  _easyApprovalBonus: 4
+  _easyApprovalBonus: 5
   _hardApprovalPenalty: 10
   _easyPressureMultiplier: 0.5
   _hardPressureMultiplier: 1.5
@@ -133,6 +133,8 @@ MonoBehaviour:
   _triggeredEventCooldownMonths: 10
   _electionMemoryWeight: 0.6
   _electionRecentMonths: 12
+  _electionOutlookWeight: 0.25
+  _electionOutlookMonths: 6
   _deficitStimulus: 0.1
   _stimulusCap: 0.015
   _surplusDrag: 0.15

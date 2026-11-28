@@ -142,8 +142,42 @@ namespace PresidentSimulator.Simulation
                 return;
 
             state.PromiseEffect = PromiseRules.ElectionEffect(state, PromiseRules.Find(_promises, state.PromiseId));
-            state.ElectionResult = ElectionRules.Result(state, _config, state.PromiseEffect);
+            state.ElectionResult = ElectionRules.Result(state, _config, Outlook(state), state.PromiseEffect);
             state.Approval = Mathf.Clamp(state.Approval + state.PromiseEffect, 0f, MaxStat);
+        }
+
+        public float ElectionForecast(GameState state) => ElectionRules.Forecast(state, _config, Outlook(state));
+
+        public float Outlook(GameState state)
+        {
+            var ahead = JsonUtility.FromJson<GameState>(JsonUtility.ToJson(state));
+            ahead.Policy.Sanitize(_config);
+            MacroRules.EnsureStarted(ahead, _config);
+            var habitualTax = MacroRules.HabitualTax(ahead, _config);
+            var sum = 0f;
+            for (var month = 0; month < _config.ElectionOutlookMonths; month++)
+            {
+                StepAhead(ahead, habitualTax);
+                sum += ahead.Approval;
+            }
+
+            return sum / _config.ElectionOutlookMonths;
+        }
+
+        private void StepAhead(GameState state, float habitualTax)
+        {
+            var growth = ExpectedAnnualGrowth(state);
+            var lawBudget = LawRules.Effects(state, _laws).Budget;
+            var target = ApprovalTarget(state, growth, habitualTax);
+            state.Treasury += MonthlyBudgetBalance(state) + MonthlyDebtInterest(state);
+            state.Gdp += state.Gdp * growth / MonthsPerYear;
+            state.Approval = Mathf.Clamp(state.Approval + (target - state.Approval) * _config.ApprovalInertia, 0f, MaxStat);
+            state.Army = Mathf.Clamp(state.Army + (ArmyTarget(state) - state.Army) * _config.ArmyInertia, 0f, MaxStat);
+            state.LastAnnualGrowth = growth;
+            SocietyRules.Advance(state, _groups, _config, growth);
+            MacroRules.Advance(state, _config, growth, lawBudget);
+            state.Month++;
+            Record(state, lawBudget);
         }
 
         private void ReportMarket(GameState state)
@@ -216,15 +250,15 @@ namespace PresidentSimulator.Simulation
             return state.Treasury * rate / MonthsPerYear;
         }
 
-        private float ApprovalTarget(GameState state, float annualGrowth)
+        private float ApprovalTarget(GameState state, float annualGrowth, float? habitualTax = null)
         {
             var target = 0f;
-            foreach (var factor in ApprovalFactors(state, annualGrowth))
+            foreach (var factor in ApprovalFactors(state, annualGrowth, habitualTax))
                 target += factor.Value;
             return Mathf.Clamp(target, 0f, MaxStat);
         }
 
-        private List<ApprovalFactor> ApprovalFactors(GameState state, float annualGrowth)
+        private List<ApprovalFactor> ApprovalFactors(GameState state, float annualGrowth, float? habitualTax = null)
         {
             var policy = state.Policy;
             var secureLevel = _config.SecureArmyLevel + _config.HostileSecurityDemand * DiplomacyRules.HostileCount(state);
@@ -233,7 +267,7 @@ namespace PresidentSimulator.Simulation
             {
                 new(ApprovalFactorKind.Base, _config.BaseApproval + DifficultyRules.ApprovalOffset(state.Difficulty, _config)),
                 new(ApprovalFactorKind.Social, SocialApproval(policy.SocialSpending)),
-                new(ApprovalFactorKind.Taxes, -TaxApproval(MacroRules.HabitualTax(state, _config))),
+                new(ApprovalFactorKind.Taxes, -TaxApproval(habitualTax ?? MacroRules.HabitualTax(state, _config))),
                 new(ApprovalFactorKind.Growth, GrowthApproval(annualGrowth)),
                 new(ApprovalFactorKind.Debt, -_config.DebtApprovalPenaltyPerPoint * Mathf.Max(0f, (float)state.DebtRatio - _config.ToleratedDebt) * Percent),
                 new(ApprovalFactorKind.Deficit, -_config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent),

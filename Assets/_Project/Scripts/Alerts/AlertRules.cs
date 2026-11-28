@@ -15,7 +15,7 @@ namespace PresidentSimulator.Alerts
         private const float Percent = 100f;
         private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("ru-RU");
 
-        public static List<Alert> Evaluate(GameState state, BalanceConfig config, IReadOnlyList<TechDefinition> techs, PromiseDefinition promise, Func<string, string> countryName, IReadOnlyList<SocialGroupDefinition> groups = null)
+        public static List<Alert> Evaluate(GameState state, BalanceConfig config, IReadOnlyList<TechDefinition> techs, PromiseDefinition promise, Func<string, string> countryName, IReadOnlyList<SocialGroupDefinition> groups = null, float? electionForecast = null)
         {
             var alerts = new List<Alert>();
             if (state.IsOver)
@@ -28,7 +28,7 @@ namespace PresidentSimulator.Alerts
                 alerts.Add(new Alert(AlertSeverity.Danger, "Рейтинг близок к отставке"));
             if (state.Treasury < 0d)
                 alerts.Add(DebtAlert(state, config));
-            if (electionNear && ElectionRules.Score(state, config) < config.ReelectionApproval)
+            if (electionNear && (electionForecast ?? ElectionRules.Score(state, config)) < config.ReelectionApproval)
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Рейтинг ниже проходного, до выборов {monthsLeft} мес."));
             foreach (var relation in state.Relations)
             {

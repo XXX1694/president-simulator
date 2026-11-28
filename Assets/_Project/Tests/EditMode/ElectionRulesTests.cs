@@ -58,7 +58,71 @@ namespace PresidentSimulator.Tests
         {
             var state = new GameState { Approval = 48f };
 
-            Assert.That(ElectionRules.Result(state, _config, 6f), Is.EqualTo(54f).Within(1e-4f));
+            Assert.That(ElectionRules.Result(state, _config, 48f, 6f), Is.EqualTo(54f).Within(1e-4f));
+        }
+
+        [Test]
+        public void Forecast_BlendsThePastWithTheOutlook()
+        {
+            var state = new GameState { Approval = 60f };
+
+            var expected = Mathf.Lerp(60f, 40f, _config.ElectionOutlookWeight);
+            Assert.That(ElectionRules.Forecast(state, _config, 40f), Is.EqualTo(expected).Within(1e-4f));
+        }
+
+        [Test]
+        public void Outlook_LeavesTheStateUntouched()
+        {
+            var state = LastMonth(52f);
+            var month = state.Month;
+            var treasury = state.Treasury;
+
+            _resolver.Outlook(state);
+
+            Assert.That(state.Month, Is.EqualTo(month));
+            Assert.That(state.Treasury, Is.EqualTo(treasury));
+            Assert.That(state.Approval, Is.EqualTo(52f));
+            Assert.That(state.History, Is.Empty);
+        }
+
+        [Test]
+        public void Outlook_ReadsTheMarketAsItIsNow()
+        {
+            var first = LastMonth(52f);
+            var second = LastMonth(52f);
+            second.Seed = first.Seed + 7;
+
+            Assert.That(_resolver.Outlook(second), Is.EqualTo(_resolver.Outlook(first)).Within(1e-4f));
+        }
+
+        [Test]
+        public void Outlook_ValuesAFreshTaxCutBelowTheSameRateHeldForAYear()
+        {
+            var fresh = LastMonth(52f);
+            var settled = LastMonth(52f);
+            for (var month = 1; month <= _config.TaxMemoryMonths; month++)
+            {
+                fresh.History.Add(new MonthRecord { Month = month, Approval = 52f, TaxRate = 0.2f });
+                settled.History.Add(new MonthRecord { Month = month, Approval = 52f, TaxRate = 0.16f });
+            }
+
+            fresh.Policy.TaxRate = settled.Policy.TaxRate = 0.16f;
+            fresh.Policy.SpendingRate = settled.Policy.SpendingRate = 0.2f;
+
+            Assert.That(_resolver.Outlook(fresh), Is.LessThan(_resolver.Outlook(settled)));
+        }
+
+        [Test]
+        public void Outlook_IsLower_WhenTheArmyIsLeftWithoutMoney()
+        {
+            var funded = LastMonth(52f);
+            var starved = LastMonth(52f);
+            funded.Army = starved.Army = _config.SecureArmyLevel;
+            funded.Policy.DefenseWeight = 1f;
+            starved.Policy.DefenseWeight = 0f;
+            starved.Policy.SpendingRate = funded.Policy.SpendingRate * (1f - funded.Policy.DefenseShare);
+
+            Assert.That(_resolver.Outlook(starved), Is.LessThan(_resolver.Outlook(funded)));
         }
 
         [Test]
@@ -84,7 +148,7 @@ namespace PresidentSimulator.Tests
             _resolver.Advance(state);
 
             Assert.That(state.Outcome, Is.EqualTo(GameOutcome.Reelected));
-            Assert.That(state.ElectionResult, Is.EqualTo(ElectionRules.Score(state, _config)).Within(1e-3f));
+            Assert.That(state.ElectionResult, Is.GreaterThanOrEqualTo(_config.ReelectionApproval));
         }
 
         [Test]

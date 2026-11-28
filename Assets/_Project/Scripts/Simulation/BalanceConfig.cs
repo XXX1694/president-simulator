@@ -85,7 +85,7 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(0f, 1f)] private float _toleratedDebt = 0.1f;
 
         [Header("Difficulty")]
-        [SerializeField] private float _easyApprovalBonus = 4f;
+        [SerializeField] private float _easyApprovalBonus = 5f;
         [SerializeField] private float _hardApprovalPenalty = 10f;
         [SerializeField] private float _easyPressureMultiplier = 0.5f;
         [SerializeField] private float _hardPressureMultiplier = 1.5f;
@@ -167,6 +167,8 @@ namespace PresidentSimulator.Simulation
         [Header("Election")]
         [SerializeField, Range(0f, 1f)] private float _electionMemoryWeight = 0.6f;
         [SerializeField, Min(1)] private int _electionRecentMonths = 12;
+        [SerializeField, Range(0f, 1f)] private float _electionOutlookWeight = 0.25f;
+        [SerializeField, Min(1)] private int _electionOutlookMonths = 6;
 
         [Header("Demand")]
         [SerializeField, Min(0f)] private float _deficitStimulus = 0.1f;
@@ -269,6 +271,8 @@ namespace PresidentSimulator.Simulation
         public float GrowthSoftCap => _growthSoftCap;
         public float ElectionMemoryWeight => _electionMemoryWeight;
         public int ElectionRecentMonths => _electionRecentMonths;
+        public float ElectionOutlookWeight => _electionOutlookWeight;
+        public int ElectionOutlookMonths => _electionOutlookMonths;
         public int MarketMinPeriodMonths => _marketMinPeriodMonths;
         public int MarketMaxPeriodMonths => _marketMaxPeriodMonths;
         public float MarketGrowthSwing => _marketGrowthSwing;

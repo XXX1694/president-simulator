@@ -317,7 +317,7 @@ namespace PresidentSimulator.UI
             _lawsPanel.Bind(_state, _content.Laws);
             _intel.Bind(_state, _map, _content.Events);
             _journal.Bind(_state);
-            _alerts.Bind(AlertRules.Evaluate(_state, _balance, _content.Techs, promise, CountryName, _content.Groups));
+            _alerts.Bind(AlertRules.Evaluate(_state, _balance, _content.Techs, promise, CountryName, _content.Groups, _resolver.ElectionForecast(_state)));
             ShowResearch();
             _globe.ShowRelations(RelationOf);
         }

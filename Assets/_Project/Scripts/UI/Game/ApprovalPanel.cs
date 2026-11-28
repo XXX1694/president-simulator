@@ -51,7 +51,7 @@ namespace PresidentSimulator.UI
 
             _labels.text = labels.ToString().TrimEnd();
             _values.text = values.ToString().TrimEnd();
-            _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · Выборы {Format.Points(ElectionRules.Score(state, _balance))}% из {Format.Points(_balance.ReelectionApproval)}%";
+            _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · Выборы {Format.Points(resolver.ElectionForecast(state))}% из {Format.Points(_balance.ReelectionApproval)}%";
             ShowGroups(state, groups);
         }
 
