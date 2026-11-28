@@ -18,7 +18,7 @@ MonoBehaviour:
   _art: {fileID: 21300000, guid: 7c02f1182803b4466b08ff7ba0ff9f66, type: 3}
   _minMonth: 0
   _choices:
-  - _label: "\u0413\u0440\u0430\u043d\u0442\u044b \u0438 \u0441\u0442\u0430\u0436\u0438\u0440\u043e\u0432\u043a\u0438"
+  - _label: "\u0414\u0430\u0442\u044c \u0433\u0440\u0430\u043d\u0442\u044b"
     _treasuryBillions: -2
     _approval: 0
     _army: 0

@@ -38,7 +38,7 @@ namespace PresidentSimulator.Journal
         {
             MarketPhase.Boom => "подъём",
             MarketPhase.Slump => "спад",
-            _ => "ровно"
+            _ => "норма"
         };
 
         public static string Name(GroupMood mood) => mood switch

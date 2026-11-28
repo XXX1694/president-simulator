@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Events.EventDefinition
   _id: PensionRally
   _title: "\u041c\u0438\u0442\u0438\u043d\u0433 \u043f\u0435\u043d\u0441\u0438\u043e\u043d\u0435\u0440\u043e\u0432"
-  _text: "\u0421\u0442\u0430\u0440\u0438\u043a\u0438 \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u043f\u0440\u0438\u0431\u0430\u0432\u043a\u0438."
+  _text: "\u0422\u0440\u0435\u0431\u0443\u044e\u0442 \u043f\u0440\u0438\u0431\u0430\u0432\u043a\u0438."
   _art: {fileID: 21300000, guid: 7c02f1182803b4466b08ff7ba0ff9f66, type: 3}
   _minMonth: 0
   _choices:

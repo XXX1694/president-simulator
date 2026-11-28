@@ -1,16 +1,10 @@
 using PresidentSimulator.Economy;
+using PresidentSimulator.Journal;
 
 namespace PresidentSimulator.UI
 {
     public static class MarketTexts
     {
-        public static string Describe(MarketPhase phase, bool rising) => $"{Name(phase)}, {(rising ? "растёт" : "падает")}";
-
-        public static string Name(MarketPhase phase) => phase switch
-        {
-            MarketPhase.Boom => "подъём",
-            MarketPhase.Slump => "спад",
-            _ => "ровно"
-        };
+        public static string Describe(MarketPhase phase, bool rising) => $"{JournalTexts.Name(phase)}, {(rising ? "растёт" : "падает")}";
     }
 }

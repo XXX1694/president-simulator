@@ -1,6 +1,5 @@
 using System;
 using System.Text;
-using PresidentSimulator.Economy;
 using PresidentSimulator.Simulation;
 using TMPro;
 using UnityEngine;
@@ -12,7 +11,6 @@ namespace PresidentSimulator.UI
     {
         private const float HiddenThreshold = 0.00005f;
 
-        [SerializeField] private BalanceConfig _balance;
         [SerializeField] private Button _toggle;
         [SerializeField] private GameObject _panel;
         [SerializeField] private TMP_Text _labels;
@@ -48,8 +46,7 @@ namespace PresidentSimulator.UI
 
             _labels.text = labels.ToString().TrimEnd();
             _values.text = values.ToString().TrimEnd();
-            var market = MarketTexts.Describe(MarketRules.Phase(state, _balance), MarketRules.IsRising(state, _balance));
-            _note.text = $"Итог {Format.SignedPercentage(total)} · Мировой рынок: {market}";
+            _note.text = $"Итог {Format.SignedPercentage(total)}";
         }
 
         private void Toggle()

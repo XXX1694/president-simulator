@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BlackMarket
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Events.EventDefinition
   _id: BlackMarket
-  _title: "\u0427\u0451\u0440\u043d\u044b\u0439 \u0440\u044b\u043d\u043e\u043a \u0432\u0430\u043b\u044e\u0442\u044b"
+  _title: "\u0427\u0451\u0440\u043d\u044b\u0439 \u0440\u044b\u043d\u043e\u043a"
   _text: "\u0414\u043e\u043b\u043b\u0430\u0440 \u043f\u0440\u043e\u0434\u0430\u044e\u0442 \u0438\u0437-\u043f\u043e\u0434 \u043f\u043e\u043b\u044b."
   _art: {fileID: 21300000, guid: f372cf934832f442591a947d2da9c3f2, type: 3}
   _minMonth: 0
