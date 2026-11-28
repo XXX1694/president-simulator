@@ -99,6 +99,7 @@ namespace PresidentSimulator.Tests
 
             _resolver.Advance(state);
 
+            Assert.That(state.PromiseEffect, Is.EqualTo(0f));
             var expected = ElectionRules.Result(state, _config, _resolver.Outlook(state), state.PromiseEffect);
             Assert.That(state.ElectionResult, Is.EqualTo(expected).Within(1e-3f));
             Assert.That(Mathf.Abs(state.ElectionResult - ElectionRules.Score(state, _config)), Is.GreaterThan(0.1f));

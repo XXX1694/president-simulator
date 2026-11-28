@@ -102,7 +102,6 @@ namespace PresidentSimulator.Tests
         private const int ReactionEdge = 10;
         private const int SteadyWinsOnHard = 62;
         private const int ReactingWinsOnHard = 58;
-        private const int BestPlanEdge = 5;
         private const int StaticWinsOnHard = 20;
         private const int GiftWinsOnHard = 10;
         private const int GiftGap = 10;
@@ -223,7 +222,7 @@ namespace PresidentSimulator.Tests
             {
                 (GoodBudget, GoodBudgetFollowingMarket, SafePromise),
                 (DebtTailScheduleWithoutTail, DebtTailScheduleWithoutTailFollowingMarket, SciencePromise),
-                (BestReactingWithoutReaction, BestReacting, ArmyPromise)
+                (BestSteady, BestSteadyFollowingMarket, SafePromise)
             };
             foreach (var (steady, reacting, promise) in pairs)
             {
@@ -244,15 +243,15 @@ namespace PresidentSimulator.Tests
             };
             var reacting = new (Action<GameState, TermSimulator> Play, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
             {
-                (BestReacting, ArmyPromise), (GoodBudgetFollowingMarket, SafePromise)
+                (BestReacting, ArmyPromise), (GoodBudgetFollowingMarket, SafePromise), (BestSteadyFollowingMarket, SafePromise)
             };
             var games = LongRunSeeds * _map.PlayableCountries().Count();
             var bestSteady = steady.Max(plan => Count(RunWide(plan.Play, Difficulty.Hard, null, plan.Promise, LongRunSeeds), GameOutcome.Reelected));
 
             Assert.That(bestSteady, Is.LessThanOrEqualTo(SteadyWinsOnHard * games / Hundred));
-            Assert.That(Count(RunWide(BestReacting, Difficulty.Hard, null, ArmyPromise, LongRunSeeds), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(bestSteady + BestPlanEdge * games / Hundred));
-            foreach (var (play, promise) in reacting)
-                Assert.That(Count(RunWide(play, Difficulty.Hard, null, promise, LongRunSeeds), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(ReactingWinsOnHard * games / Hundred), play.Method.Name);
+            var wins = reacting.Select(plan => Count(RunWide(plan.Play, Difficulty.Hard, null, plan.Promise, LongRunSeeds), GameOutcome.Reelected)).ToArray();
+            Assert.That(wins.Max(), Is.GreaterThanOrEqualTo(bestSteady + ReactionEdge * games / Hundred));
+            Assert.That(wins.Min(), Is.GreaterThanOrEqualTo(ReactingWinsOnHard * games / Hundred));
         }
 
         [Test]
@@ -485,7 +484,7 @@ namespace PresidentSimulator.Tests
                     ("good", GoodBudget), ("good + market", GoodBudgetFollowingMarket), ("good + unemployment", GoodBudgetRelievingUnemployment),
                     ("small", SmallState), ("small + market", SmallStateWatchingMarket),
                     ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket),
-                    ("best steady schedule", BestSteady), ("best reacting schedule", BestReacting), ("best reacting schedule without reaction", BestReactingWithoutReaction),
+                    ("best steady schedule", BestSteady), ("best steady schedule + market", BestSteadyFollowingMarket), ("best steady schedule + rule of best reacting", BestSteadyReactingLikeBestPlan), ("best reacting schedule", BestReacting), ("best reacting schedule without reaction", BestReactingWithoutReaction),
                     ("debt tail schedule", DebtTailSchedule), ("debt tail schedule + market", (state, sim) => { DebtTailSchedule(state, sim); FollowMarket(state, sim); }),
                     ("debt tail schedule without tail", DebtTailScheduleWithoutTail), ("debt tail schedule without tail + market", DebtTailScheduleWithoutTailFollowingMarket)
                 };
@@ -847,6 +846,23 @@ namespace PresidentSimulator.Tests
         private static void BestReacting(GameState state, TermSimulator sim)
         {
             BestReactingWithoutReaction(state, sim);
+            ReactLikeBestPlan(state, sim);
+        }
+
+        private static void BestSteadyFollowingMarket(GameState state, TermSimulator sim)
+        {
+            BestSteady(state, sim);
+            FollowMarket(state, sim);
+        }
+
+        private static void BestSteadyReactingLikeBestPlan(GameState state, TermSimulator sim)
+        {
+            BestSteady(state, sim);
+            ReactLikeBestPlan(state, sim);
+        }
+
+        private static void ReactLikeBestPlan(GameState state, TermSimulator sim)
+        {
             var policy = state.Policy;
             if (state.MarketIndex < -sim.Config.MarketPhaseThreshold)
             {
