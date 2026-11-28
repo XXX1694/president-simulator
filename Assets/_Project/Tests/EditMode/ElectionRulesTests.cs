@@ -1,4 +1,6 @@
 using NUnit.Framework;
+using UnityEditor;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Events;
 using PresidentSimulator.Simulation;
 using UnityEngine;
@@ -83,6 +85,64 @@ namespace PresidentSimulator.Tests
             Assert.That(state.Treasury, Is.EqualTo(treasury));
             Assert.That(state.Approval, Is.EqualTo(52f));
             Assert.That(state.History, Is.Empty);
+            Assert.That(state.Policy.TaxRate, Is.EqualTo(0.15f));
+            Assert.That(state.Inflation, Is.EqualTo(0f));
+            Assert.That(state.Army, Is.EqualTo(40f));
+        }
+
+        [Test]
+        public void ElectionResult_IncludesTheOutlook()
+        {
+            var state = LastMonth(60f);
+            for (var month = 1; month < _config.TermLengthMonths; month++)
+                state.History.Add(new MonthRecord { Month = month, Approval = 60f, TaxRate = state.Policy.TaxRate });
+
+            _resolver.Advance(state);
+
+            var expected = ElectionRules.Result(state, _config, _resolver.Outlook(state), state.PromiseEffect);
+            Assert.That(state.ElectionResult, Is.EqualTo(expected).Within(1e-3f));
+            Assert.That(Mathf.Abs(state.ElectionResult - ElectionRules.Score(state, _config)), Is.GreaterThan(0.1f));
+            Assert.That(_resolver.ElectionForecast(state), Is.EqualTo(state.ElectionResult));
+        }
+
+        [Test]
+        public void OneMonthOfOutlook_MatchesTheNextMonthWithoutShock()
+        {
+            var config = ScriptableObject.CreateInstance<BalanceConfig>();
+            var serialized = new SerializedObject(config);
+            serialized.FindProperty("_shockBaseAmplitude").floatValue = 0f;
+            serialized.FindProperty("_shockAmplitudePerYear").floatValue = 0f;
+            serialized.FindProperty("_electionOutlookMonths").intValue = 1;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var resolver = new TurnResolver(config);
+            var state = LastMonth(52f);
+            state.Month = 10;
+            state.Policy.TaxRate = 0.2f;
+            state.Policy.SpendingRate = 0.24f;
+            var next = JsonUtility.FromJson<GameState>(JsonUtility.ToJson(state));
+
+            resolver.Advance(next);
+
+            Assert.That(resolver.Outlook(state), Is.EqualTo(next.Approval).Within(1e-3f));
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void Outlook_HoldsTheTaxHabitOfElectionDay()
+        {
+            const float oldTax = 0.15f;
+            const float newTax = 0.05f;
+            const float gap = 0.1f;
+            var cut = WithArmyBudget(newTax, newTax + gap);
+            for (var month = 1; month <= _config.TaxMemoryMonths; month++)
+                cut.History.Add(new MonthRecord { Month = month, Approval = 52f, TaxRate = oldTax, BudgetGap = gap });
+            var habit = MacroRules.HabitualTax(cut, _config);
+            var settled = WithArmyBudget(habit, habit + gap);
+            for (var month = 1; month <= _config.TaxMemoryMonths; month++)
+                settled.History.Add(new MonthRecord { Month = month, Approval = 52f, TaxRate = habit, BudgetGap = gap });
+
+            Assert.That(habit, Is.GreaterThan(newTax));
+            Assert.That(_resolver.Outlook(cut), Is.EqualTo(_resolver.Outlook(settled)).Within(1e-3f));
         }
 
         [Test]
@@ -217,6 +277,15 @@ namespace PresidentSimulator.Tests
                 Army = 40f,
                 Policy = new Policy { TaxRate = 0.15f, SpendingRate = 0.15f, EconomyWeight = 1f, SocialWeight = 1f, DefenseWeight = 1f }
             };
+        }
+
+        private GameState WithArmyBudget(float tax, float spending)
+        {
+            var state = LastMonth(52f);
+            state.Army = 100f;
+            state.Treasury = state.Gdp * 0.08d;
+            state.Policy = new Policy { TaxRate = tax, SpendingRate = spending, EconomyWeight = 0f, SocialWeight = 0f, DefenseWeight = 1f };
+            return state;
         }
     }
 }

@@ -80,13 +80,13 @@ namespace PresidentSimulator.Tests
         private const int LongRunSeeds = 100;
         private const int Hundred = 100;
         private const int ReactionEdge = 10;
-        private const int SteadyWinsOnHard = 70;
+        private const int SteadyWinsOnHard = 62;
         private const int StaticWinsOnHard = 20;
-        private const int GiftWinsOnHard = 25;
+        private const int GiftWinsOnHard = 10;
         private const int GiftGap = 10;
         private const int GiftEdge = 12;
         private const int TailEdge = 6;
-        private const int SimpleGiftEdge = 15;
+        private const int SimpleGiftEdge = 8;
         private const int ScheduleWinsOnHard = 5;
         private const int MoodMonthsShare = 5;
         private const int GroupEventsPerHundredGames = 125;

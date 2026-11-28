@@ -146,7 +146,10 @@ namespace PresidentSimulator.Simulation
             state.Approval = Mathf.Clamp(state.Approval + state.PromiseEffect, 0f, MaxStat);
         }
 
-        public float ElectionForecast(GameState state) => ElectionRules.Forecast(state, _config, Outlook(state));
+        public float ElectionForecast(GameState state)
+        {
+            return state.Month >= _config.TermLengthMonths ? state.ElectionResult : ElectionRules.Forecast(state, _config, Outlook(state));
+        }
 
         public float Outlook(GameState state)
         {
