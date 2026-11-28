@@ -35,7 +35,10 @@ namespace PresidentSimulator.Technology
 
         public static bool CanSelect(GameState state, TechDefinition tech, BalanceConfig config)
         {
-            return !state.IsOver && IsAvailable(state, tech) && !IsActive(state, tech) && state.Treasury >= Cost(state, tech, config);
+            if (state.IsOver || !IsAvailable(state, tech) || IsActive(state, tech))
+                return false;
+
+            return IsStarted(state, tech) || state.Treasury >= Cost(state, tech, config);
         }
 
         public static bool TrySelect(GameState state, TechDefinition tech, BalanceConfig config)

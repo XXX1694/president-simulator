@@ -50,6 +50,19 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void PaidTech_CanBeResumed_WhenTreasuryIsNegative()
+        {
+            var state = new GameState { Gdp = 200d, Treasury = 5d };
+            TechRules.TrySelect(state, _first, _config);
+            state.ActiveTechId = string.Empty;
+            state.Treasury = -10d;
+
+            Assert.That(TechRules.CanSelect(state, _first, _config), Is.True);
+            Assert.That(TechRules.TrySelect(state, _first, _config), Is.True);
+            Assert.That(state.Treasury, Is.EqualTo(-10d));
+        }
+
+        [Test]
         public void TrySelect_WithoutMoney_IsRefused()
         {
             var state = new GameState { Gdp = 200d, Treasury = 0d };

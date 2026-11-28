@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Journal;
@@ -49,10 +50,11 @@ namespace PresidentSimulator.Events
             var regular = (state.Month / interval + 1) * interval;
             var next = regular < config.TermLengthMonths ? regular : GameState.Never;
             var scheduled = NextScheduled(state);
-            if (scheduled != null && scheduled.Month < config.TermLengthMonths && (next == GameState.Never || scheduled.Month <= next))
-                return scheduled.Month;
+            if (scheduled == null)
+                return next;
 
-            return next;
+            var due = Math.Max(scheduled.Month, state.Month + 1);
+            return due < config.TermLengthMonths && (next == GameState.Never || due <= next) ? due : next;
         }
 
         public static EventDefinition Upcoming(GameState state, IReadOnlyList<EventDefinition> deck, BalanceConfig config)
@@ -62,7 +64,7 @@ namespace PresidentSimulator.Events
                 return null;
 
             var scheduled = NextScheduled(state);
-            if (scheduled != null && scheduled.Month == month)
+            if (scheduled != null && Math.Max(scheduled.Month, state.Month + 1) == month)
                 return Find(deck, scheduled.EventId);
 
             var previous = string.IsNullOrEmpty(state.PendingEventId) ? state.LastEventId : state.PendingEventId;

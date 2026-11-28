@@ -119,6 +119,24 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void TwoFollowUps_OnOneMonth_ComeOneAfterAnother()
+        {
+            var state = State(GroupMood.Neutral);
+            state.Month = 7;
+            state.Scheduled.Add(new ScheduledEvent { EventId = "Aftermath", Month = 7 });
+            state.Scheduled.Add(new ScheduledEvent { EventId = "Regular", Month = 7 });
+
+            Assert.That(EventRules.Due(state, _deck, _config), Is.Not.Null);
+            Assert.That(state.Scheduled.Count, Is.EqualTo(1));
+            Assert.That(EventRules.NextEventMonth(state, _config), Is.EqualTo(8));
+            Assert.That(EventRules.Upcoming(state, _deck, _config).Id, Is.EqualTo(state.Scheduled[0].EventId));
+
+            state.Month = 8;
+            Assert.That(EventRules.Due(state, _deck, _config), Is.Not.Null);
+            Assert.That(state.Scheduled, Is.Empty);
+        }
+
+        [Test]
         public void ForeseenEvent_StillComes_WhenItsCauseIsGone()
         {
             var state = State(GroupMood.Neutral);

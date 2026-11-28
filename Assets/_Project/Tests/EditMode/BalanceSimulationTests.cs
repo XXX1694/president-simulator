@@ -26,7 +26,11 @@ namespace PresidentSimulator.Tests
         private const int LawCount = 6;
         private const double SafeReserveShare = 0.03d;
         private const int HoardMonths = 34;
-        private const int AdaptiveEdge = 3;
+        private const int WideGames = 100;
+        private const int StaticWinsOnHard = 42;
+        private const int MarketEdge = 10;
+        private const int AdaptiveWinsOnHard = 58;
+        private const int AdaptiveWinsOnNormal = 78;
         private const int HoardWins = 13;
         private const int HoardWinsOnHard = 5;
 
@@ -111,21 +115,28 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void StaticStrategies_OnHard_RarelyWin()
+        public void StaticStrategies_OnHard_LoseMoreOftenThanWin()
         {
-            Assert.That(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
-            Assert.That(Count(Run(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
-            Assert.That(Count(Run(TechAndTrade, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
+            Assert.That(Count(RunWide(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+            Assert.That(Count(RunWide(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+            Assert.That(Count(RunWide(TechAndTrade, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+            Assert.That(Count(RunWide(EngagedPlus, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected), Is.LessThan(WideGames / 2));
         }
 
         [Test]
-        public void Adaptive_BeatsStaticPlay()
+        public void WatchingTheMarket_PaysOffOnHard()
         {
-            var hard = Count(RunAdaptive(Difficulty.Hard), GameOutcome.Reelected);
-            var best = Math.Max(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Count(Run(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected));
+            var watching = Count(RunWide(Adaptive, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected);
+            var blind = Count(RunWide(AdaptiveBlind, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected);
 
-            Assert.That(Count(RunAdaptive(Difficulty.Normal), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(MostSeeds));
-            Assert.That(hard, Is.GreaterThanOrEqualTo(best + AdaptiveEdge));
+            Assert.That(watching, Is.GreaterThanOrEqualTo(blind + MarketEdge));
+            Assert.That(watching, Is.GreaterThanOrEqualTo(AdaptiveWinsOnHard));
+        }
+
+        [Test]
+        public void Adaptive_OnNormal_WinsMostGames()
+        {
+            Assert.That(Count(RunWide(Adaptive, Difficulty.Normal, WiseChoice, SafePromise), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(AdaptiveWinsOnNormal));
         }
 
         [Test]
@@ -209,6 +220,23 @@ namespace PresidentSimulator.Tests
                 text.AppendLine(line.ToString());
             }
 
+            foreach (var difficulty in new[] { Difficulty.Normal, Difficulty.Hard })
+            {
+                var rows = new (string Name, List<GameState> Games)[]
+                {
+                    ("Adaptive", RunWide(Adaptive, difficulty, WiseChoice, SafePromise)),
+                    ("AdaptiveBlind", RunWide(AdaptiveBlind, difficulty, WiseChoice, SafePromise)),
+                    ("EngagedPlusWise", RunWide(EngagedPlus, difficulty, WiseChoice, SafePromise)),
+                    ("EngagedPlus", RunWide(EngagedPlus, difficulty)),
+                    ("Engaged", RunWide(Engaged, difficulty)),
+                    ("TechAndTrade", RunWide(TechAndTrade, difficulty)),
+                    ("HoardSplurge", RunWide(HoardThenSplurge, difficulty)),
+                    ("Passive", RunWide(Passive, difficulty))
+                };
+                foreach (var (name, games) in rows)
+                    text.AppendLine($"BALANCE wide {difficulty} {name} | wins {Count(games, GameOutcome.Reelected)} of {games.Count}");
+            }
+
             var spam = Run(ActionSpam);
             text.AppendLine($"BALANCE ActionSpam Normal | losses {Seeds - Count(spam, GameOutcome.Reelected)} of {Seeds} approval {spam.Average(s => s.Approval):0.0} laws {spam.Average(s => s.EnactedLawIds.Count):0.0}");
 
@@ -263,6 +291,11 @@ namespace PresidentSimulator.Tests
 
         private List<GameState> RunAdaptive(Difficulty difficulty) => Run(Adaptive, difficulty, null, WiseChoice, SafePromise);
 
+        private List<GameState> RunWide(Action<GameState, TermSimulator> play, Difficulty difficulty, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null)
+        {
+            return _map.PlayableCountries().SelectMany(country => Run(play, difficulty, country, choose, promise)).ToList();
+        }
+
         private static PromiseDefinition SafePromise(List<PromiseDefinition> offers)
         {
             return offers.OrderBy(offer => offer.Kind switch
@@ -301,7 +334,11 @@ namespace PresidentSimulator.Tests
                 - (choice.FollowUp != null ? 2.0 : 0.0);
         }
 
-        private static void Adaptive(GameState state, TermSimulator sim)
+        private static void Adaptive(GameState state, TermSimulator sim) => Govern(state, sim, true);
+
+        private static void AdaptiveBlind(GameState state, TermSimulator sim) => Govern(state, sim, false);
+
+        private static void Govern(GameState state, TermSimulator sim, bool watchMarket)
         {
             var config = sim.Config;
             var tax = 0.22f;
@@ -309,15 +346,15 @@ namespace PresidentSimulator.Tests
             var economy = 1f;
             var social = 1f;
             var defense = 0.6f;
-            if (state.MarketIndex < -config.MarketPhaseThreshold)
+            if (watchMarket && state.MarketIndex < -config.MarketPhaseThreshold)
             {
                 spending = 0.27f;
                 defense = 0.5f;
             }
 
-            if (state.MarketIndex > config.MarketPhaseThreshold)
+            if (watchMarket && state.MarketIndex > config.MarketPhaseThreshold)
             {
-                spending = 0.205f;
+                spending = 0.2f;
                 economy = 0.8f;
             }
 
