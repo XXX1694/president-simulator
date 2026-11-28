@@ -32,8 +32,8 @@ namespace PresidentSimulator.UI
 
         private void Awake()
         {
-            _newTerm.onClick.AddListener(() => NewTermRequested?.Invoke());
-            _mainMenu.onClick.AddListener(() => MainMenuRequested?.Invoke());
+            _newTerm.onClick.AddListener(() => Request(NewTermRequested));
+            _mainMenu.onClick.AddListener(() => Request(MainMenuRequested));
         }
 
         public void Show(GameState state, string date, RecordEntry record, PromiseDefinition promise)
@@ -56,6 +56,12 @@ namespace PresidentSimulator.UI
         }
 
         public void Hide() => _window.Hide();
+
+        private void Request(Action request)
+        {
+            if (_window.AcceptsInput)
+                request?.Invoke();
+        }
 
         private static string Description(GameState state)
         {
