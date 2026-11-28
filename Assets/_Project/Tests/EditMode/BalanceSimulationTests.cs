@@ -100,11 +100,12 @@ namespace PresidentSimulator.Tests
         private const int LongRunSeeds = 100;
         private const int Hundred = 100;
         private const int ReactionEdge = 10;
-        private const int SteadyWinsOnHard = 62;
+        private const int SteadyWinsOnHard = 55;
+        private const int ReactingWinsOnHard = 58;
         private const int StaticWinsOnHard = 20;
         private const int GiftWinsOnHard = 10;
         private const int GiftGap = 10;
-        private const int GiftEdge = 12;
+        private const int GiftEdge = 8;
         private const int TailEdge = 6;
         private const float ReactingMargin = 2f;
         private const int ReactionShareOfWins = 2;
@@ -217,14 +218,42 @@ namespace PresidentSimulator.Tests
         [Test]
         public void FollowingTheMarket_BeatsTheSameBudgetOnHard()
         {
-            foreach (var (steady, reacting) in new (Action<GameState, TermSimulator>, Action<GameState, TermSimulator>)[] { (GoodBudget, GoodBudgetFollowingMarket), (SmallState, SmallStateWatchingMarket) })
+            var pairs = new (Action<GameState, TermSimulator> Steady, Action<GameState, TermSimulator> Reacting, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
             {
-                var without = RunWide(steady, Difficulty.Hard, null, SafePromise, LongRunSeeds);
-                var with = RunWide(reacting, Difficulty.Hard, null, SafePromise, LongRunSeeds);
+                (GoodBudget, GoodBudgetFollowingMarket, SafePromise),
+                (DebtTailScheduleWithoutTail, DebtTailScheduleWithoutTailFollowingMarket, SciencePromise),
+                (BestReactingWithoutReaction, BestReacting, ArmyPromise)
+            };
+            foreach (var (steady, reacting, promise) in pairs)
+            {
+                var without = RunWide(steady, Difficulty.Hard, null, promise, LongRunSeeds);
+                var with = RunWide(reacting, Difficulty.Hard, null, promise, LongRunSeeds);
                 var edge = ReactionEdge * without.Count / Hundred;
 
                 Assert.That(Count(with, GameOutcome.Reelected), Is.GreaterThanOrEqualTo(Count(without, GameOutcome.Reelected) + edge), steady.Method.Name);
-                Assert.That(Count(without, GameOutcome.Reelected), Is.LessThanOrEqualTo(SteadyWinsOnHard * without.Count / Hundred), steady.Method.Name);
+            }
+        }
+
+        [Test]
+        public void OnHard_PlansWithoutReactionAreACoinFlipAtBest_AndReactingPlansWinMoreOften()
+        {
+            var steady = new (Action<GameState, TermSimulator> Play, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
+            {
+                (BestSteady, SafePromise), (GoodBudget, SafePromise), (SmallState, SafePromise), (DebtTailScheduleWithoutTail, SciencePromise), (DebtTailSchedule, SciencePromise)
+            };
+            var reacting = new (Action<GameState, TermSimulator> Play, Func<List<PromiseDefinition>, PromiseDefinition> Promise)[]
+            {
+                (BestReacting, ArmyPromise), (GoodBudgetFollowingMarket, SafePromise)
+            };
+            var games = LongRunSeeds * _map.PlayableCountries().Count();
+            var bestSteady = steady.Max(plan => Count(RunWide(plan.Play, Difficulty.Hard, null, plan.Promise, LongRunSeeds), GameOutcome.Reelected));
+
+            Assert.That(bestSteady, Is.LessThanOrEqualTo(SteadyWinsOnHard * games / Hundred));
+            foreach (var (play, promise) in reacting)
+            {
+                var wins = Count(RunWide(play, Difficulty.Hard, null, promise, LongRunSeeds), GameOutcome.Reelected);
+                Assert.That(wins, Is.GreaterThanOrEqualTo(ReactingWinsOnHard * games / Hundred), play.Method.Name);
+                Assert.That(wins, Is.GreaterThanOrEqualTo(bestSteady + ReactionEdge * games / Hundred), play.Method.Name);
             }
         }
 
@@ -460,7 +489,7 @@ namespace PresidentSimulator.Tests
                     ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket),
                     ("best steady schedule", BestSteady), ("best reacting schedule", BestReacting), ("best reacting schedule without reaction", BestReactingWithoutReaction),
                     ("debt tail schedule", DebtTailSchedule), ("debt tail schedule + market", (state, sim) => { DebtTailSchedule(state, sim); FollowMarket(state, sim); }),
-                    ("debt tail schedule without tail", DebtTailScheduleWithoutTail), ("debt tail schedule without tail + market", (state, sim) => { DebtTailScheduleWithoutTail(state, sim); FollowMarket(state, sim); })
+                    ("debt tail schedule without tail", DebtTailScheduleWithoutTail), ("debt tail schedule without tail + market", DebtTailScheduleWithoutTailFollowingMarket)
                 };
                 foreach (var (name, play) in plans)
                 {
@@ -846,6 +875,12 @@ namespace PresidentSimulator.Tests
             Apply(state, DebtTailPlans[Math.Min(state.Month / TunedSegmentMonths, DebtTailPlans.Length - 1)]);
             if (state.Month == DebtTailLoanMonth)
                 sim.Loans.TryTake(state);
+        }
+
+        private static void DebtTailScheduleWithoutTailFollowingMarket(GameState state, TermSimulator sim)
+        {
+            DebtTailScheduleWithoutTail(state, sim);
+            FollowMarket(state, sim);
         }
 
         private static void DebtTailScheduleWithoutTail(GameState state, TermSimulator sim)

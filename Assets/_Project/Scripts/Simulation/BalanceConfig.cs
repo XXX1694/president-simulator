@@ -86,7 +86,7 @@ namespace PresidentSimulator.Simulation
 
         [Header("Difficulty")]
         [SerializeField] private float _easyApprovalBonus = 5f;
-        [SerializeField] private float _hardApprovalPenalty = 10f;
+        [SerializeField] private float _hardApprovalPenalty = 12f;
         [SerializeField] private float _easyPressureMultiplier = 0.5f;
         [SerializeField] private float _hardPressureMultiplier = 1.5f;
 

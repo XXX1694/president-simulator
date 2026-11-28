@@ -78,7 +78,7 @@ MonoBehaviour:
   _deficitApprovalPenaltyPerPoint: 0.25
   _toleratedDebt: 0.1
   _easyApprovalBonus: 5
-  _hardApprovalPenalty: 10
+  _hardApprovalPenalty: 12
   _easyPressureMultiplier: 0.5
   _hardPressureMultiplier: 1.5
   _armyPerDefensePoint: 8
