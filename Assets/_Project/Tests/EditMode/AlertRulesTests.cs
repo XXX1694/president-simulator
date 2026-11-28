@@ -67,6 +67,21 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void WarningsComeBeforeInformation()
+        {
+            _state.Treasury = -0.5d;
+            _state.MarketIndex = -1f;
+            _state.Inflation = _config.ToleratedInflation + 0.02f;
+
+            var alerts = Evaluate();
+
+            Assert.That(alerts, Has.Count.EqualTo(3));
+            Assert.That(alerts[0].Severity, Is.EqualTo(AlertSeverity.Warning));
+            Assert.That(alerts[1].Severity, Is.EqualTo(AlertSeverity.Info));
+            Assert.That(alerts[2].Severity, Is.EqualTo(AlertSeverity.Info));
+        }
+
+        [Test]
         public void MarketSlumpAndBoom_AreInformation()
         {
             _state.MarketIndex = -1f;

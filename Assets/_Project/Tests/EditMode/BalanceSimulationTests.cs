@@ -63,23 +63,26 @@ namespace PresidentSimulator.Tests
         private const float SlumpSpendingRise = 0.04f;
         private const float BoomSpendingCut = 0.02f;
         private const float CycleEconomyShift = 0.4f;
-        private const float IdleSpendingRise = 0.02f;
         private const float DeepTaxCut = 0.08f;
         private const float MildTaxCut = 0.05f;
         private const float GiftSpendingRise = 0.08f;
-        private const int LongRunSeeds = 40;
+        private const float GiftOtherWeight = 0.1f;
+        private const float UnemploymentSpendingRise = 0.02f;
+        private const int LongRunSeeds = 100;
+        private const int Hundred = 100;
         private const int ReactionEdge = 10;
         private const int SteadyWinsOnHard = 70;
-        private const int StaticWinsOnHard = 45;
-        private const int GiftWinsOnHard = 55;
+        private const int StaticWinsOnHard = 20;
+        private const int GiftWinsOnHard = 25;
         private const int GiftGap = 10;
-        private const int GiftEdge = 15;
-        private const int ScheduleWinsOnHard = 15;
+        private const int GiftEdge = 5;
+        private const int SimpleGiftEdge = 15;
+        private const int ScheduleWinsOnHard = 5;
         private const int MoodMonthsShare = 5;
         private const int GroupEventsPerHundredGames = 125;
-        private const int HolidayWinsOnHard = 45;
+        private const int HolidayWinsOnHard = 10;
         private const int HolidayGap = 15;
-        private const int AdaptiveWinsOnNormal = 78;
+        private const int ReactingWinsOnNormal = 95;
         private const int HoardWins = 13;
         private const int HoardWinsOnHard = 5;
 
@@ -182,24 +185,35 @@ namespace PresidentSimulator.Tests
         [Test]
         public void FollowingTheMarket_BeatsTheSameBudgetOnHard()
         {
-            var steady = Count(RunWide(GoodBudget, Difficulty.Hard, null, SafePromise, LongRunSeeds), GameOutcome.Reelected);
-            var reacting = Count(RunWide(GoodBudgetFollowingMarket, Difficulty.Hard, null, SafePromise, LongRunSeeds), GameOutcome.Reelected);
-            var scale = LongRunSeeds / Seeds;
+            foreach (var (steady, reacting) in new (Action<GameState, TermSimulator>, Action<GameState, TermSimulator>)[] { (GoodBudget, GoodBudgetFollowingMarket), (SmallState, SmallStateWatchingMarket) })
+            {
+                var without = RunWide(steady, Difficulty.Hard, null, SafePromise, LongRunSeeds);
+                var with = RunWide(reacting, Difficulty.Hard, null, SafePromise, LongRunSeeds);
+                var edge = ReactionEdge * without.Count / Hundred;
 
-            Assert.That(reacting, Is.GreaterThanOrEqualTo(steady + ReactionEdge * scale));
-            Assert.That(steady, Is.LessThanOrEqualTo(SteadyWinsOnHard * scale));
+                Assert.That(Count(with, GameOutcome.Reelected), Is.GreaterThanOrEqualTo(Count(without, GameOutcome.Reelected) + edge), steady.Method.Name);
+                Assert.That(Count(without, GameOutcome.Reelected), Is.LessThanOrEqualTo(SteadyWinsOnHard * without.Count / Hundred), steady.Method.Name);
+            }
         }
 
         [Test]
         public void ElectionYearGifts_DoNotBeatReactingOnHard()
         {
             var reacting = Count(RunWide(GoodBudgetFollowingMarket, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-            foreach (var gift in new Action<GameState, TermSimulator>[] { FinalBurst, LongBurst, TaxGift, ModestTaxGift, YearLongTaxGift, SpendingGift })
+            foreach (var gift in new Action<GameState, TermSimulator>[] { FinalBurst, LongBurst, TaxGift, ModestTaxGift, YearLongTaxGift, SpendingGift, SocialYearShift })
             {
                 var wins = Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
                 Assert.That(wins, Is.LessThanOrEqualTo(GiftWinsOnHard), gift.Method.Name);
                 Assert.That(reacting, Is.GreaterThanOrEqualTo(wins + GiftGap), gift.Method.Name);
             }
+        }
+
+        [Test]
+        public void ElectionYearGifts_AddLittleToASimpleBudgetOnHard()
+        {
+            var plain = Count(RunWide(EngagedPlus, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            foreach (var gift in new Action<GameState, TermSimulator>[] { FinalBurst, LongBurst, TaxGift, ModestTaxGift, YearLongTaxGift, SpendingGift, SocialYearShift })
+                Assert.That(Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected) - plain, Is.LessThanOrEqualTo(SimpleGiftEdge), gift.Method.Name);
         }
 
         [Test]
@@ -242,13 +256,13 @@ namespace PresidentSimulator.Tests
         [Test]
         public void ReactingBudget_OnNormal_WinsMostGames()
         {
-            Assert.That(Count(RunWide(GoodBudgetFollowingMarket, Difficulty.Normal, null, SafePromise), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(AdaptiveWinsOnNormal));
+            Assert.That(Count(RunWide(GoodBudgetFollowingMarket, Difficulty.Normal, null, SafePromise), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(ReactingWinsOnNormal));
         }
 
         [Test]
-        public void Engaged_OnHard_IsNotGuaranteed()
+        public void SimpleBudget_OnHard_MostlyLoses()
         {
-            Assert.That(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThan(Seeds));
+            Assert.That(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 4));
         }
 
         [Test]
@@ -262,12 +276,12 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void EngagedPlus_OnHard_IsNotGuaranteed()
+        public void SimpleBudgetWithLaws_OnHard_MostlyLoses()
         {
             var results = Run(EngagedPlus, Difficulty.Hard);
 
             Assert.That(results.Average(state => state.EnactedLawIds.Count), Is.GreaterThan(1d));
-            Assert.That(Count(results, GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds - 1));
+            Assert.That(Count(results, GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 4));
         }
 
         [Test]
@@ -332,8 +346,6 @@ namespace PresidentSimulator.Tests
                 {
                     ("GoodBudget", RunWide(GoodBudget, difficulty, null, SafePromise)),
                     ("GoodBudgetFollowingMarket", RunWide(GoodBudgetFollowingMarket, difficulty, null, SafePromise)),
-                    ("GoodBudget200", RunWide(GoodBudget, difficulty, null, SafePromise, LongRunSeeds)),
-                    ("GoodBudgetFollowingMarket200", RunWide(GoodBudgetFollowingMarket, difficulty, null, SafePromise, LongRunSeeds)),
                     ("EngagedPlusSafe", RunWide(EngagedPlus, difficulty, null, SafePromise)),
                     ("EngagedPlus", RunWide(EngagedPlus, difficulty)),
                     ("Engaged", RunWide(Engaged, difficulty)),
@@ -370,10 +382,13 @@ namespace PresidentSimulator.Tests
                 var any = 0;
                 var support = 0;
                 var discontent = 0;
+                var upset = new Dictionary<string, int>();
                 var games = RunWide((state, sim) =>
                 {
                     play(state, sim);
                     months++;
+                    foreach (var group in state.Groups.Where(group => group.Mood == GroupMood.Discontent))
+                        upset[group.GroupId] = upset.TryGetValue(group.GroupId, out var count) ? count + 1 : 1;
                     if (state.Groups.Any(group => group.Mood != GroupMood.Neutral))
                         any++;
                     if (state.Groups.Any(group => group.Mood == GroupMood.Support))
@@ -381,7 +396,32 @@ namespace PresidentSimulator.Tests
                     if (state.Groups.Any(group => group.Mood == GroupMood.Discontent))
                         discontent++;
                 }, Difficulty.Hard, null, SafePromise);
-                text.AppendLine($"BALANCE moods {name} Hard | months {months} any {any} support {support} discontent {discontent} group events {games.Sum(GroupEvents)} widest offset {games.Average(game => game.Groups.Max(group => Mathf.Abs(group.Offset))):0.0}");
+                text.AppendLine($"BALANCE moods {name} Hard | months {months} any {any} support {support} discontent {discontent} group events {games.Sum(GroupEvents)} upset {string.Join(" ", upset.OrderByDescending(pair => pair.Value).Select(pair => pair.Key + " " + pair.Value))} widest offset {games.Average(game => game.Groups.Max(group => Mathf.Abs(group.Offset))):0.0}");
+            }
+
+            foreach (var difficulty in new[] { Difficulty.Normal, Difficulty.Hard })
+            {
+                var plans = new (string Name, Action<GameState, TermSimulator> Play)[]
+                {
+                    ("good", GoodBudget), ("good + market", GoodBudgetFollowingMarket), ("good + unemployment", GoodBudgetRelievingUnemployment),
+                    ("small", SmallState), ("small + market", SmallStateWatchingMarket),
+                    ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket)
+                };
+                foreach (var (name, play) in plans)
+                {
+                    var line = new StringBuilder($"BALANCE reaction {difficulty} {name} |");
+                    var wins = 0;
+                    var vote = 0d;
+                    for (var first = 1; first <= 81; first += Seeds)
+                    {
+                        var games = RunWide(play, difficulty, null, SafePromise, Seeds, first);
+                        wins += Count(games, GameOutcome.Reelected);
+                        vote += games.Average(s => s.ElectionResult);
+                        line.Append($" {Count(games, GameOutcome.Reelected)}");
+                    }
+
+                    text.AppendLine(line.Append($" | total {wins} of 500 vote {vote / 5:0.00}").ToString());
+                }
             }
 
             var spam = Run(ActionSpam);
@@ -403,10 +443,10 @@ namespace PresidentSimulator.Tests
             Debug.Log(text.ToString());
         }
 
-        private List<GameState> Run(Action<GameState, TermSimulator> play, Difficulty difficulty = Difficulty.Normal, CountryDefinition country = null, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null, int seeds = Seeds)
+        private List<GameState> Run(Action<GameState, TermSimulator> play, Difficulty difficulty = Difficulty.Normal, CountryDefinition country = null, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null, int seeds = Seeds, int firstSeed = 1)
         {
             var results = new List<GameState>();
-            for (var seed = 1; seed <= seeds; seed++)
+            for (var seed = firstSeed; seed < firstSeed + seeds; seed++)
             {
                 var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty, _groups);
                 results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament, _laws, _groups).Run(state, play, choose ?? BestChoice, promise));
@@ -443,9 +483,9 @@ namespace PresidentSimulator.Tests
             return state.EventLog.Count(entry => EventRules.Find(_events, entry.EventId)?.Trigger is EventTrigger.GroupDiscontent or EventTrigger.GroupSupport);
         }
 
-        private List<GameState> RunWide(Action<GameState, TermSimulator> play, Difficulty difficulty, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null, int seeds = Seeds)
+        private List<GameState> RunWide(Action<GameState, TermSimulator> play, Difficulty difficulty, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null, int seeds = Seeds, int firstSeed = 1)
         {
-            return _map.PlayableCountries().SelectMany(country => Run(play, difficulty, country, choose, promise, seeds)).ToList();
+            return _map.PlayableCountries().SelectMany(country => Run(play, difficulty, country, choose, promise, seeds, firstSeed)).ToList();
         }
 
         internal static PromiseDefinition SafePromise(List<PromiseDefinition> offers)
@@ -470,6 +510,12 @@ namespace PresidentSimulator.Tests
         {
             GoodBudget(state, sim);
             FollowMarket(state, sim);
+        }
+
+        private static void GoodBudgetRelievingUnemployment(GameState state, TermSimulator sim)
+        {
+            GoodBudget(state, sim);
+            RelieveUnemployment(state, sim);
         }
 
         private static readonly (string Name, Action<GameState, TermSimulator> Play)[] GoodBudgetGifts =
@@ -502,9 +548,9 @@ namespace PresidentSimulator.Tests
             if (!IsElectionEve(state, sim, months))
                 return;
 
-            state.Policy.EconomyWeight = GoodEconomyWeight;
+            state.Policy.EconomyWeight = GiftOtherWeight;
             state.Policy.SocialWeight = 1f;
-            state.Policy.DefenseWeight = GoodEconomyWeight;
+            state.Policy.DefenseWeight = GiftOtherWeight;
         }
 
         private static void Passive(GameState state, TermSimulator sim)
@@ -726,9 +772,12 @@ namespace PresidentSimulator.Tests
                 state.Policy.SpendingRate -= BoomSpendingCut;
                 state.Policy.EconomyWeight = Mathf.Clamp01(state.Policy.EconomyWeight - CycleEconomyShift);
             }
+        }
 
-            if (state.Unemployment > config.ToleratedUnemployment)
-                state.Policy.SpendingRate += IdleSpendingRise;
+        private static void RelieveUnemployment(GameState state, TermSimulator sim)
+        {
+            if (state.Unemployment > sim.Config.ToleratedUnemployment)
+                state.Policy.SpendingRate += UnemploymentSpendingRise;
         }
 
         private static void Apply(GameState state, (float Tax, float Spending, float Economy, float Social, float Defense) plan)

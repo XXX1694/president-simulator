@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using PresidentSimulator.Economy;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
@@ -43,7 +44,7 @@ namespace PresidentSimulator.Alerts
             if (IsResearchIdle(state, techs))
                 alerts.Add(new Alert(AlertSeverity.Info, "Наука простаивает"));
 
-            return alerts;
+            return alerts.OrderByDescending(alert => alert.Severity).ToList();
         }
 
         public static bool TryWorst(IReadOnlyList<Alert> alerts, out AlertSeverity worst)
