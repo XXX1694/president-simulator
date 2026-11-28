@@ -196,6 +196,15 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void YearLongSocialGift_StaysBelowAGoodFlatBudget()
+        {
+            var gift = Count(RunWide(SocialYearShift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var budget = Count(RunWide(SmallState, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+
+            Assert.That(budget, Is.GreaterThanOrEqualTo(gift + GiftGap));
+        }
+
+        [Test]
         public void Groups_TakeSidesUnderOrdinaryPolicy()
         {
             var months = 0;
@@ -339,6 +348,9 @@ namespace PresidentSimulator.Tests
                     ("SmallState", RunWide(SmallState, difficulty, null, SafePromise)),
                     ("SmallStateWatchingMarket", RunWide(SmallStateWatchingMarket, difficulty, null, SafePromise)),
                     ("SocialYearShift", RunWide(SocialYearShift, difficulty, null, SafePromise)),
+                    ("SocialBudget", RunWide(SocialBudget, difficulty, null, SafePromise)),
+                    ("EngagedPlusWatchingMarket", RunWide(EngagedPlusWatchingMarket, difficulty, null, SafePromise)),
+                    ("TunedPlanNoTailWatchingMarket", RunWide(TunedPlanNoTailWatchingMarket, difficulty, null, SciencePromise)),
                     ("YearPlan", RunWide(YearPlan, difficulty)),
                     ("YearPlanSafe", RunWide(YearPlan, difficulty, null, SafePromise)),
                     ("FinalBurst", RunWide(FinalBurst, difficulty, null, SafePromise)),
@@ -674,6 +686,24 @@ namespace PresidentSimulator.Tests
             EngagedPlus(state, sim);
             if (IsElectionEve(state, sim, GiftMonths * 2))
                 Apply(state, (ModestGiftTax, state.Policy.SpendingRate, GiftSideWeight, 1f, GiftSideWeight));
+        }
+
+        private static void SocialBudget(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Apply(state, (ModestGiftTax, state.Policy.SpendingRate, GiftSideWeight, 1f, GiftSideWeight));
+        }
+
+        private static void EngagedPlusWatchingMarket(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            FollowMarket(state, sim);
+        }
+
+        private static void TunedPlanNoTailWatchingMarket(GameState state, TermSimulator sim)
+        {
+            TunedPlanNoTail(state, sim);
+            FollowMarket(state, sim);
         }
 
         private static void TunedPlanWatchingMarket(GameState state, TermSimulator sim)
