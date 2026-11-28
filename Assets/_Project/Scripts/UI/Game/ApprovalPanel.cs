@@ -119,6 +119,7 @@ namespace PresidentSimulator.UI
             ApprovalFactorKind.Inflation => "Инфляция",
             ApprovalFactorKind.Unemployment => "Безработица",
             ApprovalFactorKind.Society => "Общество",
+            ApprovalFactorKind.Reserves => "Запас в казне",
             _ => string.Empty
         };
     }

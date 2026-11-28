@@ -79,7 +79,7 @@ namespace PresidentSimulator.Simulation
                 JournalRules.Add(state, JournalKind.Technology, JournalTexts.Technology(completed.Title));
             treasuryDelta -= LoanRules.Settle(state);
             ReportMoods(state);
-            Record(state);
+            Record(state, lawBudget);
             ApplyPromise(state);
             state.Outcome = EvaluateOutcome(state);
 
@@ -161,7 +161,7 @@ namespace PresidentSimulator.Simulation
                 JournalRules.Add(state, JournalKind.Society, JournalTexts.Mood(group.Title, SocietyRules.Find(state, group.Id).Mood));
         }
 
-        private static void Record(GameState state)
+        private static void Record(GameState state, float lawBudget)
         {
             state.History ??= new List<MonthRecord>();
             state.History.Add(new MonthRecord
@@ -172,7 +172,8 @@ namespace PresidentSimulator.Simulation
                 Inflation = state.Inflation,
                 Unemployment = state.Unemployment,
                 Treasury = state.Treasury,
-                Gdp = state.Gdp
+                Gdp = state.Gdp,
+                BudgetGap = MacroRules.BudgetGap(state, lawBudget)
             });
             if (state.History.Count > MaxHistory)
                 state.History.RemoveRange(0, state.History.Count - MaxHistory);
@@ -241,7 +242,8 @@ namespace PresidentSimulator.Simulation
                 new(ApprovalFactorKind.Laws, LawRules.Effects(state, _laws).Approval),
                 new(ApprovalFactorKind.Inflation, MacroRules.InflationApproval(state, _config)),
                 new(ApprovalFactorKind.Unemployment, MacroRules.UnemploymentApproval(state, _config)),
-                new(ApprovalFactorKind.Society, SocietyRules.Effects(state, _groups, _config).Approval)
+                new(ApprovalFactorKind.Society, SocietyRules.Effects(state, _groups, _config).Approval),
+                new(ApprovalFactorKind.Reserves, MacroRules.ReserveApproval(state, _config))
             };
         }
 

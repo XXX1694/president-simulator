@@ -34,6 +34,9 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(0f, 0.3f)] private float _potentialGrowth = 0.045f;
         [SerializeField, Range(0f, 0.1f)] private float _loanInflation = 0.005f;
         [SerializeField, Range(0f, 1f)] private float _inflationInertia = 0.2f;
+        [SerializeField, Range(0f, 1f)] private float _inflationInertiaDown = 0.1f;
+        [SerializeField, Min(0f)] private float _impulseInflation = 0.8f;
+        [SerializeField, Min(1)] private int _impulseMemoryMonths = 24;
         [SerializeField, Range(0f, 0.3f)] private float _toleratedInflation = 0.06f;
         [SerializeField, Min(0f)] private float _inflationApprovalPenaltyPerPoint = 1f;
         [SerializeField, Range(0f, 0.5f)] private float _highInflation = 0.1f;
@@ -75,11 +78,13 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(0f, 1f)] private float _taxCutApprovalShare = 0.5f;
         [SerializeField] private float _approvalFatiguePerYear = 2.5f;
         [SerializeField, Range(0f, 1f)] private float _toleratedDeficit = 0.03f;
+        [SerializeField, Range(0f, 1f)] private float _toleratedReserve = 0.12f;
+        [SerializeField, Min(0f)] private float _reserveApprovalPenaltyPerPoint = 0.5f;
         [SerializeField] private float _deficitApprovalPenaltyPerPoint = 0.25f;
 
         [Header("Difficulty")]
         [SerializeField] private float _easyApprovalBonus = 4.5f;
-        [SerializeField] private float _hardApprovalPenalty = 3f;
+        [SerializeField] private float _hardApprovalPenalty = 5f;
         [SerializeField] private float _easyPressureMultiplier = 0.5f;
         [SerializeField] private float _hardPressureMultiplier = 1.5f;
 
@@ -158,7 +163,7 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(0)] private int _triggeredEventCooldownMonths = 10;
 
         [Header("Election")]
-        [SerializeField, Range(0f, 1f)] private float _electionMemoryWeight = 0.35f;
+        [SerializeField, Range(0f, 1f)] private float _electionMemoryWeight = 0.6f;
 
         [Header("Demand")]
         [SerializeField, Min(0f)] private float _deficitStimulus = 0.1f;
@@ -177,6 +182,11 @@ namespace PresidentSimulator.Simulation
         public float PotentialGrowth => _potentialGrowth;
         public float LoanInflation => _loanInflation;
         public float InflationInertia => _inflationInertia;
+        public float InflationInertiaDown => _inflationInertiaDown;
+        public float ImpulseInflation => _impulseInflation;
+        public int ImpulseMemoryMonths => _impulseMemoryMonths;
+        public float ToleratedReserve => _toleratedReserve;
+        public float ReserveApprovalPenaltyPerPoint => _reserveApprovalPenaltyPerPoint;
         public float ToleratedInflation => _toleratedInflation;
         public float InflationApprovalPenaltyPerPoint => _inflationApprovalPenaltyPerPoint;
         public float HighInflation => _highInflation;

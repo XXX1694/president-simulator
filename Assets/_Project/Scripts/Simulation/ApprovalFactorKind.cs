@@ -14,6 +14,7 @@ namespace PresidentSimulator.Simulation
         Laws,
         Inflation,
         Unemployment,
-        Society
+        Society,
+        Reserves
     }
 }

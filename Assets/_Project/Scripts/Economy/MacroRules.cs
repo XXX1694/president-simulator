@@ -18,9 +18,9 @@ namespace PresidentSimulator.Economy
 
         public static float InflationTarget(GameState state, BalanceConfig config, float annualGrowth, float lawBudgetShare)
         {
-            var policy = state.Policy;
-            var gap = policy.SpendingRate - policy.TaxRate - lawBudgetShare;
+            var gap = BudgetGap(state, lawBudgetShare);
             var target = config.BaseInflation
+                + config.ImpulseInflation * (1f - MarketRules.Slump(state)) * Mathf.Max(0f, gap - UsualGap(state, config, gap))
                 + config.DeficitInflation * (1f + config.BoomInflationBoost * MarketRules.Boom(state)) * Mathf.Max(0f, gap)
                 - config.SurplusDisinflation * Mathf.Max(0f, -gap)
                 + config.OverheatInflation * Mathf.Max(0f, annualGrowth - config.PotentialGrowth)
@@ -38,8 +38,35 @@ namespace PresidentSimulator.Economy
 
         public static void Advance(GameState state, BalanceConfig config, float annualGrowth, float lawBudgetShare)
         {
-            state.Inflation = Mathf.Lerp(state.Inflation, InflationTarget(state, config, annualGrowth, lawBudgetShare), config.InflationInertia);
+            var target = InflationTarget(state, config, annualGrowth, lawBudgetShare);
+            state.Inflation = Mathf.Lerp(state.Inflation, target, target > state.Inflation ? config.InflationInertia : config.InflationInertiaDown);
             state.Unemployment = Mathf.Lerp(state.Unemployment, UnemploymentTarget(state, config, annualGrowth), config.UnemploymentInertia);
+        }
+
+        public static float BudgetGap(GameState state, float lawBudgetShare)
+        {
+            return state.Policy.SpendingRate - state.Policy.TaxRate - lawBudgetShare;
+        }
+
+        public static float UsualGap(GameState state, BalanceConfig config, float currentGap)
+        {
+            if (state.History == null || state.History.Count == 0)
+                return currentGap;
+
+            var first = Mathf.Max(0, state.History.Count - config.ImpulseMemoryMonths);
+            var sum = 0f;
+            for (var i = first; i < state.History.Count; i++)
+                sum += state.History[i].BudgetGap;
+            return sum / (state.History.Count - first);
+        }
+
+        public static float ReserveApproval(GameState state, BalanceConfig config)
+        {
+            if (state.Gdp <= 0d)
+                return 0f;
+
+            var reserve = (float)(state.Treasury / state.Gdp);
+            return -config.ReserveApprovalPenaltyPerPoint * Mathf.Max(0f, reserve - config.ToleratedReserve) * Percent;
         }
 
         public static float InflationApproval(GameState state, BalanceConfig config)
@@ -59,7 +86,7 @@ namespace PresidentSimulator.Economy
 
         public static float DemandGrowth(GameState state, BalanceConfig config, float lawBudgetShare)
         {
-            var gap = state.Policy.SpendingRate - state.Policy.TaxRate - lawBudgetShare;
+            var gap = BudgetGap(state, lawBudgetShare);
             var slack = 1f + config.SlumpStimulusBoost * MarketRules.Slump(state);
             return gap >= 0f
                 ? Mathf.Min(config.DeficitStimulus * gap, config.StimulusCap) * slack

@@ -34,6 +34,9 @@ MonoBehaviour:
   _potentialGrowth: 0.045
   _loanInflation: 0.005
   _inflationInertia: 0.2
+  _inflationInertiaDown: 0.1
+  _impulseInflation: 0.8
+  _impulseMemoryMonths: 24
   _toleratedInflation: 0.06
   _inflationApprovalPenaltyPerPoint: 1
   _highInflation: 0.1
@@ -69,9 +72,11 @@ MonoBehaviour:
   _taxCutApprovalShare: 0.5
   _approvalFatiguePerYear: 2.5
   _toleratedDeficit: 0.03
+  _toleratedReserve: 0.12
+  _reserveApprovalPenaltyPerPoint: 0.5
   _deficitApprovalPenaltyPerPoint: 0.25
   _easyApprovalBonus: 4.5
-  _hardApprovalPenalty: 3
+  _hardApprovalPenalty: 5
   _easyPressureMultiplier: 0.5
   _hardPressureMultiplier: 1.5
   _armyPerDefensePoint: 8
@@ -124,7 +129,7 @@ MonoBehaviour:
   _researchCostPerPoint: 0.00025
   _triggeredEventShare: 0.7
   _triggeredEventCooldownMonths: 10
-  _electionMemoryWeight: 0.35
+  _electionMemoryWeight: 0.6
   _deficitStimulus: 0.1
   _stimulusCap: 0.015
   _surplusDrag: 0.15

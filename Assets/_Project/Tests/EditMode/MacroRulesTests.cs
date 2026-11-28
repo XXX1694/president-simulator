@@ -107,6 +107,52 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void SuddenLoosening_OverheatsPrices_UnlessInSlump()
+        {
+            for (var month = 1; month <= _config.ImpulseMemoryMonths; month++)
+                _state.History.Add(new MonthRecord { Month = month, BudgetGap = -0.09f });
+            _state.Policy.TaxRate = 0.13f;
+            _state.Policy.SpendingRate = 0.2f;
+            var steady = _config.BaseInflation + _config.DeficitInflation * 0.07f;
+
+            Assert.That(MacroRules.InflationTarget(_state, _config, CalmGrowth, 0f), Is.EqualTo(steady + _config.ImpulseInflation * 0.16f).Within(1e-5f));
+            _state.MarketIndex = -1f;
+            Assert.That(MacroRules.InflationTarget(_state, _config, CalmGrowth, 0f), Is.EqualTo(steady).Within(1e-5f));
+        }
+
+        [Test]
+        public void LongStandingDeficit_HasNoImpulse()
+        {
+            for (var month = 1; month <= _config.ImpulseMemoryMonths; month++)
+                _state.History.Add(new MonthRecord { Month = month, BudgetGap = 0.05f });
+            _state.Policy.SpendingRate = 0.25f;
+
+            Assert.That(MacroRules.InflationTarget(_state, _config, CalmGrowth, 0f), Is.EqualTo(_config.BaseInflation + _config.DeficitInflation * 0.05f).Within(1e-5f));
+        }
+
+        [Test]
+        public void Inflation_FallsSlowerThanItRises()
+        {
+            _state.Inflation = 0.2f;
+            var target = MacroRules.InflationTarget(_state, _config, CalmGrowth, 0f);
+
+            MacroRules.Advance(_state, _config, CalmGrowth, 0f);
+
+            Assert.That(_state.Inflation, Is.EqualTo(Mathf.Lerp(0.2f, target, _config.InflationInertiaDown)).Within(1e-6f));
+            Assert.That(_config.InflationInertiaDown, Is.LessThan(_config.InflationInertia));
+        }
+
+        [Test]
+        public void HoardedTreasury_CostsApproval()
+        {
+            _state.Treasury = _state.Gdp * 0.1d;
+            var modest = _resolver.Forecast(_state).ApprovalTarget;
+            _state.Treasury = _state.Gdp * (_config.ToleratedReserve + 0.1d);
+
+            Assert.That(_resolver.Forecast(_state).ApprovalTarget, Is.EqualTo(modest - 10f * _config.ReserveApprovalPenaltyPerPoint).Within(1e-3f));
+        }
+
+        [Test]
         public void HighInflation_LowersApprovalTarget()
         {
             var calm = _resolver.Forecast(_state).ApprovalTarget;
