@@ -48,7 +48,8 @@ namespace PresidentSimulator.UI
             _defense.Show(Format.SignedMoney(-budget.Defense), _palette.Text);
             ShowOptional(_laws, budget.Laws);
             ShowOptional(_interest, budget.Interest);
-            _total.Show(Format.SignedMoney(budget.Balance), _palette.Tone((float)budget.Balance, _palette.Text));
+            var balance = Math.Abs(budget.Balance) < MoneyEpsilon ? 0d : budget.Balance;
+            _total.Show(Format.SignedMoney(balance), _palette.Tone((float)balance, _palette.Text));
         }
 
         private void ShowOptional(StatRow row, double value)

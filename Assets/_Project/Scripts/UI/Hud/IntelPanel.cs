@@ -106,7 +106,7 @@ namespace PresidentSimulator.UI
                 return;
             }
 
-            var detail = $"казна {Cost(IntelOperation.CounterIntel)}, армия в кризисах {Format.SignedCompact(_balance.CounterIntelArmyBonus)} на {_balance.CounterIntelMonths} мес.";
+            var detail = $"казна {Cost(IntelOperation.CounterIntel)}\nармия в кризисах {Format.SignedCompact(_balance.CounterIntelArmyBonus)} на {_balance.CounterIntelMonths} мес.";
             _counter.Show(title, detail, Rules.CanCounter(_state));
         }
 
