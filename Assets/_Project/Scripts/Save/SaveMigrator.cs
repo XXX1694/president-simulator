@@ -48,6 +48,7 @@ namespace PresidentSimulator.Save
             state.History ??= new List<MonthRecord>();
             state.Scheduled ??= new List<ScheduledEvent>();
             state.EventLog ??= new List<ScheduledEvent>();
+            state.LastChange ??= new MonthChange();
         }
 
         private static void AddSections(GameState state)

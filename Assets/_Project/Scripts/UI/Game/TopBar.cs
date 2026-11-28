@@ -8,54 +8,64 @@ namespace PresidentSimulator.UI
 {
     public sealed class TopBar : MonoBehaviour
     {
-        private const float DangerMargin = 10f;
+        private const double MoneyEpsilon = 0.005d;
+        private const float PointEpsilon = 0.05f;
+        private const float RateEpsilon = 0.0005f;
+        private const float Percent = 100f;
+        private const float MaxStat = 100f;
 
         [SerializeField] private UiPalette _palette;
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private Image _flag;
         [SerializeField] private TMP_Text _country;
-        [SerializeField] private TMP_Text _treasury;
-        [SerializeField] private TMP_Text _gdp;
-        [SerializeField] private TMP_Text _growth;
-        [SerializeField] private TMP_Text _approval;
-        [SerializeField] private TMP_Text _army;
+        [SerializeField] private StatCell _treasury;
+        [SerializeField] private StatCell _gdp;
+        [SerializeField] private StatCell _growth;
+        [SerializeField] private StatCell _inflation;
+        [SerializeField] private StatCell _unemployment;
+        [SerializeField] private StatCell _approval;
+        [SerializeField] private StatCell _army;
+        [SerializeField] private Image _approvalFill;
+        [SerializeField] private RectTransform _oustedMark;
+        [SerializeField] private RectTransform _electionMark;
         [SerializeField] private TMP_Text _date;
         [SerializeField] private TMP_Text _term;
         [SerializeField] private Image _termFill;
-        [SerializeField] private StatDelta _treasuryDelta;
-        [SerializeField] private StatDelta _gdpDelta;
-        [SerializeField] private StatDelta _approvalDelta;
-        [SerializeField] private StatDelta _armyDelta;
         [SerializeField] private Image _researchFill;
         [SerializeField] private GameObject _researchIdle;
 
-        private const double MoneyEpsilon = 0.005d;
-        private const float PointEpsilon = 0.05f;
-
-        private int _lastMonth = -1;
-        private double _lastTreasury;
-        private double _lastGdp;
-        private float _lastApproval;
-        private float _lastArmy;
+        private void Awake()
+        {
+            PlaceMark(_oustedMark, _balance.OustedApproval);
+            PlaceMark(_electionMark, _balance.ReelectionApproval);
+        }
 
         public void Bind(GameState state, CountryDefinition country)
         {
             _flag.sprite = country.Flag;
             _country.text = country.DisplayName;
-            _treasury.text = Format.Money(state.Treasury);
-            _treasury.color = state.Treasury < 0d ? _palette.Negative : _palette.Text;
-            _gdp.text = Format.Money(state.Gdp);
-            _growth.text = Format.SignedPercentage(state.LastAnnualGrowth);
-            _growth.color = _palette.Tone(state.LastAnnualGrowth, _palette.Text);
-            _approval.text = Format.Points(state.Approval) + "%";
-            _approval.color = ApprovalColor(state.Approval);
-            _army.text = Format.Points(state.Army);
+
+            var approval = IndicatorRules.Approval(state, _balance);
+            _treasury.Show(Format.Money(state.Treasury), _palette.Text, IndicatorRules.Treasury(state, _balance), TopBarTexts.Treasury(_balance));
+            _gdp.Show(Format.Money(state.Gdp), _palette.Text, IndicatorLevel.Normal, TopBarTexts.Gdp());
+            _growth.Show(Format.SignedPercentage(state.LastAnnualGrowth), _palette.Tone(state.LastAnnualGrowth, _palette.Text), IndicatorLevel.Normal, TopBarTexts.Growth());
+            _inflation.Show(Format.Rate(state.Inflation), _palette.Text, IndicatorRules.Inflation(state, _balance), TopBarTexts.Inflation(_balance));
+            _unemployment.Show(Format.Rate(state.Unemployment), _palette.Text, IndicatorRules.Unemployment(state, _balance), TopBarTexts.Unemployment(_balance));
+            _approval.Show(Format.Points(state.Approval) + "%", _palette.Text, approval, TopBarTexts.Approval(_balance));
+            _army.Show(Format.Points(state.Army), _palette.Text, IndicatorRules.Army(state, _balance), TopBarTexts.Army(IndicatorRules.SecureArmyLevel(state, _balance)));
+            _approvalFill.fillAmount = state.Approval / MaxStat;
+            _approvalFill.color = approval switch
+            {
+                IndicatorLevel.Danger => _palette.Negative,
+                IndicatorLevel.Attention => _palette.Warning,
+                _ => _palette.Accent
+            };
 
             var month = Mathf.Min(state.Month, _balance.TermLengthMonths - 1);
             _date.text = GameCalendar.Format(_balance.StartYear, month);
             _term.text = $"Месяц {month + 1} из {_balance.TermLengthMonths}";
             _termFill.fillAmount = (float)state.Month / _balance.TermLengthMonths;
-            ShowDeltas(state);
+            ShowChanges(state);
         }
 
         public void ShowResearch(bool active, float progress)
@@ -64,40 +74,49 @@ namespace PresidentSimulator.UI
             _researchIdle.SetActive(!active);
         }
 
-        private void ShowDeltas(GameState state)
+        private void ShowChanges(GameState state)
         {
-            if (_lastMonth >= 0 && state.Month == _lastMonth + 1)
-            {
-                ShowMoney(_treasuryDelta, state.Treasury - _lastTreasury);
-                ShowMoney(_gdpDelta, state.Gdp - _lastGdp);
-                ShowPoints(_approvalDelta, state.Approval - _lastApproval);
-                ShowPoints(_armyDelta, state.Army - _lastArmy);
-            }
-
-            _lastMonth = state.Month;
-            _lastTreasury = state.Treasury;
-            _lastGdp = state.Gdp;
-            _lastApproval = state.Approval;
-            _lastArmy = state.Army;
+            var change = state.LastChange;
+            var known = change != null && change.Month == state.Month;
+            ShowMoney(_treasury, known ? change.Treasury : 0d);
+            ShowMoney(_gdp, known ? change.Gdp : 0d);
+            ShowRate(_growth, known ? change.Growth : 0f);
+            ShowRate(_inflation, known ? change.Inflation : 0f);
+            ShowRate(_unemployment, known ? change.Unemployment : 0f);
+            ShowPoints(_approval, known ? change.Approval : 0f);
+            ShowPoints(_army, known ? change.Army : 0f);
         }
 
-        private void ShowMoney(StatDelta delta, double change)
+        private static void ShowMoney(StatCell cell, double change)
         {
             if (System.Math.Abs(change) >= MoneyEpsilon)
-                delta.Show(Format.SignedAmount(change), _palette.Tone((float)change, _palette.TextDim));
+                cell.ShowChange(change, Format.Amount(change));
+            else
+                cell.HideChange();
         }
 
-        private void ShowPoints(StatDelta delta, float change)
+        private static void ShowRate(StatCell cell, float change)
+        {
+            if (Mathf.Abs(change) >= RateEpsilon)
+                cell.ShowChange(change, Format.Magnitude(change * Percent));
+            else
+                cell.HideChange();
+        }
+
+        private static void ShowPoints(StatCell cell, float change)
         {
             if (Mathf.Abs(change) >= PointEpsilon)
-                delta.Show(Format.SignedPoints(change), _palette.Tone(change, _palette.TextDim));
+                cell.ShowChange(change, Format.Magnitude(change));
+            else
+                cell.HideChange();
         }
 
-        private Color ApprovalColor(float approval)
+        private static void PlaceMark(RectTransform mark, float approval)
         {
-            if (approval < _balance.OustedApproval + DangerMargin)
-                return _palette.Negative;
-            return approval < _balance.ReelectionApproval ? _palette.Warning : _palette.Text;
+            var x = approval / MaxStat;
+            mark.anchorMin = new Vector2(x, mark.anchorMin.y);
+            mark.anchorMax = new Vector2(x, mark.anchorMax.y);
+            mark.anchoredPosition = new Vector2(0f, mark.anchoredPosition.y);
         }
     }
 }

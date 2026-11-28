@@ -54,6 +54,7 @@ namespace PresidentSimulator.Simulation
             state.Policy.Sanitize(_config);
             MacroRules.EnsureStarted(state, _config);
 
+            var change = MonthChange.Start(state);
             var shock = RollShock(state);
             var expected = ExpectedAnnualGrowth(state);
             var growth = expected + shock;
@@ -81,6 +82,8 @@ namespace PresidentSimulator.Simulation
             ReportMoods(state);
             Record(state, lawBudget);
             ApplyPromise(state);
+            change.Finish(state);
+            state.LastChange = change;
             state.Outcome = EvaluateOutcome(state);
 
             return new MonthReport(state.Month, gdpDelta, treasuryDelta, approvalDelta, armyDelta, growth, shock, state.Outcome, completed != null ? completed.Title : null);
@@ -264,7 +267,7 @@ namespace PresidentSimulator.Simulation
         private List<ApprovalFactor> ApprovalFactors(GameState state, float annualGrowth, float? habitualTax = null)
         {
             var policy = state.Policy;
-            var secureLevel = _config.SecureArmyLevel + _config.HostileSecurityDemand * DiplomacyRules.HostileCount(state);
+            var secureLevel = IndicatorRules.SecureArmyLevel(state, _config);
             var pressure = DifficultyRules.PressureMultiplier(state.Difficulty, _config);
             return new List<ApprovalFactor>
             {

@@ -36,6 +36,56 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Advance_RemembersWhatTheMonthChanged()
+        {
+            var state = CreateState();
+            state.Inflation = 0.05f;
+            state.Unemployment = 0.06f;
+            var treasury = state.Treasury;
+            var gdp = state.Gdp;
+            var approval = state.Approval;
+            var army = state.Army;
+            var inflation = state.Inflation;
+            var unemployment = state.Unemployment;
+            var growth = state.LastAnnualGrowth;
+
+            _resolver.Advance(state);
+
+            var change = state.LastChange;
+            Assert.That(change.Month, Is.EqualTo(state.Month));
+            Assert.That(change.Treasury, Is.EqualTo(state.Treasury - treasury).Within(1e-9d));
+            Assert.That(change.Gdp, Is.EqualTo(state.Gdp - gdp).Within(1e-9d));
+            Assert.That(change.Approval, Is.EqualTo(state.Approval - approval).Within(1e-5f));
+            Assert.That(change.Army, Is.EqualTo(state.Army - army).Within(1e-5f));
+            Assert.That(change.Inflation, Is.EqualTo(state.Inflation - inflation).Within(1e-6f));
+            Assert.That(change.Unemployment, Is.EqualTo(state.Unemployment - unemployment).Within(1e-6f));
+            Assert.That(change.Growth, Is.EqualTo(state.LastAnnualGrowth - growth).Within(1e-6f));
+            Assert.That(change.Gdp, Is.Not.EqualTo(0d));
+        }
+
+        [Test]
+        public void NewGame_HasNoMonthChangeToShow()
+        {
+            var state = CreateState();
+
+            Assert.That(state.LastChange.Month, Is.Not.EqualTo(state.Month));
+        }
+
+        [Test]
+        public void Outlook_LeavesTheRememberedChangeUntouched()
+        {
+            var state = CreateState();
+            _resolver.Advance(state);
+            var month = state.LastChange.Month;
+            var treasury = state.LastChange.Treasury;
+
+            _resolver.Outlook(state);
+
+            Assert.That(state.LastChange.Month, Is.EqualTo(month));
+            Assert.That(state.LastChange.Treasury, Is.EqualTo(treasury));
+        }
+
+        [Test]
         public void DebtWithinWhatVotersTolerate_CostsNoApproval()
         {
             var state = CreateState();

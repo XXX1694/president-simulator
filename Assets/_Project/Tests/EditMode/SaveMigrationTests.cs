@@ -115,6 +115,34 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void OlderSave_HasNoMonthChange_SoTheTopBarShowsNoDeltas()
+        {
+            Write(Legacy(9, Core + Sections));
+
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+
+            Assert.That(state.LastChange, Is.Not.Null);
+            Assert.That(state.LastChange.Month, Is.Not.EqualTo(state.Month));
+        }
+
+        [Test]
+        public void SaveThenLoad_KeepsTheMonthChange()
+        {
+            Write(Legacy(9, Core + Sections));
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+            state.LastChange = new MonthChange { Month = state.Month, Treasury = -1.5d, Approval = 0.4f, Army = 1f, Inflation = 0.002f };
+
+            Assert.That(_saves.Save(state), Is.True);
+            Assert.That(_saves.TryLoad(out var restored), Is.True);
+
+            Assert.That(restored.LastChange.Month, Is.EqualTo(state.Month));
+            Assert.That(restored.LastChange.Treasury, Is.EqualTo(-1.5d));
+            Assert.That(restored.LastChange.Approval, Is.EqualTo(0.4f));
+            Assert.That(restored.LastChange.Army, Is.EqualTo(1f));
+            Assert.That(restored.LastChange.Inflation, Is.EqualTo(0.002f));
+        }
+
+        [Test]
         public void VersionFive_IsRejected()
         {
             Write(Legacy(5, Core));
