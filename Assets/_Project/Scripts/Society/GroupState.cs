@@ -8,6 +8,7 @@ namespace PresidentSimulator.Society
     {
         [field: SerializeField] public string GroupId { get; set; }
         [field: SerializeField] public float Offset { get; set; }
+        [field: SerializeField] public float Lean { get; set; }
         [field: SerializeField] public GroupMood Mood { get; set; }
     }
 }

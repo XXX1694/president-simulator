@@ -162,11 +162,13 @@ namespace PresidentSimulator.UI
             if (EventRules.IsEventMonth(_state, _balance))
                 _state.PendingEventId = EventRules.Pick(_state, _content.Events)?.Id;
 
+            var saved = TryAutosave();
             _mapDock.CloseAll();
             RefreshAll();
             AudioDirector.Play(string.IsNullOrEmpty(report.CompletedTech) ? SoundId.MonthEnd : SoundId.Research);
             _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
-            Autosave();
+            if (!saved)
+                ShowSaveFailed();
             ClearSelection();
             ShowPendingEvent();
         }
@@ -227,9 +229,13 @@ namespace PresidentSimulator.UI
 
         private void Autosave()
         {
-            if (SettingsService.Current.Autosave && !_saves.Save(_state))
-                _toast.Show(SaveFailedTitle, SaveFailedBody);
+            if (!TryAutosave())
+                ShowSaveFailed();
         }
+
+        private bool TryAutosave() => !SettingsService.Current.Autosave || _saves.Save(_state);
+
+        private void ShowSaveFailed() => _toast.Show(SaveFailedTitle, SaveFailedBody);
 
         private void ShowPendingEvent()
         {
@@ -353,7 +359,7 @@ namespace PresidentSimulator.UI
             if (_saves.Save(_state))
                 _toast.Show("Игра сохранена", GameCalendar.Format(_balance.StartYear, _state.Month));
             else
-                _toast.Show(SaveFailedTitle, SaveFailedBody);
+                ShowSaveFailed();
         }
 
         private void ConfirmExitToMenu()
@@ -367,8 +373,12 @@ namespace PresidentSimulator.UI
 
         private void ExitToMenu()
         {
-            if (!_state.IsOver)
-                _saves.Save(_state);
+            if (!_state.IsOver && !_saves.Save(_state))
+            {
+                ShowSaveFailed();
+                return;
+            }
+
             _ = _fader.FadeOutAndLoadAsync(SceneNames.MainMenu);
         }
 

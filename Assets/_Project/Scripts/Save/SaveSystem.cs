@@ -20,6 +20,14 @@ namespace PresidentSimulator.Save
             _path = Path.Combine(directory, FileName);
         }
 
+        private enum Probe
+        {
+            Missing,
+            Damaged,
+            Unsupported,
+            Ready
+        }
+
         public static SaveSystem CreateDefault() => new(Application.persistentDataPath);
 
         public bool HasSave => TryLoad(out _);
@@ -48,6 +56,35 @@ namespace PresidentSimulator.Save
             }
         }
 
+        public bool TryLoad(out GameState state)
+        {
+            state = null;
+            var probe = TryRead(_path, out var file);
+            if (probe == Probe.Unsupported)
+                return false;
+
+            if (probe != Probe.Ready)
+            {
+                if (TryRead(BackupPath, out file) != Probe.Ready)
+                    return false;
+
+                RestoreFromBackup();
+            }
+
+            if (file.State.IsOver || string.IsNullOrEmpty(file.State.CountryId))
+                return false;
+
+            state = file.State;
+            return true;
+        }
+
+        public void Delete()
+        {
+            DeleteFile(BackupPath);
+            DeleteFile(TempPath);
+            DeleteFile(_path);
+        }
+
         private void Write(string json)
         {
             var directory = Path.GetDirectoryName(_path);
@@ -61,37 +98,45 @@ namespace PresidentSimulator.Save
                 File.Move(TempPath, _path);
         }
 
-        public bool TryLoad(out GameState state)
+        private void RestoreFromBackup()
         {
-            state = null;
-            var file = ReadUpgraded(_path) ?? ReadUpgraded(BackupPath);
-            if (file == null || file.State.IsOver || string.IsNullOrEmpty(file.State.CountryId))
-                return false;
-
-            state = file.State;
-            return true;
+            try
+            {
+                File.Copy(BackupPath, _path, true);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Save file could not be restored: {exception.Message}");
+            }
         }
 
-        public void Delete()
+        private static Probe TryRead(string path, out SaveFile file)
         {
-            DeleteFile(_path);
-            DeleteFile(BackupPath);
-            DeleteFile(TempPath);
-        }
-
-        private static SaveFile ReadUpgraded(string path)
-        {
+            file = null;
             if (!File.Exists(path))
-                return null;
+                return Probe.Missing;
 
-            var file = Read(path);
-            return SaveMigrator.TryUpgrade(file, CurrentVersion) ? file : null;
+            var read = Read(path);
+            if (read?.State == null)
+                return Probe.Damaged;
+            if (!SaveMigrator.TryUpgrade(read, CurrentVersion))
+                return Probe.Unsupported;
+
+            file = read;
+            return Probe.Ready;
         }
 
         private static void DeleteFile(string path)
         {
-            if (File.Exists(path))
-                File.Delete(path);
+            try
+            {
+                if (File.Exists(path))
+                    File.Delete(path);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Save file could not be deleted: {exception.Message}");
+            }
         }
 
         private static SaveFile Read(string path)

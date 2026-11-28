@@ -103,7 +103,42 @@ namespace PresidentSimulator.Tests
         {
             var levers = new SocietyLevers(0f, 0f, 100f, 0f, 0f, 0f, 0f);
 
-            Assert.That(SocietyRules.TargetOffset(_security, _groups, levers, _config), Is.EqualTo(_config.MaxGroupOffset));
+            Assert.That(SocietyRules.TargetOffset(_security, _groups, levers, _config), Is.EqualTo(_config.MaxGroupOffset).Within(1e-3f));
+        }
+
+        [Test]
+        public void TargetOffsets_AtTheLimit_StillSumToZero()
+        {
+            var levers = new SocietyLevers(30f, -10f, 100f, 0f, 5f, 12f, 0f);
+
+            var sum = _groups.Sum(group => group.Share * SocietyRules.TargetOffset(group, _groups, levers, _config));
+            var widest = _groups.Max(group => Mathf.Abs(SocietyRules.TargetOffset(group, _groups, levers, _config)));
+
+            Assert.That(sum, Is.EqualTo(0f).Within(1e-3f));
+            Assert.That(widest, Is.EqualTo(_config.MaxGroupOffset).Within(1e-3f));
+        }
+
+        [Test]
+        public void IndifferentGroup_AheadOfOthers_IsNotSupport()
+        {
+            _state.Inflation = 0.25f;
+
+            for (var i = 0; i < 12; i++)
+                SocietyRules.Advance(_state, _groups, _config, _config.TrendGrowth);
+
+            Assert.That(SocietyRules.Find(_state, "Security").Offset, Is.GreaterThan(_config.GroupMoodMargin));
+            Assert.That(SocietyRules.Mood(_state, _security, _config), Is.EqualTo(GroupMood.Neutral));
+            Assert.That(SocietyRules.Mood(_state, _pensioners, _config), Is.EqualTo(GroupMood.Discontent));
+        }
+
+        [Test]
+        public void GroupBehindOthers_ButNotHurt_IsNotDiscontent()
+        {
+            var entry = SocietyRules.Find(_state, "Business");
+            entry.Offset = -_config.MaxGroupOffset;
+            entry.Lean = 1f;
+
+            Assert.That(SocietyRules.Mood(_state, _business, _config), Is.EqualTo(GroupMood.Neutral));
         }
 
         [Test]
@@ -127,7 +162,7 @@ namespace PresidentSimulator.Tests
         public void DiscontentGroup_AppliesItsPenalty()
         {
             var calm = _resolver.Forecast(_state).AnnualGrowth;
-            SocietyRules.Find(_state, "Business").Offset = -_config.GroupMoodMargin - 1f;
+            Shift("Business", -_config.GroupMoodMargin - 1f);
 
             Assert.That(SocietyRules.Mood(_state, _business, _config), Is.EqualTo(GroupMood.Discontent));
             Assert.That(_resolver.Forecast(_state).AnnualGrowth, Is.EqualTo(calm - 0.008f).Within(1e-6f));
@@ -137,7 +172,7 @@ namespace PresidentSimulator.Tests
         public void SupportingGroup_AppliesItsBonus()
         {
             var calm = _resolver.Forecast(_state).ArmyTarget;
-            SocietyRules.Find(_state, "Security").Offset = _config.GroupMoodMargin + 1f;
+            Shift("Security", _config.GroupMoodMargin + 1f);
 
             Assert.That(SocietyRules.Mood(_state, _security, _config), Is.EqualTo(GroupMood.Support));
             Assert.That(_resolver.Forecast(_state).ArmyTarget, Is.EqualTo(calm + 5f).Within(1e-4f));
@@ -146,7 +181,7 @@ namespace PresidentSimulator.Tests
         [Test]
         public void DiscontentGroup_ReducesResearch()
         {
-            SocietyRules.Find(_state, "Security").Offset = -_config.MaxGroupOffset;
+            Shift("Security", -_config.MaxGroupOffset);
 
             Assert.That(_resolver.ResearchBonus(_state), Is.EqualTo(-0.5f).Within(1e-6f));
         }
@@ -178,7 +213,7 @@ namespace PresidentSimulator.Tests
         [Test]
         public void Alerts_ListDiscontentGroup()
         {
-            SocietyRules.Find(_state, "Business").Offset = -_config.MaxGroupOffset;
+            Shift("Business", -_config.MaxGroupOffset);
 
             var alerts = AlertRules.Evaluate(_state, _config, null, null, id => id, _groups);
 
@@ -195,6 +230,13 @@ namespace PresidentSimulator.Tests
 
             Assert.That(alerts.Any(alert => alert.Text == "Инфляция 8,1%"), Is.True);
             Assert.That(alerts.Any(alert => alert.Text == "Безработица 9,5%"), Is.True);
+        }
+
+        private void Shift(string groupId, float offset)
+        {
+            var entry = SocietyRules.Find(_state, groupId);
+            entry.Offset = offset;
+            entry.Lean = offset;
         }
 
         private GameState CreateState()

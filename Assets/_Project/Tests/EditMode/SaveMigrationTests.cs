@@ -127,6 +127,29 @@ namespace PresidentSimulator.Tests
 
             Assert.That(_saves.TryLoad(out var state), Is.True);
             Assert.That(state.Month, Is.EqualTo(1));
+            Assert.That(File.ReadAllText(MainPath), Is.EqualTo(File.ReadAllText(MainPath + ".bak")));
+        }
+
+        [Test]
+        public void NewerSave_IsNotReplacedByOlderBackup()
+        {
+            _saves.Save(new GameState { CountryId = "KAZ", Month = 1 });
+            _saves.Save(new GameState { CountryId = "KAZ", Month = 2 });
+            var newer = Legacy(SaveSystem.CurrentVersion + 1, Core + Sections);
+            Write(newer);
+
+            Assert.That(_saves.TryLoad(out _), Is.False);
+            Assert.That(File.ReadAllText(MainPath), Is.EqualTo(newer));
+        }
+
+        [Test]
+        public void Save_ToUnwritablePlace_ReportsFailure()
+        {
+            var blocker = Path.Combine(_directory, "blocker");
+            File.WriteAllText(blocker, "x");
+            var blocked = new SaveSystem(Path.Combine(blocker, "inside"));
+
+            Assert.That(blocked.Save(new GameState { CountryId = "KAZ" }), Is.False);
         }
 
         [Test]

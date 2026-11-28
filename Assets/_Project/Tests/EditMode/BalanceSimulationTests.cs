@@ -26,6 +26,8 @@ namespace PresidentSimulator.Tests
         private const int LawCount = 6;
         private const double SafeReserveShare = 0.03d;
         private const int HoardMonths = 34;
+        private const int HoardWins = 13;
+        private const int HoardWinsOnHard = 5;
 
         private BalanceConfig _config;
         private MapDefinition _map;
@@ -97,8 +99,8 @@ namespace PresidentSimulator.Tests
         [Test]
         public void HoardThenSplurge_IsNotReliable()
         {
-            Assert.That(Count(Run(HoardThenSplurge), GameOutcome.Reelected), Is.LessThan(MostSeeds));
-            Assert.That(Count(Run(HoardThenSplurge, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
+            Assert.That(Count(Run(HoardThenSplurge), GameOutcome.Reelected), Is.LessThanOrEqualTo(HoardWins));
+            Assert.That(Count(Run(HoardThenSplurge, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(HoardWinsOnHard));
         }
 
         [Test]

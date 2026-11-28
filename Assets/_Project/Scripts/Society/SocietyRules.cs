@@ -36,11 +36,13 @@ namespace PresidentSimulator.Society
 
         public static GroupMood Mood(GameState state, SocialGroupDefinition group, BalanceConfig config)
         {
-            var offset = Find(state, group.Id)?.Offset ?? 0f;
-            if (offset <= -config.GroupMoodMargin)
+            var entry = Find(state, group.Id);
+            if (entry == null)
+                return GroupMood.Neutral;
+            if (entry.Offset <= -config.GroupMoodMargin && entry.Lean < 0f)
                 return GroupMood.Discontent;
 
-            return offset >= config.GroupMoodMargin ? GroupMood.Support : GroupMood.Neutral;
+            return entry.Offset >= config.GroupMoodMargin && entry.Lean > 0f ? GroupMood.Support : GroupMood.Neutral;
         }
 
         public static SocietyLevers Levers(GameState state, BalanceConfig config, float annualGrowth)
@@ -73,7 +75,16 @@ namespace PresidentSimulator.Society
             if (weight <= 0f)
                 return 0f;
 
-            return Mathf.Clamp(group.Lean(levers) - mean / weight, -config.MaxGroupOffset, config.MaxGroupOffset);
+            mean /= weight;
+            var widest = 0f;
+            foreach (var other in groups)
+            {
+                if (other != null)
+                    widest = Mathf.Max(widest, Mathf.Abs(other.Lean(levers) - mean));
+            }
+
+            var scale = widest > config.MaxGroupOffset ? config.MaxGroupOffset / widest : 1f;
+            return (group.Lean(levers) - mean) * scale;
         }
 
         public static void Advance(GameState state, IReadOnlyList<SocialGroupDefinition> groups, BalanceConfig config, float annualGrowth)
@@ -85,8 +96,11 @@ namespace PresidentSimulator.Society
             foreach (var group in groups)
             {
                 var entry = group != null ? Find(state, group.Id) : null;
-                if (entry != null)
-                    entry.Offset = Mathf.Lerp(entry.Offset, TargetOffset(group, groups, levers, config), config.GroupInertia);
+                if (entry == null)
+                    continue;
+
+                entry.Offset = Mathf.Lerp(entry.Offset, TargetOffset(group, groups, levers, config), config.GroupInertia);
+                entry.Lean = Mathf.Lerp(entry.Lean, group.Lean(levers), config.GroupInertia);
             }
         }
 
