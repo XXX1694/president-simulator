@@ -41,7 +41,7 @@ namespace PresidentSimulator.Technology
             return config.ResearchBasePoints + config.ResearchPointsPerSpendingPoint * spending * Percent;
         }
 
-        public static TechDefinition Advance(GameState state, IReadOnlyList<TechDefinition> techs, BalanceConfig config)
+        public static TechDefinition Advance(GameState state, IReadOnlyList<TechDefinition> techs, BalanceConfig config, float bonusPoints = 0f)
         {
             var active = Find(techs, state.ActiveTechId);
             if (active == null || !IsAvailable(state, active))
@@ -54,7 +54,7 @@ namespace PresidentSimulator.Technology
                 state.TechProgress.Add(entry);
             }
 
-            entry.Points += MonthlyPoints(state.Policy, active.Branch, config);
+            entry.Points += Mathf.Max(0f, MonthlyPoints(state.Policy, active.Branch, config) + bonusPoints);
             if (entry.Points < active.Cost)
                 return null;
 

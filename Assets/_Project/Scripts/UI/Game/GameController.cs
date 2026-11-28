@@ -3,6 +3,8 @@ using PresidentSimulator.Audio;
 using PresidentSimulator.Core;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
+using PresidentSimulator.Journal;
+using PresidentSimulator.Laws;
 using PresidentSimulator.Save;
 using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
@@ -42,6 +44,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private TechScreen _techScreen;
         [SerializeField] private Button _techButton;
         [SerializeField] private TechDefinition[] _techs = Array.Empty<TechDefinition>();
+        [SerializeField] private LawDefinition[] _laws = Array.Empty<LawDefinition>();
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
@@ -69,7 +72,7 @@ namespace PresidentSimulator.UI
         private void Awake()
         {
             _saves = SaveSystem.CreateDefault();
-            _resolver = new TurnResolver(_balance, _techs, _promises);
+            _resolver = new TurnResolver(_balance, _techs, _promises, _laws);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
@@ -201,6 +204,7 @@ namespace PresidentSimulator.UI
         private void OnPromiseChosen(PromiseDefinition promise)
         {
             _state.PromiseId = promise.Id;
+            JournalRules.Add(_state, JournalKind.Promise, JournalTexts.Promise(promise.Title));
             AudioDirector.Play(SoundId.Confirm);
             Autosave();
             RefreshAll();
@@ -225,7 +229,7 @@ namespace PresidentSimulator.UI
 
         private void OnEventChosen(EventChoice choice)
         {
-            EventRules.Apply(_state, choice, _balance);
+            EventRules.Resolve(_state, EventRules.Find(_events, _state.PendingEventId), choice, _balance);
             Autosave();
             RefreshAll();
             OnModalClosed();
@@ -247,7 +251,7 @@ namespace PresidentSimulator.UI
         private void OpenTech()
         {
             if (!IsModalOpen)
-                _techScreen.Show(_state);
+                _techScreen.Show(_state, LawRules.Effects(_state, _laws).Research);
         }
 
         private void OnDiplomacyChanged()

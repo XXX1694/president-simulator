@@ -17,6 +17,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private Button _close;
 
         private GameState _state;
+        private float _bonusPoints;
 
         public event Action Changed;
 
@@ -35,9 +36,10 @@ namespace PresidentSimulator.UI
                 node.Clicked += OnNodeClicked;
         }
 
-        public void Show(GameState state)
+        public void Show(GameState state, float bonusPoints)
         {
             _state = state;
+            _bonusPoints = bonusPoints;
             _window.Show();
             Refresh();
         }
@@ -63,7 +65,7 @@ namespace PresidentSimulator.UI
 
         private string Rate(TechBranch branch)
         {
-            return "+" + Format.Decimal(TechRules.MonthlyPoints(_state.Policy, branch, _balance)) + " в месяц";
+            return "+" + Format.Decimal(Mathf.Max(0f, TechRules.MonthlyPoints(_state.Policy, branch, _balance) + _bonusPoints)) + " в месяц";
         }
     }
 }

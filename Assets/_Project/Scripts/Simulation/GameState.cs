@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Journal;
 using PresidentSimulator.Technology;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ namespace PresidentSimulator.Simulation
     [Serializable]
     public sealed class GameState
     {
+        public const int Never = -1;
+
         [field: SerializeField] public string CountryId { get; set; }
         [field: SerializeField] public Difficulty Difficulty { get; set; } = Difficulty.Normal;
         [field: SerializeField] public int LastPressureMonth { get; set; } = RelationState.NeverActed;
@@ -30,8 +33,21 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public List<string> ResearchedTechIds { get; set; } = new();
         [field: SerializeField] public List<TechProgress> TechProgress { get; set; } = new();
         [field: SerializeField] public string ActiveTechId { get; set; }
+        [field: SerializeField] public List<JournalEntry> Journal { get; set; } = new();
+        [field: SerializeField] public List<string> EnactedLawIds { get; set; } = new();
+        [field: SerializeField] public int LastLawMonth { get; set; } = Never;
+        [field: SerializeField] public int LastArmyOrderMonth { get; set; } = Never;
+        [field: SerializeField] public int LastRearmMonth { get; set; } = Never;
+        [field: SerializeField] public double LoanDue { get; set; }
+        [field: SerializeField] public int LoanDueMonth { get; set; } = Never;
+        [field: SerializeField] public int LastIntelMonth { get; set; } = Never;
+        [field: SerializeField] public float CrisisArmyBonus { get; set; }
+        [field: SerializeField] public int CrisisBonusUntilMonth { get; set; } = Never;
+        [field: SerializeField] public string ForecastEventId { get; set; }
+        [field: SerializeField] public int ForecastEventMonth { get; set; } = Never;
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
+        public bool HasLoan => LoanDueMonth != Never;
         public double DebtRatio => Gdp <= 0d ? 0d : Math.Max(0d, -Treasury) / Gdp;
     }
 }

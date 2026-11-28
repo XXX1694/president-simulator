@@ -1,5 +1,6 @@
 using System.IO;
 using NUnit.Framework;
+using PresidentSimulator.Journal;
 using PresidentSimulator.Save;
 using PresidentSimulator.Simulation;
 
@@ -56,6 +57,61 @@ namespace PresidentSimulator.Tests
             Assert.That(restored.Approval, Is.EqualTo(61.5f));
             Assert.That(restored.Policy.TaxRate, Is.EqualTo(0.22f));
             Assert.That(restored.Policy.DefenseWeight, Is.EqualTo(0.4f));
+        }
+
+        [Test]
+        public void SaveThenLoad_RestoresSectionState()
+        {
+            var state = new GameState
+            {
+                CountryId = "KAZ",
+                Month = 9,
+                LastLawMonth = 6,
+                LastArmyOrderMonth = 8,
+                LastRearmMonth = 4,
+                LoanDue = 14.56d,
+                LoanDueMonth = 15,
+                LastIntelMonth = 9,
+                CrisisArmyBonus = 10f,
+                CrisisBonusUntilMonth = 13,
+                ForecastEventId = "Drought",
+                ForecastEventMonth = 10
+            };
+            state.EnactedLawIds.Add("TaxBreaks");
+            JournalRules.Add(state, JournalKind.Law, "Закон");
+            JournalRules.Add(state, JournalKind.Army, "Армия");
+
+            _saves.Save(state);
+            Assert.That(_saves.TryLoad(out var restored), Is.True);
+
+            Assert.That(restored.EnactedLawIds, Is.EquivalentTo(new[] { "TaxBreaks" }));
+            Assert.That(restored.LastLawMonth, Is.EqualTo(6));
+            Assert.That(restored.LastArmyOrderMonth, Is.EqualTo(8));
+            Assert.That(restored.LastRearmMonth, Is.EqualTo(4));
+            Assert.That(restored.LoanDue, Is.EqualTo(14.56d));
+            Assert.That(restored.LoanDueMonth, Is.EqualTo(15));
+            Assert.That(restored.HasLoan, Is.True);
+            Assert.That(restored.LastIntelMonth, Is.EqualTo(9));
+            Assert.That(restored.CrisisArmyBonus, Is.EqualTo(10f));
+            Assert.That(restored.CrisisBonusUntilMonth, Is.EqualTo(13));
+            Assert.That(restored.ForecastEventId, Is.EqualTo("Drought"));
+            Assert.That(restored.ForecastEventMonth, Is.EqualTo(10));
+            Assert.That(restored.Journal.Count, Is.EqualTo(2));
+            Assert.That(restored.Journal[0].Text, Is.EqualTo("Армия"));
+            Assert.That(restored.Journal[0].Kind, Is.EqualTo(JournalKind.Army));
+            Assert.That(restored.Journal[0].Month, Is.EqualTo(9));
+        }
+
+        [Test]
+        public void NewState_HasNoSectionActivity()
+        {
+            var state = new GameState();
+
+            Assert.That(state.HasLoan, Is.False);
+            Assert.That(state.LastLawMonth, Is.EqualTo(GameState.Never));
+            Assert.That(state.LastArmyOrderMonth, Is.EqualTo(GameState.Never));
+            Assert.That(state.LastIntelMonth, Is.EqualTo(GameState.Never));
+            Assert.That(state.Journal, Is.Empty);
         }
 
         [Test]

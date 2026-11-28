@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Events;
+using PresidentSimulator.Intelligence;
+using PresidentSimulator.Laws;
+using PresidentSimulator.Military;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
@@ -16,19 +20,29 @@ namespace PresidentSimulator.Tests
         private readonly TurnResolver _resolver;
         private readonly IReadOnlyList<PromiseDefinition> _promises;
         private readonly Func<string, LeaderTemperament> _temperamentOf;
+        private readonly IReadOnlyList<LawDefinition> _laws;
 
-        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises, Func<string, LeaderTemperament> temperamentOf)
+        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises, Func<string, LeaderTemperament> temperamentOf, IReadOnlyList<LawDefinition> laws = null)
         {
             _config = config;
             _techs = techs;
             _events = events;
             _promises = promises;
             _temperamentOf = temperamentOf;
-            _resolver = new TurnResolver(config, techs, promises);
+            _laws = laws;
+            _resolver = new TurnResolver(config, techs, promises, laws);
             Diplomacy = new DiplomacyRules(config);
+            Army = new ArmyRules(config);
+            Loans = new LoanRules(config);
+            Intel = new IntelRules(config);
         }
 
         public DiplomacyRules Diplomacy { get; }
+        public ArmyRules Army { get; }
+        public LoanRules Loans { get; }
+        public IntelRules Intel { get; }
+        public IReadOnlyList<LawDefinition> Laws => _laws;
+        public IReadOnlyList<EventDefinition> Events => _events;
         public IReadOnlyList<TechDefinition> Techs => _techs;
         public BalanceConfig Config => _config;
 
@@ -51,7 +65,7 @@ namespace PresidentSimulator.Tests
 
                 var picked = EventRules.Pick(state, _events);
                 if (picked != null)
-                    EventRules.Apply(state, picked.Choices[chooseEvent(state, picked)], _config);
+                    EventRules.Resolve(state, picked, picked.Choices[chooseEvent(state, picked)], _config);
             }
 
             return state;

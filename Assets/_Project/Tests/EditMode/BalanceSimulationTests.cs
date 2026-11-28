@@ -5,6 +5,8 @@ using System.Text;
 using NUnit.Framework;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
+using PresidentSimulator.Laws;
+using PresidentSimulator.Military;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
@@ -19,12 +21,16 @@ namespace PresidentSimulator.Tests
         private const string DataRoot = "Assets/_Project/Data/";
         private const int Seeds = 20;
         private const int MostSeeds = 16;
+        private const int SpamLosses = 15;
+        private const int LawCount = 6;
+        private const double SafeReserveShare = 0.03d;
 
         private BalanceConfig _config;
         private MapDefinition _map;
         private TechDefinition[] _techs;
         private EventDefinition[] _events;
         private PromiseDefinition[] _promises;
+        private LawDefinition[] _laws;
 
         [OneTimeSetUp]
         public void LoadData()
@@ -34,6 +40,7 @@ namespace PresidentSimulator.Tests
             _techs = LoadAll<TechDefinition>("Technology").OrderBy(tech => tech.Cost).ThenBy(tech => tech.Id).ToArray();
             _events = LoadAll<EventDefinition>("Events").OrderBy(item => item.Id).ToArray();
             _promises = LoadAll<PromiseDefinition>("Promises").OrderBy(item => item.Id).ToArray();
+            _laws = LoadAll<LawDefinition>("Laws").OrderBy(item => item.Id).ToArray();
         }
 
         [Test]
@@ -90,6 +97,25 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void ActionSpam_WithoutPolicy_Loses()
+        {
+            var results = Run(ActionSpam);
+
+            Assert.That(_laws.Length, Is.EqualTo(LawCount));
+            Assert.That(results.Average(state => state.EnactedLawIds.Count), Is.GreaterThan(1d));
+            Assert.That(Seeds - Count(results, GameOutcome.Reelected), Is.GreaterThanOrEqualTo(SpamLosses));
+        }
+
+        [Test]
+        public void EngagedPlus_OnHard_IsNotGuaranteed()
+        {
+            var results = Run(EngagedPlus, Difficulty.Hard);
+
+            Assert.That(results.Average(state => state.EnactedLawIds.Count), Is.GreaterThan(1d));
+            Assert.That(Count(results, GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds - 1));
+        }
+
+        [Test]
         public void Passive_OnEasy_CanWin()
         {
             Assert.That(Count(Run(Passive, Difficulty.Easy), GameOutcome.Reelected), Is.GreaterThan(Seeds / 2));
@@ -111,7 +137,8 @@ namespace PresidentSimulator.Tests
             var strategies = new (string Name, Action<GameState, TermSimulator> Play)[]
             {
                 ("Passive", Passive), ("Engaged", Engaged), ("Populist", Populist), ("Austerity", Austerity),
-                ("PressureSpam", PressureSpam), ("LateSplurge", LateSplurge), ("GrowthOnly", GrowthOnly), ("NoDefense", NoDefense)
+                ("PressureSpam", PressureSpam), ("LateSplurge", LateSplurge), ("GrowthOnly", GrowthOnly), ("NoDefense", NoDefense),
+                ("ActionSpam", ActionSpam), ("EngagedPlus", EngagedPlus)
             };
             var text = new StringBuilder("BALANCE strategy | win lost bankrupt ousted | approval | treasury | gdp | months\n");
             foreach (var difficulty in new[] { Difficulty.Easy, Difficulty.Hard })
@@ -120,6 +147,11 @@ namespace PresidentSimulator.Tests
                 var passive = Run(Passive, difficulty);
                 text.AppendLine($"BALANCE {difficulty,-12} | engaged wins {Count(results, GameOutcome.Reelected)} approval {results.Average(s => s.Approval):0.0} | passive wins {Count(passive, GameOutcome.Reelected)} approval {passive.Average(s => s.Approval):0.0}");
             }
+
+            var plusHard = Run(EngagedPlus, Difficulty.Hard);
+            text.AppendLine($"BALANCE EngagedPlus Hard | wins {Count(plusHard, GameOutcome.Reelected)} of {Seeds} approval {plusHard.Average(s => s.Approval):0.0} laws {plusHard.Average(s => s.EnactedLawIds.Count):0.0}");
+            var spam = Run(ActionSpam);
+            text.AppendLine($"BALANCE ActionSpam Normal | losses {Seeds - Count(spam, GameOutcome.Reelected)} of {Seeds} approval {spam.Average(s => s.Approval):0.0} laws {spam.Average(s => s.EnactedLawIds.Count):0.0}");
 
             foreach (var country in _map.PlayableCountries())
             {
@@ -143,7 +175,7 @@ namespace PresidentSimulator.Tests
             for (var seed = 1; seed <= Seeds; seed++)
             {
                 var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty);
-                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament).Run(state, play, BestChoice));
+                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament, _laws).Run(state, play, BestChoice));
             }
 
             return results;
@@ -196,6 +228,53 @@ namespace PresidentSimulator.Tests
                 if (!relation.HasTrade && state.Treasury > state.Gdp * 0.04)
                     sim.Do(state, relation, DiplomaticAction.Aid);
             }
+        }
+
+        private static void ActionSpam(GameState state, TermSimulator sim)
+        {
+            foreach (var law in sim.Laws)
+            {
+                if (LawRules.TryEnact(state, law, sim.Config))
+                    break;
+            }
+
+            if (!sim.Army.TryOrder(state, ArmyOrder.Rearm))
+                sim.Army.TryOrder(state, ArmyOrder.Drills);
+
+            if (!sim.Intel.TryCounter(state) && !sim.Intel.TryForecast(state, sim.Events) && state.Relations.Count > 0)
+                sim.Intel.TryInfluence(state, state.Relations[state.Month % state.Relations.Count], string.Empty);
+
+            sim.Loans.TryTake(state);
+        }
+
+        private static void EngagedPlus(GameState state, TermSimulator sim)
+        {
+            Engaged(state, sim);
+
+            var reserve = state.Gdp * SafeReserveShare;
+            foreach (var law in sim.Laws)
+            {
+                var helps = law.GrowthBonus > 0f || law.ApprovalBonus > 0f || law.ResearchBonus > 0f;
+                if (helps && state.Treasury - LawRules.Cost(state, law) > reserve && LawRules.TryEnact(state, law, sim.Config))
+                    break;
+            }
+
+            if (state.Treasury < 0d)
+                sim.Loans.TryTake(state);
+
+            if (state.Treasury <= reserve)
+                return;
+
+            if (sim.Intel.TryForecast(state, sim.Events))
+                return;
+
+            var upcoming = EventRules.Find(sim.Events, state.ForecastEventId);
+            if (upcoming == null || !sim.Intel.HasForecast(state) || !upcoming.Choices.Any(choice => choice.NeedsArmy && !EventRules.Passes(state, choice)))
+                return;
+
+            if (!sim.Army.TryOrder(state, ArmyOrder.Rearm))
+                sim.Army.TryOrder(state, ArmyOrder.Drills);
+            sim.Intel.TryCounter(state);
         }
 
         private static void Populist(GameState state, TermSimulator sim)

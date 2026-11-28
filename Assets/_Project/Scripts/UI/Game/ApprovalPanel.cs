@@ -56,6 +56,7 @@ namespace PresidentSimulator.UI
             ApprovalFactorKind.Security => "Безопасность",
             ApprovalFactorKind.Fatigue => "Усталость избирателей",
             ApprovalFactorKind.Science => "Наука",
+            ApprovalFactorKind.Laws => "Законы",
             _ => string.Empty
         };
     }

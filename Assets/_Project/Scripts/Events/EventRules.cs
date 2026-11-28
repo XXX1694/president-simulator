@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
 using UnityEngine;
 
@@ -18,20 +19,42 @@ namespace PresidentSimulator.Events
 
         public static EventDefinition Pick(GameState state, IReadOnlyList<EventDefinition> deck)
         {
+            return PickAt(state, deck, state.Month, state.LastEventId);
+        }
+
+        public static int NextEventMonth(GameState state, BalanceConfig config)
+        {
+            var interval = config.EventIntervalMonths;
+            var next = (state.Month / interval + 1) * interval;
+            return next < config.TermLengthMonths ? next : GameState.Never;
+        }
+
+        public static EventDefinition Upcoming(GameState state, IReadOnlyList<EventDefinition> deck, BalanceConfig config)
+        {
+            var month = NextEventMonth(state, config);
+            if (state.IsOver || month == GameState.Never)
+                return null;
+
+            var previous = string.IsNullOrEmpty(state.PendingEventId) ? state.LastEventId : state.PendingEventId;
+            return PickAt(state, deck, month, previous);
+        }
+
+        private static EventDefinition PickAt(GameState state, IReadOnlyList<EventDefinition> deck, int month, string previousId)
+        {
             if (deck == null || deck.Count == 0)
                 return null;
 
             var eligible = new List<EventDefinition>();
             foreach (var item in deck)
             {
-                if (item != null && item.Id != state.LastEventId && IsEligible(state, item))
+                if (item != null && item.Id != previousId && IsEligibleAt(state, item, month))
                     eligible.Add(item);
             }
 
             if (eligible.Count == 0)
                 return null;
 
-            var random = new System.Random(unchecked(state.Seed * SeedMultiplier + state.Month));
+            var random = new System.Random(unchecked(state.Seed * SeedMultiplier + month));
             return eligible[random.Next(eligible.Count)];
         }
 
@@ -49,9 +72,11 @@ namespace PresidentSimulator.Events
             return null;
         }
 
-        public static bool IsEligible(GameState state, EventDefinition definition)
+        public static bool IsEligible(GameState state, EventDefinition definition) => IsEligibleAt(state, definition, state.Month);
+
+        private static bool IsEligibleAt(GameState state, EventDefinition definition, int month)
         {
-            if (state.Month < definition.MinMonth)
+            if (month < definition.MinMonth)
                 return false;
 
             foreach (var choice in definition.Choices)
@@ -63,13 +88,23 @@ namespace PresidentSimulator.Events
             return true;
         }
 
-        public static bool Passes(GameState state, EventChoice choice) => !choice.NeedsArmy || state.Army >= choice.RequiredArmy;
+        public static bool HasCrisisBonus(GameState state) => state.CrisisArmyBonus > 0f && state.Month <= state.CrisisBonusUntilMonth;
+
+        public static float CheckStrength(GameState state) => state.Army + (HasCrisisBonus(state) ? state.CrisisArmyBonus : 0f);
+
+        public static bool Passes(GameState state, EventChoice choice) => !choice.NeedsArmy || CheckStrength(state) >= choice.RequiredArmy;
 
         public static EventEffect Outcome(GameState state, EventChoice choice, BalanceConfig config)
         {
             var effect = Passes(state, choice) ? choice.Success : choice.Failure;
             var treasury = effect.TreasuryBillions * state.Gdp / config.ReferenceGdpBillions;
             return new EventEffect(treasury, effect.Approval, effect.Army, effect.GdpPercent, effect.Relation);
+        }
+
+        public static void Resolve(GameState state, EventDefinition definition, EventChoice choice, BalanceConfig config)
+        {
+            JournalRules.Add(state, JournalKind.Event, JournalTexts.Event(definition.Title, choice.Label));
+            Apply(state, choice, config);
         }
 
         public static void Apply(GameState state, EventChoice choice, BalanceConfig config)

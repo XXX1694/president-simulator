@@ -73,11 +73,69 @@ namespace PresidentSimulator.Simulation
         [Header("Events")]
         [SerializeField, Min(1)] private int _eventIntervalMonths = 2;
 
+        [Header("Laws")]
+        [SerializeField, Min(1)] private int _lawIntervalMonths = 6;
+
+        [Header("Army orders")]
+        [SerializeField, Range(0f, 0.1f)] private float _drillsCostShare = 0.002f;
+        [SerializeField, Min(0f)] private float _drillsArmyGain = 3f;
+        [SerializeField, Range(0f, 0.1f)] private float _rearmCostShare = 0.008f;
+        [SerializeField, Min(0f)] private float _rearmArmyGain = 10f;
+        [SerializeField, Min(1)] private int _rearmCooldownMonths = 6;
+        [SerializeField, Min(0f)] private float _downsizeArmyLoss = 8f;
+        [SerializeField, Range(0f, 0.1f)] private float _downsizeRefundShare = 0.004f;
+        [SerializeField, Min(0f)] private float _downsizeApprovalLoss = 2f;
+
+        [Header("State loan")]
+        [SerializeField, Range(0f, 0.5f)] private float _loanShare = 0.05f;
+        [SerializeField, Range(0f, 1f)] private float _loanPremium = 0.12f;
+        [SerializeField, Min(1)] private int _loanTermMonths = 12;
+
+        [Header("Intelligence")]
+        [SerializeField, Range(0f, 0.1f)] private float _forecastCostShare = 0.001f;
+        [SerializeField, Range(0f, 0.1f)] private float _counterIntelCostShare = 0.003f;
+        [SerializeField, Min(0f)] private float _counterIntelArmyBonus = 10f;
+        [SerializeField, Min(1)] private int _counterIntelMonths = 6;
+        [SerializeField, Range(0f, 0.1f)] private float _influenceCostShare = 0.004f;
+        [SerializeField, Min(0)] private int _influenceRelationGain = 8;
+        [SerializeField, Range(0f, 1f)] private float _influenceExposureChance = 0.25f;
+        [SerializeField, Min(0)] private int _exposureRelationLoss = 10;
+        [SerializeField, Min(0f)] private float _exposureApprovalLoss = 3f;
+
+        [Header("Alerts")]
+        [SerializeField, Min(0f)] private float _alertApprovalMargin = 10f;
+        [SerializeField, Min(1)] private int _alertMonthsLeft = 12;
+        [SerializeField, Range(-100, 0)] private int _alertHostileRelation = -30;
+
         [Header("Game over")]
         [SerializeField, Range(0f, 1f)] private float _bankruptcyDebtRatio = 0.6f;
         [SerializeField, Range(0f, 100f)] private float _oustedApproval = 20f;
         [SerializeField, Range(0f, 100f)] private float _reelectionApproval = 50f;
 
+        public int LawIntervalMonths => _lawIntervalMonths;
+        public float DrillsCostShare => _drillsCostShare;
+        public float DrillsArmyGain => _drillsArmyGain;
+        public float RearmCostShare => _rearmCostShare;
+        public float RearmArmyGain => _rearmArmyGain;
+        public int RearmCooldownMonths => _rearmCooldownMonths;
+        public float DownsizeArmyLoss => _downsizeArmyLoss;
+        public float DownsizeRefundShare => _downsizeRefundShare;
+        public float DownsizeApprovalLoss => _downsizeApprovalLoss;
+        public float LoanShare => _loanShare;
+        public float LoanPremium => _loanPremium;
+        public int LoanTermMonths => _loanTermMonths;
+        public float ForecastCostShare => _forecastCostShare;
+        public float CounterIntelCostShare => _counterIntelCostShare;
+        public float CounterIntelArmyBonus => _counterIntelArmyBonus;
+        public int CounterIntelMonths => _counterIntelMonths;
+        public float InfluenceCostShare => _influenceCostShare;
+        public int InfluenceRelationGain => _influenceRelationGain;
+        public float InfluenceExposureChance => _influenceExposureChance;
+        public int ExposureRelationLoss => _exposureRelationLoss;
+        public float ExposureApprovalLoss => _exposureApprovalLoss;
+        public float AlertApprovalMargin => _alertApprovalMargin;
+        public int AlertMonthsLeft => _alertMonthsLeft;
+        public int AlertHostileRelation => _alertHostileRelation;
         public float TradeGrowthBonus => _tradeGrowthBonus;
         public float SecurityArmyBonus => _securityArmyBonus;
         public int TradeRelationRequired => _tradeRelationRequired;

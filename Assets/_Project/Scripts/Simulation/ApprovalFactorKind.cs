@@ -10,6 +10,7 @@ namespace PresidentSimulator.Simulation
         Deficit,
         Security,
         Fatigue,
-        Science
+        Science,
+        Laws
     }
 }

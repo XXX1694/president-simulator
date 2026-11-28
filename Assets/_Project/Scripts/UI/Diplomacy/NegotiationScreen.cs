@@ -1,6 +1,7 @@
 using System;
 using PresidentSimulator.Audio;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
 using TMPro;
@@ -48,6 +49,7 @@ namespace PresidentSimulator.UI
         private LeaderTemperament _temperament;
         private TMP_Text _pressureLabel;
         private string _reaction;
+        private string _countryName;
 
         public event Action Changed;
 
@@ -80,6 +82,7 @@ namespace PresidentSimulator.UI
                 return;
 
             _temperament = country.Temperament;
+            _countryName = country.DisplayName;
             _reaction = null;
             _ours.Show(player);
             _ourFlag.sprite = player.Flag;
@@ -100,6 +103,7 @@ namespace PresidentSimulator.UI
             if (!Rules.TryDo(_state, _relation, action, _temperament))
                 return;
 
+            JournalRules.Add(_state, JournalKind.Diplomacy, JournalTexts.Diplomacy(_countryName, action));
             _reaction = Reaction(action);
             if (action is DiplomaticAction.Trade or DiplomaticAction.Security)
                 AudioDirector.Play(SoundId.Treaty);
