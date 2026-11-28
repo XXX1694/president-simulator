@@ -67,7 +67,9 @@ namespace PresidentSimulator.Alerts
 
         private static void AddEconomy(List<Alert> alerts, GameState state, BalanceConfig config)
         {
-            if (state.Inflation > config.ToleratedInflation)
+            if (state.Inflation > config.HighInflation)
+                alerts.Add(new Alert(AlertSeverity.Danger, $"Инфляция {Rate(state.Inflation)}%: выше {Share(config.HighInflation)}% тормозит рост", AlertKind.Inflation));
+            else if (state.Inflation > config.ToleratedInflation)
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Инфляция {Rate(state.Inflation)}%", AlertKind.Inflation));
             if (state.Unemployment > config.ToleratedUnemployment)
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Безработица {Rate(state.Unemployment)}%", AlertKind.Unemployment));

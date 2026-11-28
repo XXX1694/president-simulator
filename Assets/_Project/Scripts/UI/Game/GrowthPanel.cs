@@ -46,7 +46,7 @@ namespace PresidentSimulator.UI
 
             _labels.text = labels.ToString().TrimEnd();
             _values.text = values.ToString().TrimEnd();
-            _note.text = $"Ожидается {Format.SignedPercentage(total)} · в прошлом месяце {Format.SignedPercentage(state.LastAnnualGrowth)}";
+            _note.text = $"Ожидается {Format.SignedPercentage(total)} · был {Format.SignedPercentage(state.LastAnnualGrowth)}";
         }
 
         private void Toggle()

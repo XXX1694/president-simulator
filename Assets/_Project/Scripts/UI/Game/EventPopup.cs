@@ -52,7 +52,7 @@ namespace PresidentSimulator.UI
 
         private void Choose(int index)
         {
-            if (_current == null || index >= _current.Choices.Count)
+            if (_current == null || index >= _current.Choices.Count || !_window.AcceptsInput)
                 return;
 
             var choice = _current.Choices[index];

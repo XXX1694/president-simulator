@@ -126,6 +126,14 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void SnapshotThatWasNeverWritten_IsNotTakenForAFirstTurn()
+        {
+            var state = new GameState { Month = 0, Treasury = 30d, Gdp = 260d, BeforeTurn = new IndicatorSnapshot { Month = 0 } };
+
+            Assert.That(MonthChange.TryRead(state, out _), Is.False);
+        }
+
+        [Test]
         public void SaveThenLoad_KeepsTheValuesBeforeTheTurn()
         {
             Write(Legacy(9, Core + Sections));

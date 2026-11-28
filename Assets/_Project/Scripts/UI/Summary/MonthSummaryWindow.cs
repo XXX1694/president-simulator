@@ -10,9 +10,6 @@ namespace PresidentSimulator.UI
 {
     public sealed class MonthSummaryWindow : MonoBehaviour
     {
-        private const double MoneyEpsilon = 0.005d;
-        private const float PointEpsilon = 0.05f;
-
         [SerializeField] private ModalWindow _window;
         [SerializeField] private UiPalette _palette;
         [SerializeField] private TMP_Text _date;
@@ -20,23 +17,26 @@ namespace PresidentSimulator.UI
         [SerializeField] private SummaryCard _gdp;
         [SerializeField] private SummaryCard _approval;
         [SerializeField] private SummaryCard _army;
+        [SerializeField] private TMP_Text _approvalTitle;
         [SerializeField] private TMP_Text _goal;
+        [SerializeField] private TMP_Text _pace;
         [SerializeField] private SummaryRow[] _approvalRows = Array.Empty<SummaryRow>();
         [SerializeField] private TMP_Text _approvalMore;
         [SerializeField] private SummaryRow[] _budgetRows = Array.Empty<SummaryRow>();
         [SerializeField] private TMP_Text _budgetMore;
+        [SerializeField] private GameObject _details;
         [SerializeField] private GameObject _happened;
         [SerializeField] private SummaryRow[] _happenedRows = Array.Empty<SummaryRow>();
         [SerializeField] private TMP_Text _happenedMore;
         [SerializeField] private GameObject _attention;
         [SerializeField] private AttentionRow[] _attentionRows = Array.Empty<AttentionRow>();
+        [SerializeField] private Sprite _attentionSign;
+        [SerializeField] private Sprite _dangerSign;
         [SerializeField] private Button _continue;
         [SerializeField] private TMP_Text _continueLabel;
         [SerializeField] private Button _breakdown;
-        [SerializeField, Min(0f)] private float _keyGuardSeconds = 0.4f;
 
         private MonthSummary _summary;
-        private float _shownAt;
 
         public event Action Closed;
         public event Action BreakdownRequested;
@@ -58,21 +58,21 @@ namespace PresidentSimulator.UI
         public void Show(MonthSummary summary, string date)
         {
             _summary = summary;
-            _shownAt = Time.unscaledTime;
             _date.text = date;
             ShowCards(summary);
             ShowApproval(summary);
             ShowBudget(summary);
             ShowHappened(summary);
             ShowAttention(summary);
+            _details.SetActive(summary.Happened.Count > 0 || summary.Attention.Count > 0);
             _continueLabel.text = summary.HasEvent ? SummaryTexts.ToEvent : SummaryTexts.Continue;
-            _breakdown.gameObject.SetActive(!summary.HasEvent);
+            _breakdown.gameObject.SetActive(!LeadsToBreakdown(summary));
             _window.Show();
         }
 
         public void Dismiss()
         {
-            if (Time.unscaledTime - _shownAt >= _keyGuardSeconds)
+            if (_window.AcceptsInput)
                 Close();
         }
 
@@ -93,7 +93,7 @@ namespace PresidentSimulator.UI
 
         private void Choose(int index)
         {
-            if (_summary == null || _summary.HasEvent || index >= _summary.Attention.Count)
+            if (_summary == null || index >= _summary.Attention.Count || !_window.AcceptsInput)
                 return;
 
             var alert = _summary.Attention[index];
@@ -101,34 +101,50 @@ namespace PresidentSimulator.UI
             AlertChosen?.Invoke(alert);
         }
 
+        private static bool LeadsToBreakdown(MonthSummary summary)
+        {
+            foreach (var alert in summary.Attention)
+            {
+                if (SummaryTexts.Action(alert.Kind) == SummaryTexts.Breakdown)
+                    return true;
+            }
+
+            return false;
+        }
+
         private void ShowCards(MonthSummary summary)
         {
             var change = summary.Change;
-            ShowMoney(_treasury, summary.Treasury, change.Treasury);
-            ShowMoney(_gdp, summary.Gdp, change.Gdp);
-            ShowPoints(_approval, summary.Approval, change.Approval, "%");
-            ShowPoints(_army, summary.Army, change.Army, string.Empty);
+            ShowMoney(_treasury, summary.Treasury, change.Treasury, LevelColor(summary.TreasuryLevel));
+            ShowMoney(_gdp, summary.Gdp, change.Gdp, _palette.Text);
+            ShowPoints(_approval, summary.Approval, change.Approval, "%", LevelColor(summary.ApprovalLevel));
+            ShowPoints(_army, summary.Army, change.Army, string.Empty, LevelColor(summary.ArmyLevel));
         }
 
-        private static void ShowMoney(SummaryCard card, double value, double change)
+        private Color LevelColor(IndicatorLevel level) => level switch
         {
-            if (Math.Abs(change) < MoneyEpsilon)
-                card.ShowUnchanged(Format.Money(value));
-            else
-                card.Show(Format.Money(value), change, Format.Amount(change), Format.Money(value - change));
+            IndicatorLevel.Danger => _palette.Negative,
+            IndicatorLevel.Attention => _palette.Warning,
+            _ => _palette.Text
+        };
+
+        private static void ShowMoney(SummaryCard card, double value, double change, Color color)
+        {
+            card.Show(Format.Money(value), color, change, Format.Amount(change), Format.Money(value - change));
         }
 
-        private static void ShowPoints(SummaryCard card, float value, float change, string unit)
+        private static void ShowPoints(SummaryCard card, float value, float change, string unit, Color color)
         {
-            if (Mathf.Abs(change) < PointEpsilon)
-                card.ShowUnchanged(Format.Magnitude(value) + unit);
-            else
-                card.Show(Format.Magnitude(value) + unit, change, Format.Magnitude(change), Format.Magnitude(value - change) + unit);
+            card.Show(Format.Magnitude(value) + unit, color, change, Format.Magnitude(change), Format.Magnitude(value - change) + unit);
         }
 
         private void ShowApproval(MonthSummary summary)
         {
-            _goal.text = SummaryTexts.Goal(Format.Points(summary.ApprovalTarget));
+            var target = Format.Points(summary.ApprovalTarget);
+            var previous = Format.Points(summary.PreviousApprovalTarget);
+            _approvalTitle.text = SummaryTexts.ApprovalTitle(target);
+            _goal.text = previous == target ? string.Empty : SummaryTexts.PreviousTarget(previous);
+            _pace.text = SummaryTexts.Pace(Format.Percentage(summary.ApprovalPace));
             var reasons = summary.ApprovalReasons;
             var rest = 0f;
             for (var i = 0; i < Mathf.Max(reasons.Count, _approvalRows.Length); i++)
@@ -143,7 +159,7 @@ namespace PresidentSimulator.UI
 
             var hidden = reasons.Count - _approvalRows.Length;
             _approvalMore.gameObject.SetActive(reasons.Count == 0 || hidden > 0);
-            _approvalMore.text = reasons.Count == 0 ? SummaryTexts.NoReasons : SummaryTexts.More(hidden, Format.SignedPoints(rest));
+            _approvalMore.text = reasons.Count == 0 ? SummaryTexts.NoReasons : SummaryTexts.MoreReasons(hidden, Format.SignedPoints(rest));
         }
 
         private void ShowBudget(MonthSummary summary)
@@ -162,7 +178,7 @@ namespace PresidentSimulator.UI
 
             var hidden = lines.Count - _budgetRows.Length;
             _budgetMore.gameObject.SetActive(lines.Count == 0 || hidden > 0);
-            _budgetMore.text = lines.Count == 0 ? SummaryTexts.NoBudget : SummaryTexts.More(hidden, Format.SignedMoney(rest));
+            _budgetMore.text = lines.Count == 0 ? SummaryTexts.NoBudget : SummaryTexts.MoreLines(hidden, Format.SignedMoney(rest));
         }
 
         private void ShowHappened(MonthSummary summary)
@@ -189,11 +205,18 @@ namespace PresidentSimulator.UI
             for (var i = 0; i < _attentionRows.Length; i++)
             {
                 if (i < alerts.Count)
-                    _attentionRows[i].Show(alerts[i].Text, Tone(alerts[i].Severity), summary.HasEvent ? string.Empty : SummaryTexts.Action(alerts[i].Kind));
+                    _attentionRows[i].Show(alerts[i].Text, Tone(alerts[i].Severity), Sign(alerts[i].Severity), SummaryTexts.Action(alerts[i].Kind));
                 else
                     _attentionRows[i].Hide();
             }
         }
+
+        private Sprite Sign(AlertSeverity severity) => severity switch
+        {
+            AlertSeverity.Danger => _dangerSign,
+            AlertSeverity.Warning => _attentionSign,
+            _ => null
+        };
 
         private Color Tone(AlertSeverity severity) => severity switch
         {

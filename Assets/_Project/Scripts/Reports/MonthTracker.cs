@@ -7,38 +7,59 @@ namespace PresidentSimulator.Reports
 {
     public sealed class MonthTracker
     {
+        private readonly BalanceConfig _config;
         private IReadOnlyList<ApprovalFactor> _factors = new List<ApprovalFactor>();
         private IReadOnlyList<Alert> _alerts = new List<Alert>();
+        private float _target;
         private JournalEntry _lastEntry;
         private BudgetBreakdown _budget;
         private double _loanDue;
 
-        public void Start(GameState state, IReadOnlyList<ApprovalFactor> factors, IReadOnlyList<Alert> alerts)
+        public MonthTracker(BalanceConfig config) => _config = config;
+
+        public void Start(IReadOnlyList<ApprovalFactor> factors, float approvalTarget)
         {
             _factors = factors;
-            _alerts = alerts;
-            _lastEntry = Newest(state);
+            _target = approvalTarget;
         }
 
-        public void BeforeTurn(GameState state, BudgetBreakdown budget)
+        public void BeforeTurn(GameState state, BudgetBreakdown budget, IReadOnlyList<Alert> alerts)
         {
             _budget = budget;
+            _alerts = alerts;
             _loanDue = state.HasLoan ? state.LoanDue : 0d;
+            _lastEntry = state.Journal.Count > 0 ? state.Journal[0] : null;
         }
 
         public MonthSummary AfterTurn(GameState state, IReadOnlyList<ApprovalFactor> factors, IReadOnlyList<Alert> alerts, float approvalTarget)
         {
-            var repaid = state.HasLoan ? 0d : _loanDue;
-            var reasons = MonthSummaryRules.ApprovalReasons(_factors, factors);
-            var budget = MonthSummaryRules.BudgetLines(_budget, repaid);
+            MonthChange.TryRead(state, out var change);
+            var budget = MonthSummaryRules.BudgetLines(_budget, state.HasLoan ? 0d : _loanDue);
             var happened = MonthSummaryRules.NewEntries(state, _lastEntry);
             var attention = MonthSummaryRules.NewAlerts(_alerts, alerts);
-            MonthChange.TryRead(state, out var change);
-            var significant = MonthSummaryRules.IsSignificant(state, change, budget, happened, attention);
-            Start(state, factors, alerts);
-            return new MonthSummary(state.Month, state.Treasury, state.Gdp, state.Approval, state.Army, change, approvalTarget, reasons, budget, happened, attention, !string.IsNullOrEmpty(state.PendingEventId), significant);
+            var summary = new MonthSummary
+            {
+                Month = state.Month,
+                Treasury = state.Treasury,
+                Gdp = state.Gdp,
+                Approval = state.Approval,
+                Army = state.Army,
+                TreasuryLevel = IndicatorRules.Treasury(state, _config),
+                ApprovalLevel = IndicatorRules.Approval(state, _config),
+                ArmyLevel = IndicatorRules.Army(state, _config),
+                Change = change,
+                ApprovalTarget = approvalTarget,
+                PreviousApprovalTarget = _target,
+                ApprovalPace = _config.ApprovalInertia,
+                ApprovalReasons = MonthSummaryRules.ApprovalReasons(_factors, factors),
+                Budget = budget,
+                Happened = happened,
+                Attention = attention,
+                HasEvent = !string.IsNullOrEmpty(state.PendingEventId),
+                IsSignificant = MonthSummaryRules.IsSignificant(state, change, budget, happened, attention)
+            };
+            Start(factors, approvalTarget);
+            return summary;
         }
-
-        private static JournalEntry Newest(GameState state) => state.Journal.Count > 0 ? state.Journal[0] : null;
     }
 }

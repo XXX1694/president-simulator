@@ -16,9 +16,17 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _delta;
         [SerializeField] private TMP_Text _was;
 
-        public void Show(string value, double change, string magnitude, string was)
+        public void Show(string value, Color valueColor, double change, string magnitude, string was)
         {
             _value.text = value;
+            _value.color = valueColor;
+            if (value == was)
+            {
+                _chip.gameObject.SetActive(false);
+                _was.text = SummaryTexts.Unchanged;
+                return;
+            }
+
             _chip.gameObject.SetActive(true);
             var color = change > 0d ? _palette.Positive : _palette.Negative;
             _chip.color = new Color(color.r, color.g, color.b, ChipTint);
@@ -27,13 +35,6 @@ namespace PresidentSimulator.UI
             _delta.text = magnitude;
             _delta.color = color;
             _was.text = SummaryTexts.Was(was);
-        }
-
-        public void ShowUnchanged(string value)
-        {
-            _value.text = value;
-            _chip.gameObject.SetActive(false);
-            _was.text = SummaryTexts.Unchanged;
         }
     }
 }

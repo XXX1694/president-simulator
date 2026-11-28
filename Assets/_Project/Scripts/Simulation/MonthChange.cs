@@ -2,6 +2,8 @@ namespace PresidentSimulator.Simulation
 {
     public readonly struct MonthChange
     {
+        private const int FirstTurnMonth = 1;
+
         public MonthChange(double treasury, double gdp, float growth, float inflation, float unemployment, float approval, float army)
         {
             Treasury = treasury;
@@ -24,7 +26,7 @@ namespace PresidentSimulator.Simulation
         public static bool TryRead(GameState state, out MonthChange change)
         {
             var before = state.BeforeTurn;
-            if (before == null || before.Month != state.Month)
+            if (before == null || before.Month < FirstTurnMonth || before.Month != state.Month)
             {
                 change = default;
                 return false;

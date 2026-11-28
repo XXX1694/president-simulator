@@ -7,35 +7,23 @@ namespace PresidentSimulator.Reports
 {
     public sealed class MonthSummary
     {
-        public MonthSummary(int month, double treasury, double gdp, float approval, float army, MonthChange change, float approvalTarget, IReadOnlyList<ApprovalFactor> approvalReasons, IReadOnlyList<BudgetLine> budget, IReadOnlyList<JournalEntry> happened, IReadOnlyList<Alert> attention, bool hasEvent, bool isSignificant)
-        {
-            Month = month;
-            Treasury = treasury;
-            Gdp = gdp;
-            Approval = approval;
-            Army = army;
-            Change = change;
-            ApprovalTarget = approvalTarget;
-            ApprovalReasons = approvalReasons;
-            Budget = budget;
-            Happened = happened;
-            Attention = attention;
-            HasEvent = hasEvent;
-            IsSignificant = isSignificant;
-        }
-
-        public int Month { get; }
-        public double Treasury { get; }
-        public double Gdp { get; }
-        public float Approval { get; }
-        public float Army { get; }
-        public MonthChange Change { get; }
-        public float ApprovalTarget { get; }
-        public IReadOnlyList<ApprovalFactor> ApprovalReasons { get; }
-        public IReadOnlyList<BudgetLine> Budget { get; }
-        public IReadOnlyList<JournalEntry> Happened { get; }
-        public IReadOnlyList<Alert> Attention { get; }
-        public bool HasEvent { get; }
-        public bool IsSignificant { get; }
+        public int Month { get; set; }
+        public double Treasury { get; set; }
+        public double Gdp { get; set; }
+        public float Approval { get; set; }
+        public float Army { get; set; }
+        public IndicatorLevel TreasuryLevel { get; set; }
+        public IndicatorLevel ApprovalLevel { get; set; }
+        public IndicatorLevel ArmyLevel { get; set; }
+        public MonthChange Change { get; set; }
+        public float ApprovalTarget { get; set; }
+        public float PreviousApprovalTarget { get; set; }
+        public float ApprovalPace { get; set; }
+        public IReadOnlyList<ApprovalFactor> ApprovalReasons { get; set; }
+        public IReadOnlyList<BudgetLine> Budget { get; set; }
+        public IReadOnlyList<JournalEntry> Happened { get; set; }
+        public IReadOnlyList<Alert> Attention { get; set; }
+        public bool HasEvent { get; set; }
+        public bool IsSignificant { get; set; }
     }
 }

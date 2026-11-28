@@ -44,7 +44,7 @@ namespace PresidentSimulator.UI
 
         private void Choose(int index)
         {
-            if (index >= _offers.Count)
+            if (index >= _offers.Count || !_window.AcceptsInput)
                 return;
 
             var promise = _offers[index];

@@ -76,7 +76,8 @@ namespace PresidentSimulator.UI
         private InputAction _panAction;
         private InputAction _zoomAction;
         private int _modalClosedFrame = -1;
-        private readonly MonthTracker _tracker = new();
+        private MonthTracker _tracker;
+        private Action _afterEvent;
         private List<Alert> _alerts = new();
         private MonthSummary _lastSummary;
 
@@ -88,6 +89,7 @@ namespace PresidentSimulator.UI
         {
             _saves = SaveSystem.CreateDefault();
             _resolver = new TurnResolver(_balance, _content.Techs, _content.Promises, _content.Laws, _content.Groups);
+            _tracker = new MonthTracker(_balance);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
@@ -104,8 +106,9 @@ namespace PresidentSimulator.UI
             _negotiation.Closed += OnModalClosed;
             _eventPopup.Chosen += OnEventChosen;
             _summary.Closed += OnSummaryClosed;
-            _summary.BreakdownRequested += _approvalPanel.Show;
-            _summary.AlertChosen += OpenAlertTarget;
+            _summary.BreakdownRequested += () => AfterEvent(_approvalPanel.Show);
+            _summary.AlertChosen += alert => AfterEvent(() => OpenAlertTarget(alert));
+            _alertsPanel.Chosen += OnAlertChosen;
             _toast.ReportClicked += ReopenSummary;
             _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
@@ -161,7 +164,8 @@ namespace PresidentSimulator.UI
             if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId) || PromiseRules.NeedsChoice(_state, _content.Promises))
                 return;
 
-            _tracker.BeforeTurn(_state, _resolver.Budget(_state));
+            _state.Policy.Sanitize(_balance);
+            _tracker.BeforeTurn(_state, _resolver.Budget(_state), _alerts);
             var report = _resolver.Advance(_state);
             if (_state.IsOver)
             {
@@ -214,6 +218,23 @@ namespace PresidentSimulator.UI
         {
             OnModalClosed();
             ShowPendingEvent();
+        }
+
+        private void AfterEvent(Action action)
+        {
+            if (string.IsNullOrEmpty(_state.PendingEventId))
+                action();
+            else
+                _afterEvent = action;
+        }
+
+        private void OnAlertChosen(Alert alert)
+        {
+            if (IsModalOpen)
+                return;
+
+            _mapDock.CloseAll();
+            OpenAlertTarget(alert);
         }
 
         private void OpenAlertTarget(Alert alert)
@@ -283,8 +304,9 @@ namespace PresidentSimulator.UI
             _policy.Bind(_state.Policy);
             EventRules.ClearUnknownPending(_state, _content.Events);
             RefreshAll();
-            _tracker.Start(_state, _resolver.ApprovalBreakdown(_state), _alerts);
+            _tracker.Start(_resolver.ApprovalBreakdown(_state), _resolver.Forecast(_state).ApprovalTarget);
             _lastSummary = null;
+            _afterEvent = null;
             ClearSelection();
             ShowPendingEvent();
             if (PromiseRules.NeedsChoice(_state, _content.Promises))
@@ -327,6 +349,9 @@ namespace PresidentSimulator.UI
             Autosave();
             RefreshAll();
             OnModalClosed();
+            var next = _afterEvent;
+            _afterEvent = null;
+            next?.Invoke();
         }
 
         private string CountryName(string id)

@@ -16,8 +16,22 @@ namespace PresidentSimulator.UI
         [SerializeField] private Graphic _badgeFill;
         [SerializeField] private TMP_Text _badgeCount;
 
+        private IReadOnlyList<Alert> _shown = Array.Empty<Alert>();
+
+        public event Action<Alert> Chosen;
+
+        private void Awake()
+        {
+            for (var i = 0; i < _rows.Length; i++)
+            {
+                var index = i;
+                _rows[i].Clicked += () => Choose(index);
+            }
+        }
+
         public void Bind(IReadOnlyList<Alert> alerts)
         {
+            _shown = alerts;
             for (var i = 0; i < _rows.Length; i++)
             {
                 if (i < alerts.Count)
@@ -31,6 +45,12 @@ namespace PresidentSimulator.UI
             _badge.SetActive(any);
             _badgeFill.color = Tone(worst);
             _badgeCount.text = alerts.Count.ToString();
+        }
+
+        private void Choose(int index)
+        {
+            if (index < _shown.Count)
+                Chosen?.Invoke(_shown[index]);
         }
 
         private Color Tone(AlertSeverity severity) => severity switch

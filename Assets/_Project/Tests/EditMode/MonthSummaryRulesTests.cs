@@ -214,33 +214,67 @@ namespace PresidentSimulator.Tests
         [Test]
         public void Tracker_ExplainsARealTurn()
         {
-            var tracker = new MonthTracker();
-            tracker.Start(_state, _resolver.ApprovalBreakdown(_state), Alerts());
+            var tracker = new MonthTracker(_config);
+            tracker.Start(_resolver.ApprovalBreakdown(_state), _resolver.Forecast(_state).ApprovalTarget);
+            var target = _resolver.Forecast(_state).ApprovalTarget;
             _state.Policy.TaxRate += 0.05f;
             var treasury = _state.Treasury;
 
-            tracker.BeforeTurn(_state, _resolver.Budget(_state));
-            _resolver.Advance(_state);
-            var summary = tracker.AfterTurn(_state, _resolver.ApprovalBreakdown(_state), Alerts(), _resolver.Forecast(_state).ApprovalTarget);
+            var summary = Turn(tracker, _resolver);
 
             Assert.That(summary.Month, Is.EqualTo(1));
             Assert.That(summary.Treasury, Is.EqualTo(_state.Treasury));
             Assert.That(summary.Change.Treasury, Is.EqualTo(_state.Treasury - treasury).Within(1e-9d));
-            var budget = 0d;
-            foreach (var line in summary.Budget)
-                budget += line.Amount;
-            Assert.That(budget, Is.EqualTo(summary.Change.Treasury).Within(1e-6d));
+            Assert.That(Sum(summary.Budget), Is.EqualTo(summary.Change.Treasury).Within(1e-6d));
             Assert.That(new List<ApprovalFactor>(summary.ApprovalReasons).Exists(reason => reason.Kind == ApprovalFactorKind.Taxes && reason.Value < 0f), Is.True);
+            Assert.That(summary.PreviousApprovalTarget, Is.EqualTo(target));
+            Assert.That(summary.ApprovalPace, Is.EqualTo(_config.ApprovalInertia));
+        }
+
+        [Test]
+        public void ReasonsAddUpToTheChangeOfTheTarget()
+        {
+            var tracker = new MonthTracker(_config);
+            tracker.Start(_resolver.ApprovalBreakdown(_state), _resolver.Forecast(_state).ApprovalTarget);
+            _state.Policy.TaxRate += 0.03f;
+
+            var summary = Turn(tracker, _resolver);
+
+            var sum = 0f;
+            foreach (var reason in summary.ApprovalReasons)
+                sum += reason.Value;
+            Assert.That(summary.ApprovalTarget - summary.PreviousApprovalTarget, Is.Not.EqualTo(0f));
+            Assert.That(sum, Is.EqualTo(summary.ApprovalTarget - summary.PreviousApprovalTarget).Within(0.2f));
+        }
+
+        [Test]
+        public void BudgetLines_MatchTheTreasury_WithDebtInterest_Law_AndResources()
+        {
+            var law = TestLaws.Create("subsidy", budget: -0.01f);
+            var resolver = new TurnResolver(_config, null, null, new[] { law });
+            _state.EnactedLawIds.Add("subsidy");
+            _state.Treasury = -40d;
+            _state.ResourceShare = 0.02f;
+            _state.MarketIndex = 0.5f;
+            var tracker = new MonthTracker(_config);
+            tracker.Start(resolver.ApprovalBreakdown(_state), resolver.Forecast(_state).ApprovalTarget);
+
+            var summary = Turn(tracker, resolver);
+
+            var lines = new List<BudgetLine>(summary.Budget);
+            Assert.That(lines.Exists(line => line.Kind == BudgetLineKind.Interest && line.Amount < 0d), Is.True);
+            Assert.That(lines.Exists(line => line.Kind == BudgetLineKind.Laws && line.Amount < 0d), Is.True);
+            Assert.That(lines.Exists(line => line.Kind == BudgetLineKind.Resources), Is.True);
+            Assert.That(Sum(summary.Budget), Is.EqualTo(summary.Change.Treasury).Within(1e-6d));
+            Object.DestroyImmediate(law);
         }
 
         [Test]
         public void Tracker_KeepsTheChangeOfTheTurn_WhenTheStateMovesOn()
         {
-            var tracker = new MonthTracker();
-            tracker.Start(_state, _resolver.ApprovalBreakdown(_state), Alerts());
-            tracker.BeforeTurn(_state, _resolver.Budget(_state));
-            _resolver.Advance(_state);
-            var summary = tracker.AfterTurn(_state, _resolver.ApprovalBreakdown(_state), Alerts(), 50f);
+            var tracker = new MonthTracker(_config);
+            tracker.Start(_resolver.ApprovalBreakdown(_state), 50f);
+            var summary = Turn(tracker, _resolver);
             var change = summary.Change.Treasury;
 
             _state.Treasury -= 10d;
@@ -251,22 +285,76 @@ namespace PresidentSimulator.Tests
         [Test]
         public void Tracker_ReportsALoanRepaidThisTurn_AndOnlyOnce()
         {
-            var tracker = new MonthTracker();
+            var tracker = new MonthTracker(_config);
             _state.LoanDue = 5d;
             _state.LoanDueMonth = 1;
-            tracker.Start(_state, _resolver.ApprovalBreakdown(_state), Alerts());
+            tracker.Start(_resolver.ApprovalBreakdown(_state), 50f);
 
-            tracker.BeforeTurn(_state, _resolver.Budget(_state));
-            _resolver.Advance(_state);
-            var first = tracker.AfterTurn(_state, _resolver.ApprovalBreakdown(_state), Alerts(), 50f);
-            tracker.BeforeTurn(_state, _resolver.Budget(_state));
-            _resolver.Advance(_state);
-            var second = tracker.AfterTurn(_state, _resolver.ApprovalBreakdown(_state), Alerts(), 50f);
+            var first = Turn(tracker, _resolver);
+            var second = Turn(tracker, _resolver);
 
             Assert.That(new List<BudgetLine>(first.Budget).Exists(line => line.Kind == BudgetLineKind.LoanRepaid && line.Amount == -5d), Is.True);
+            Assert.That(new List<JournalEntry>(first.Happened).Exists(entry => entry.Text == JournalTexts.LoanRepaid), Is.True);
             Assert.That(first.IsSignificant, Is.True);
             Assert.That(new List<BudgetLine>(second.Budget).Exists(line => line.Kind == BudgetLineKind.LoanRepaid), Is.False);
             Assert.That(new List<JournalEntry>(second.Happened).Exists(entry => entry.Text == JournalTexts.LoanRepaid), Is.False);
+        }
+
+        [Test]
+        public void Tracker_LeavesOutWhatThePlayerDidBeforeTheTurn()
+        {
+            var tracker = new MonthTracker(_config);
+            tracker.Start(_resolver.ApprovalBreakdown(_state), 50f);
+            Turn(tracker, _resolver);
+            JournalRules.Add(_state, JournalKind.Event, "Паводок: Помочь регионам");
+            JournalRules.Add(_state, JournalKind.Law, "Принят закон");
+
+            var summary = Turn(tracker, _resolver);
+
+            Assert.That(summary.Happened, Is.Empty);
+        }
+
+        [Test]
+        public void Tracker_DoesNotRepeatAnAlertThePlayerCausedAndSaw()
+        {
+            var tracker = new MonthTracker(_config);
+            tracker.Start(_resolver.ApprovalBreakdown(_state), 50f);
+            _state.Treasury = -_state.Gdp * (_config.ToleratedDebt + 0.05f);
+
+            var summary = Turn(tracker, _resolver);
+
+            Assert.That(new List<Alert>(summary.Attention).Exists(alert => alert.Kind == AlertKind.Debt), Is.False);
+        }
+
+        [Test]
+        public void Tracker_ReportsAnAlertTheTurnBrought()
+        {
+            var tracker = new MonthTracker(_config);
+            tracker.Start(_resolver.ApprovalBreakdown(_state), 50f);
+            _state.Treasury = 0.01d;
+            _state.Policy.SpendingRate = _state.Policy.TaxRate + 0.2f;
+
+            var summary = Turn(tracker, _resolver);
+
+            Assert.That(_state.Treasury, Is.LessThan(0d));
+            Assert.That(new List<Alert>(summary.Attention).Exists(alert => alert.Kind == AlertKind.Debt), Is.True);
+            Assert.That(summary.IsSignificant, Is.True);
+        }
+
+        private MonthSummary Turn(MonthTracker tracker, TurnResolver resolver)
+        {
+            _state.Policy.Sanitize(_config);
+            tracker.BeforeTurn(_state, resolver.Budget(_state), Alerts());
+            resolver.Advance(_state);
+            return tracker.AfterTurn(_state, resolver.ApprovalBreakdown(_state), Alerts(), resolver.Forecast(_state).ApprovalTarget);
+        }
+
+        private static double Sum(IReadOnlyList<BudgetLine> lines)
+        {
+            var sum = 0d;
+            foreach (var line in lines)
+                sum += line.Amount;
+            return sum;
         }
 
         private bool Significant(MonthChange change)

@@ -115,6 +115,7 @@ namespace PresidentSimulator.Tests
         }
 
         [TestCase(-0.001d, false)]
+        [TestCase(0d, false)]
         [TestCase(0.001d, true)]
         public void TreasuryCell_TurnsRedTogetherWithTheBankruptcyAlert(double aboveDangerous, bool expected)
         {
@@ -122,6 +123,17 @@ namespace PresidentSimulator.Tests
 
             Assert.That(IndicatorRules.Treasury(_state, _config) == IndicatorLevel.Danger, Is.EqualTo(expected));
             Assert.That(HasAlert(AlertKind.Debt, AlertSeverity.Danger), Is.EqualTo(expected));
+        }
+
+        [TestCase(-0.001f, false)]
+        [TestCase(0f, false)]
+        [TestCase(0.001f, true)]
+        public void InflationCell_TurnsRedTogetherWithItsDangerAlert(float aboveHigh, bool expected)
+        {
+            _state.Inflation = _config.HighInflation + aboveHigh;
+
+            Assert.That(IndicatorRules.Inflation(_state, _config) == IndicatorLevel.Danger, Is.EqualTo(expected));
+            Assert.That(HasAlert(AlertKind.Inflation, AlertSeverity.Danger), Is.EqualTo(expected));
         }
 
         [TestCase(-0.01f, true)]

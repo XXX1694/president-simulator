@@ -9,6 +9,7 @@ namespace PresidentSimulator.UI
     public sealed class ModalWindow : MonoBehaviour
     {
         private const float HiddenScale = 0.95f;
+        private const float InputGuardSeconds = 0.4f;
 
         [SerializeField] private CanvasGroup _group;
         [SerializeField] private RectTransform _card;
@@ -16,10 +17,13 @@ namespace PresidentSimulator.UI
         [SerializeField, Min(0.01f)] private float _fadeSeconds = 0.18f;
 
         private int _animationId;
+        private float _shownAt;
 
         public event Action Closed;
 
         public bool IsOpen { get; private set; }
+
+        public bool AcceptsInput => IsOpen && Time.unscaledTime - _shownAt >= InputGuardSeconds;
 
         private void Awake()
         {
@@ -33,6 +37,7 @@ namespace PresidentSimulator.UI
                 return;
 
             IsOpen = true;
+            _shownAt = Time.unscaledTime;
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
             _ = Animate(true);

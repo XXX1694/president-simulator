@@ -25,6 +25,15 @@ namespace PresidentSimulator.UI
 
         public static string SignedShare(float fraction) => (fraction >= 0f ? "+" : "−") + System.Math.Abs(fraction * Percent).ToString("0.0", Culture) + " п. п.";
 
+        public static string Plural(int count, string one, string few, string many)
+        {
+            var tens = count % 100;
+            var units = count % 10;
+            if (tens is >= 11 and <= 14)
+                return many;
+            return units == 1 ? one : units is >= 2 and <= 4 ? few : many;
+        }
+
         public static string Amount(double billions) => System.Math.Abs(billions).ToString("0.00", Culture);
 
         public static string Magnitude(float value) => System.Math.Abs(value).ToString("0.0", Culture);

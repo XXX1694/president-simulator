@@ -47,7 +47,7 @@ namespace PresidentSimulator.UI
             _country.text = country.DisplayName;
 
             var approval = IndicatorRules.Approval(state, _balance);
-            _treasury.Show(Format.Money(state.Treasury), _palette.Text, IndicatorRules.Treasury(state, _balance), TopBarTexts.Treasury(_balance));
+            _treasury.Show(Format.Money(state.Treasury), _palette.Text, IndicatorRules.Treasury(state, _balance), TopBarTexts.Treasury(state, _balance));
             _gdp.Show(Format.Money(state.Gdp), _palette.Text, IndicatorLevel.Normal, TopBarTexts.Gdp());
             _growth.Show(Format.SignedPercentage(state.LastAnnualGrowth), _palette.Tone(state.LastAnnualGrowth, _palette.Text), IndicatorLevel.Normal, TopBarTexts.Growth());
             _inflation.Show(Format.Rate(state.Inflation), _palette.Text, IndicatorRules.Inflation(state, _balance), TopBarTexts.Inflation(_balance));
