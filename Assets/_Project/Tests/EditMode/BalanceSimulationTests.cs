@@ -27,8 +27,19 @@ namespace PresidentSimulator.Tests
         private const double SafeReserveShare = 0.03d;
         private const int HoardMonths = 34;
         private const int HolidayMonths = 12;
-        private const int WideGames = 100;
-        private const int StaticWinsOnHard = 42;
+        private const int BurstMonths = 3;
+
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] YearPlans =
+        {
+            (0.3f, 0.19f, 1f, 0f, 0.3f),
+            (0.27f, 0.13f, 1f, 0f, 0.3f),
+            (0.25f, 0.19f, 0f, 0.3f, 0.3f),
+            (0.14f, 0.2f, 0.3f, 1f, 0.6f)
+        };
+        private const int StaticWinsOnHard = 45;
+        private const int BurstWinsOnHard = 60;
+        private const int BurstGap = 10;
+        private const int MoodMonthsShare = 10;
         private const int MarketEdge = 10;
         private const int HolidayWinsOnHard = 45;
         private const int HolidayGap = 15;
@@ -123,13 +134,49 @@ namespace PresidentSimulator.Tests
             Assert.That(Count(RunWide(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
             Assert.That(Count(RunWide(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
             Assert.That(Count(RunWide(TechAndTrade, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
-            Assert.That(Count(RunWide(EngagedPlus, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected), Is.LessThan(WideGames / 2));
+            Assert.That(Count(RunWide(EngagedPlus, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+        }
+
+        [Test]
+        public void FourYearSchedule_IsNotReliableOnHard()
+        {
+            Assert.That(Count(RunWide(YearPlan, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+            Assert.That(Count(RunWide(YearPlan, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+        }
+
+        [Test]
+        public void ElectionEveSplurge_DoesNotBeatReactingOnHard()
+        {
+            var adaptive = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var burst = Count(RunWide(FinalBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var longBurst = Count(RunWide(LongBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+
+            Assert.That(burst, Is.LessThanOrEqualTo(BurstWinsOnHard));
+            Assert.That(longBurst, Is.LessThanOrEqualTo(BurstWinsOnHard));
+            Assert.That(adaptive, Is.GreaterThanOrEqualTo(Math.Max(burst, longBurst) + BurstGap));
+        }
+
+        [Test]
+        public void Groups_TakeSidesUnderOrdinaryPolicy()
+        {
+            var months = 0;
+            var moods = 0;
+            var games = RunWide((state, sim) =>
+            {
+                EngagedPlus(state, sim);
+                months++;
+                if (state.Groups.Any(group => group.Mood != GroupMood.Neutral))
+                    moods++;
+            }, Difficulty.Hard, null, SafePromise);
+
+            Assert.That(moods * MoodMonthsShare, Is.GreaterThanOrEqualTo(months));
+            Assert.That(games.Sum(GroupEvents), Is.GreaterThan(0));
         }
 
         [Test]
         public void TaxHolidayBeforeElection_IsNotReliableOnHard()
         {
-            var adaptive = Count(RunWide(Adaptive, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected);
+            var adaptive = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
             var shortHoliday = Count(RunWide(TaxHoliday, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
             var longHoliday = Count(RunWide(LongTaxHoliday, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
 
@@ -141,8 +188,8 @@ namespace PresidentSimulator.Tests
         [Test]
         public void WatchingTheMarket_PaysOffOnHard()
         {
-            var watching = Count(RunWide(Adaptive, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected);
-            var blind = Count(RunWide(AdaptiveBlind, Difficulty.Hard, WiseChoice, SafePromise), GameOutcome.Reelected);
+            var watching = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var blind = Count(RunWide(AdaptiveBlind, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
 
             Assert.That(watching, Is.GreaterThanOrEqualTo(blind + MarketEdge));
             Assert.That(watching, Is.GreaterThanOrEqualTo(AdaptiveWinsOnHard));
@@ -151,7 +198,7 @@ namespace PresidentSimulator.Tests
         [Test]
         public void Adaptive_OnNormal_WinsMostGames()
         {
-            Assert.That(Count(RunWide(Adaptive, Difficulty.Normal, WiseChoice, SafePromise), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(AdaptiveWinsOnNormal));
+            Assert.That(Count(RunWide(Adaptive, Difficulty.Normal, null, SafePromise), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(AdaptiveWinsOnNormal));
         }
 
         [Test]
@@ -235,23 +282,45 @@ namespace PresidentSimulator.Tests
                 text.AppendLine(line.ToString());
             }
 
-            foreach (var difficulty in new[] { Difficulty.Normal, Difficulty.Hard })
+            foreach (var difficulty in new[] { Difficulty.Easy, Difficulty.Normal, Difficulty.Hard })
             {
                 var rows = new (string Name, List<GameState> Games)[]
                 {
-                    ("Adaptive", RunWide(Adaptive, difficulty, WiseChoice, SafePromise)),
-                    ("AdaptiveBlind", RunWide(AdaptiveBlind, difficulty, WiseChoice, SafePromise)),
-                    ("EngagedPlusWise", RunWide(EngagedPlus, difficulty, WiseChoice, SafePromise)),
+                    ("Adaptive", RunWide(Adaptive, difficulty, null, SafePromise)),
+                    ("AdaptiveBlind", RunWide(AdaptiveBlind, difficulty, null, SafePromise)),
+                    ("AdaptiveBurst", RunWide(AdaptiveBurst, difficulty, null, SafePromise)),
+                    ("EngagedPlusSafe", RunWide(EngagedPlus, difficulty, null, SafePromise)),
                     ("EngagedPlus", RunWide(EngagedPlus, difficulty)),
                     ("Engaged", RunWide(Engaged, difficulty)),
                     ("TechAndTrade", RunWide(TechAndTrade, difficulty)),
                     ("HoardSplurge", RunWide(HoardThenSplurge, difficulty)),
+                    ("YearPlan", RunWide(YearPlan, difficulty)),
+                    ("YearPlanSafe", RunWide(YearPlan, difficulty, null, SafePromise)),
+                    ("FinalBurst", RunWide(FinalBurst, difficulty, null, SafePromise)),
+                    ("LongBurst", RunWide(LongBurst, difficulty, null, SafePromise)),
                     ("TaxHoliday12", RunWide(TaxHoliday, difficulty, null, SafePromise)),
                     ("TaxHoliday24", RunWide(LongTaxHoliday, difficulty, null, SafePromise)),
                     ("Passive", RunWide(Passive, difficulty))
                 };
                 foreach (var (name, games) in rows)
                     text.AppendLine($"BALANCE wide {difficulty} {name} | wins {Count(games, GameOutcome.Reelected)} of {games.Count} ousted {Count(games, GameOutcome.Ousted)} approval {games.Average(s => s.Approval):0.0} vote {games.Where(s => s.Month >= _config.TermLengthMonths).Select(s => s.ElectionResult).DefaultIfEmpty(0f).Average():0.0} promise {games.Average(s => s.PromiseEffect):0.0} treasury {games.Average(s => s.Treasury / s.Gdp) * 100:0}%");
+            }
+
+            foreach (var (name, play) in new (string, Action<GameState, TermSimulator>)[] { ("EngagedPlus", EngagedPlus), ("Adaptive", Adaptive), ("Populist", Populist), ("Austerity", Austerity) })
+            {
+                var months = 0;
+                var support = 0;
+                var discontent = 0;
+                var games = RunWide((state, sim) =>
+                {
+                    play(state, sim);
+                    months++;
+                    if (state.Groups.Any(group => group.Mood == GroupMood.Support))
+                        support++;
+                    if (state.Groups.Any(group => group.Mood == GroupMood.Discontent))
+                        discontent++;
+                }, Difficulty.Hard, null, SafePromise);
+                text.AppendLine($"BALANCE moods {name} Hard | months {months} support {support} discontent {discontent} group events {games.Sum(GroupEvents)} widest offset {games.Average(game => game.Groups.Max(group => Mathf.Abs(group.Offset))):0.0}");
             }
 
             var spam = Run(ActionSpam);
@@ -306,7 +375,12 @@ namespace PresidentSimulator.Tests
             return effect.Approval + treasury * 0.5 + effect.GdpPercent * 3 + effect.Relation * 0.1 + effect.Army * 0.2;
         }
 
-        private List<GameState> RunAdaptive(Difficulty difficulty) => Run(Adaptive, difficulty, null, WiseChoice, SafePromise);
+        private List<GameState> RunAdaptive(Difficulty difficulty) => Run(Adaptive, difficulty, null, null, SafePromise);
+
+        private int GroupEvents(GameState state)
+        {
+            return state.EventLog.Count(entry => EventRules.Find(_events, entry.EventId)?.Trigger is EventTrigger.GroupDiscontent or EventTrigger.GroupSupport);
+        }
 
         private List<GameState> RunWide(Action<GameState, TermSimulator> play, Difficulty difficulty, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null)
         {
@@ -325,38 +399,14 @@ namespace PresidentSimulator.Tests
             }).First();
         }
 
-        private int WiseChoice(GameState state, EventDefinition definition)
-        {
-            var best = 0;
-            for (var i = 1; i < definition.Choices.Count; i++)
-            {
-                if (WiseScore(state, definition.Choices[i]) > WiseScore(state, definition.Choices[best]))
-                    best = i;
-            }
-
-            return best;
-        }
-
-        private double WiseScore(GameState state, EventChoice choice)
-        {
-            var effect = EventRules.Outcome(state, choice, _config);
-            var group = SocietyRules.Find(state, choice.GroupId);
-            var upset = group != null && group.Mood == GroupMood.Discontent;
-            var hot = state.Inflation > _config.ToleratedInflation;
-            var idle = state.Unemployment > _config.ToleratedUnemployment;
-            return Score(state, choice)
-                + effect.GroupShift * (upset ? 0.4 : 0.05)
-                - effect.InflationPoints * (hot ? 1.5 : 0.3)
-                - effect.UnemploymentPoints * (idle ? 1.0 : 0.2)
-                - (choice.FollowUp != null ? 2.0 : 0.0);
-        }
-
         private static void Adaptive(GameState state, TermSimulator sim) => Govern(state, sim, true);
 
         private static void AdaptiveBlind(GameState state, TermSimulator sim) => Govern(state, sim, false);
 
         private static void Govern(GameState state, TermSimulator sim, bool watchMarket)
         {
+            EngagedPlus(state, sim);
+
             var config = sim.Config;
             var tax = 0.22f;
             var spending = 0.22f;
@@ -401,25 +451,6 @@ namespace PresidentSimulator.Tests
             state.Policy.EconomyWeight = economy;
             state.Policy.SocialWeight = social;
             state.Policy.DefenseWeight = defense;
-
-            var reserve = state.Gdp * SafeReserveShare;
-            if (string.IsNullOrEmpty(state.ActiveTechId))
-            {
-                var next = sim.Techs.FirstOrDefault(tech => TechRules.IsAvailable(state, tech));
-                if (next != null)
-                    TechRules.TrySelect(state, next, config);
-            }
-
-            SignTrade(state, sim);
-            foreach (var law in sim.Laws)
-            {
-                var helps = law.GrowthBonus > 0f || law.ApprovalBonus > 0f || law.ResearchBonus > 0f;
-                if (helps && state.Treasury - LawRules.Cost(state, law) > reserve && LawRules.TryEnact(state, law, config))
-                    break;
-            }
-
-            if (state.Treasury < 0d)
-                sim.Loans.TryTake(state);
         }
 
         private static void Passive(GameState state, TermSimulator sim)
@@ -560,6 +591,55 @@ namespace PresidentSimulator.Tests
         private static PromiseDefinition HardPromise(List<PromiseDefinition> offers)
         {
             return offers.OrderBy(offer => offer.Kind == PromiseKind.Army ? 0 : 1).ThenBy(offer => offer.Bonus).First();
+        }
+
+        private static void YearPlan(GameState state, TermSimulator sim)
+        {
+            var plan = YearPlans[Math.Min(state.Month / 12, YearPlans.Length - 1)];
+            state.Policy.TaxRate = plan.Tax;
+            state.Policy.SpendingRate = plan.Spending;
+            state.Policy.EconomyWeight = plan.Economy;
+            state.Policy.SocialWeight = plan.Social;
+            state.Policy.DefenseWeight = plan.Defense;
+            ResearchEconomyFirst(state, sim);
+            SignTrade(state, sim);
+            var reserve = state.Gdp * SafeReserveShare;
+            foreach (var law in sim.Laws)
+            {
+                var helps = law.GrowthBonus > 0f || law.ApprovalBonus > 0f || law.ResearchBonus > 0f;
+                if (helps && state.Treasury - LawRules.Cost(state, law) > reserve && LawRules.TryEnact(state, law, sim.Config))
+                    break;
+            }
+        }
+
+        private static void FinalBurst(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Burst(state, sim, BurstMonths);
+        }
+
+        private static void LongBurst(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Burst(state, sim, BurstMonths * 2);
+        }
+
+        private static void AdaptiveBurst(GameState state, TermSimulator sim)
+        {
+            Adaptive(state, sim);
+            Burst(state, sim, BurstMonths);
+        }
+
+        private static void Burst(GameState state, TermSimulator sim, int months)
+        {
+            if (state.Month < sim.Config.TermLengthMonths - months)
+                return;
+
+            state.Policy.TaxRate = sim.Config.MinTaxRate;
+            state.Policy.SpendingRate = sim.Config.MaxSpendingRate;
+            state.Policy.EconomyWeight = 0f;
+            state.Policy.SocialWeight = 1f;
+            state.Policy.DefenseWeight = 0f;
         }
 
         private static void TaxHoliday(GameState state, TermSimulator sim) => Holiday(state, sim, HolidayMonths);

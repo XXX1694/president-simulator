@@ -54,7 +54,7 @@ MonoBehaviour:
   _minUnemployment: 0.02
   _maxUnemployment: 0.3
   _groupInertia: 0.2
-  _groupMoodMargin: 8
+  _groupMoodMargin: 5
   _groupStakeMargin: 1.5
   _maxGroupOffset: 40
   _baseApproval: 38
@@ -75,8 +75,8 @@ MonoBehaviour:
   _toleratedReserve: 0.12
   _reserveApprovalPenaltyPerPoint: 0.5
   _deficitApprovalPenaltyPerPoint: 0.25
-  _easyApprovalBonus: 4.5
-  _hardApprovalPenalty: 5
+  _easyApprovalBonus: 4
+  _hardApprovalPenalty: 7
   _easyPressureMultiplier: 0.5
   _hardPressureMultiplier: 1.5
   _armyPerDefensePoint: 8
@@ -122,7 +122,7 @@ MonoBehaviour:
   _alertHostileRelation: -30
   _marketMinPeriodMonths: 30
   _marketMaxPeriodMonths: 42
-  _marketGrowthSwing: 0.015
+  _marketGrowthSwing: 0.02
   _marketPhaseThreshold: 0.33
   _slumpStimulusBoost: 3
   _boomInflationBoost: 2
@@ -130,6 +130,7 @@ MonoBehaviour:
   _triggeredEventShare: 0.7
   _triggeredEventCooldownMonths: 10
   _electionMemoryWeight: 0.6
+  _electionRecentMonths: 12
   _deficitStimulus: 0.1
   _stimulusCap: 0.015
   _surplusDrag: 0.15

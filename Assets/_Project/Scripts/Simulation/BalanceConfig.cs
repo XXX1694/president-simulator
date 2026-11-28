@@ -58,7 +58,7 @@ namespace PresidentSimulator.Simulation
 
         [Header("Society")]
         [SerializeField, Range(0f, 1f)] private float _groupInertia = 0.2f;
-        [SerializeField, Range(0f, 50f)] private float _groupMoodMargin = 8f;
+        [SerializeField, Range(0f, 50f)] private float _groupMoodMargin = 5f;
         [SerializeField, Range(0f, 20f)] private float _groupStakeMargin = 1.5f;
         [SerializeField, Range(0f, 100f)] private float _maxGroupOffset = 40f;
 
@@ -83,8 +83,8 @@ namespace PresidentSimulator.Simulation
         [SerializeField] private float _deficitApprovalPenaltyPerPoint = 0.25f;
 
         [Header("Difficulty")]
-        [SerializeField] private float _easyApprovalBonus = 4.5f;
-        [SerializeField] private float _hardApprovalPenalty = 5f;
+        [SerializeField] private float _easyApprovalBonus = 4f;
+        [SerializeField] private float _hardApprovalPenalty = 7f;
         [SerializeField] private float _easyPressureMultiplier = 0.5f;
         [SerializeField] private float _hardPressureMultiplier = 1.5f;
 
@@ -150,7 +150,7 @@ namespace PresidentSimulator.Simulation
         [Header("World market")]
         [SerializeField, Min(6)] private int _marketMinPeriodMonths = 30;
         [SerializeField, Min(6)] private int _marketMaxPeriodMonths = 42;
-        [SerializeField, Range(0f, 0.1f)] private float _marketGrowthSwing = 0.015f;
+        [SerializeField, Range(0f, 0.1f)] private float _marketGrowthSwing = 0.02f;
         [SerializeField, Range(0f, 1f)] private float _marketPhaseThreshold = 0.33f;
         [SerializeField, Min(0f)] private float _slumpStimulusBoost = 3f;
         [SerializeField, Min(0f)] private float _boomInflationBoost = 2f;
@@ -164,6 +164,7 @@ namespace PresidentSimulator.Simulation
 
         [Header("Election")]
         [SerializeField, Range(0f, 1f)] private float _electionMemoryWeight = 0.6f;
+        [SerializeField, Min(1)] private int _electionRecentMonths = 12;
 
         [Header("Demand")]
         [SerializeField, Min(0f)] private float _deficitStimulus = 0.1f;
@@ -265,6 +266,7 @@ namespace PresidentSimulator.Simulation
         public float GrowthApprovalPerPoint => _growthApprovalPerPoint;
         public float GrowthSoftCap => _growthSoftCap;
         public float ElectionMemoryWeight => _electionMemoryWeight;
+        public int ElectionRecentMonths => _electionRecentMonths;
         public int MarketMinPeriodMonths => _marketMinPeriodMonths;
         public int MarketMaxPeriodMonths => _marketMaxPeriodMonths;
         public float MarketGrowthSwing => _marketGrowthSwing;

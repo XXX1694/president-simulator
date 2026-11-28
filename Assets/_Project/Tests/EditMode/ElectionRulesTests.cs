@@ -29,14 +29,28 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void Score_BlendsCurrentApprovalWithTermAverage()
+        public void Score_BlendsLastYearWithWholeTerm()
         {
-            var state = new GameState { Approval = 70f };
-            state.History.Add(new MonthRecord { Approval = 30f });
-            state.History.Add(new MonthRecord { Approval = 50f });
+            var state = new GameState { Approval = 90f };
+            for (var month = 1; month <= 24; month++)
+                state.History.Add(new MonthRecord { Month = month, Approval = month <= 12 ? 30f : 60f });
 
-            var expected = Mathf.Lerp(70f, 40f, _config.ElectionMemoryWeight);
+            var expected = Mathf.Lerp(60f, 45f, _config.ElectionMemoryWeight);
             Assert.That(ElectionRules.Score(state, _config), Is.EqualTo(expected).Within(1e-4f));
+        }
+
+        [Test]
+        public void LastMonthsBurst_BarelyMovesTheScore()
+        {
+            var steady = new GameState();
+            var burst = new GameState();
+            for (var month = 1; month <= 48; month++)
+            {
+                steady.History.Add(new MonthRecord { Month = month, Approval = 45f });
+                burst.History.Add(new MonthRecord { Month = month, Approval = month > 45 ? 60f : 45f });
+            }
+
+            Assert.That(ElectionRules.Score(burst, _config) - ElectionRules.Score(steady, _config), Is.LessThan(3f));
         }
 
         [Test]
