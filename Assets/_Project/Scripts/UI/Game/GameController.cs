@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Alerts;
 using PresidentSimulator.Audio;
 using PresidentSimulator.Core;
 using PresidentSimulator.Diplomacy;
@@ -51,6 +52,13 @@ namespace PresidentSimulator.UI
         [SerializeField] private DiplomacyOverview _diplomacy;
         [SerializeField] private SeasonWidget _season;
         [SerializeField] private LeaderCard _leaderCard;
+        [SerializeField] private EconomyPanel _economy;
+        [SerializeField] private ArmyPanel _army;
+        [SerializeField] private LawsPanel _lawsPanel;
+        [SerializeField] private IntelPanel _intel;
+        [SerializeField] private JournalPanel _journal;
+        [SerializeField] private AlertsPanel _alerts;
+        [SerializeField] private HudDock _mapDock;
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
@@ -91,6 +99,10 @@ namespace PresidentSimulator.UI
             _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
             _techScreen.Changed += OnDiplomacyChanged;
+            _economy.Changed += OnDiplomacyChanged;
+            _army.Changed += OnDiplomacyChanged;
+            _lawsPanel.Changed += OnDiplomacyChanged;
+            _intel.Changed += OnDiplomacyChanged;
             _techScreen.Closed += OnModalClosed;
             _pause.SaveRequested += SaveManually;
             _pause.SettingsRequested += _settings.Show;
@@ -152,6 +164,7 @@ namespace PresidentSimulator.UI
                 _state.PendingEventId = EventRules.Pick(_state, _events)?.Id;
 
             Autosave();
+            _mapDock.CloseAll();
             RefreshAll();
             AudioDirector.Play(string.IsNullOrEmpty(report.CompletedTech) ? SoundId.MonthEnd : SoundId.Research);
             _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
@@ -275,7 +288,14 @@ namespace PresidentSimulator.UI
         {
             _policy.ShowForecast(_resolver.Forecast(_state), _state);
             _approvalPanel.Bind(_resolver, _state);
-            _promiseTracker.Bind(_state, PromiseRules.Find(_promises, _state.PromiseId));
+            var promise = PromiseRules.Find(_promises, _state.PromiseId);
+            _promiseTracker.Bind(_state, promise);
+            _economy.Bind(_state, _resolver);
+            _army.Bind(_state, _resolver);
+            _lawsPanel.Bind(_state, _laws);
+            _intel.Bind(_state, _map, _events);
+            _journal.Bind(_state);
+            _alerts.Bind(AlertRules.Evaluate(_state, _balance, _techs, promise, CountryName));
             ShowResearch();
             _globe.ShowRelations(RelationOf);
         }
