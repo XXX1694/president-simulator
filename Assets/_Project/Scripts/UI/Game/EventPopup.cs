@@ -32,7 +32,7 @@ namespace PresidentSimulator.UI
             }
         }
 
-        public void Show(EventDefinition definition, GameState state, BalanceConfig config, Func<string, string> countryName)
+        public void Show(EventDefinition definition, GameState state, BalanceConfig config, Func<string, string> countryName, Func<string, string> groupName)
         {
             _current = definition;
             _title.text = definition.Title;
@@ -44,7 +44,7 @@ namespace PresidentSimulator.UI
                 var available = i < definition.Choices.Count;
                 _choices[i].gameObject.SetActive(available);
                 if (available)
-                    _labels[i].text = Describe(definition.Choices[i], state, config, countryName);
+                    _labels[i].text = Describe(definition.Choices[i], state, config, countryName, groupName);
             }
 
             _window.Show();
@@ -61,7 +61,7 @@ namespace PresidentSimulator.UI
             Chosen?.Invoke(choice);
         }
 
-        private static string Describe(EventChoice choice, GameState state, BalanceConfig config, Func<string, string> countryName)
+        private static string Describe(EventChoice choice, GameState state, BalanceConfig config, Func<string, string> countryName, Func<string, string> groupName)
         {
             var effect = EventRules.Outcome(state, choice, config);
             var effects = new List<string>();
@@ -77,6 +77,14 @@ namespace PresidentSimulator.UI
                 effects.Add("ВВП " + Format.SignedPoints(effect.GdpPercent) + "%");
             if (effect.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
                 effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(effect.Relation));
+            if (effect.GroupShift != 0f && !string.IsNullOrEmpty(choice.GroupId))
+                effects.Add(groupName(choice.GroupId) + " " + Format.SignedInt(Mathf.RoundToInt(effect.GroupShift)));
+            if (effect.InflationPoints != 0f)
+                effects.Add("инфляция " + Format.SignedPoints(effect.InflationPoints) + "%");
+            if (effect.UnemploymentPoints != 0f)
+                effects.Add("безработица " + Format.SignedPoints(effect.UnemploymentPoints) + "%");
+            if (choice.FollowUp != null)
+                effects.Add($"отклик через {choice.FollowUpMonths} мес.");
 
             return $"{choice.Label}\n<size=80%><alpha=#CC>{string.Join(", ", effects)}";
         }

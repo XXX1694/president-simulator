@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Events;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Society;
@@ -12,6 +13,7 @@ namespace PresidentSimulator.Save
         public const int OldestSupportedVersion = 6;
         private const int SectionsVersion = 7;
         private const int SocietyVersion = 8;
+        private const int WorldVersion = 9;
 
         public static bool TryUpgrade(SaveFile file, int currentVersion)
         {
@@ -22,6 +24,8 @@ namespace PresidentSimulator.Save
                 AddSections(file.State);
             if (file.Version < SocietyVersion)
                 AddSociety(file.State);
+            if (file.Version < WorldVersion)
+                AddWorld(file.State);
 
             Repair(file.State);
             file.Version = currentVersion;
@@ -38,6 +42,8 @@ namespace PresidentSimulator.Save
             state.EnactedLawIds ??= new List<string>();
             state.Groups ??= new List<GroupState>();
             state.History ??= new List<MonthRecord>();
+            state.Scheduled ??= new List<ScheduledEvent>();
+            state.EventLog ??= new List<ScheduledEvent>();
         }
 
         private static void AddSections(GameState state)
@@ -54,6 +60,14 @@ namespace PresidentSimulator.Save
             state.CrisisBonusUntilMonth = GameState.Never;
             state.ForecastEventId = string.Empty;
             state.ForecastEventMonth = GameState.Never;
+        }
+
+        private static void AddWorld(GameState state)
+        {
+            state.MarketIndex = 0f;
+            state.ResourceShare = 0f;
+            state.Scheduled = new List<ScheduledEvent>();
+            state.EventLog = new List<ScheduledEvent>();
         }
 
         private static void AddSociety(GameState state)

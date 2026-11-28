@@ -16,5 +16,5 @@ MonoBehaviour:
   _title: 'Подписать 3 договора'
   _kind: 2
   _target: 3
-  _bonus: 6
-  _penalty: 5
+  _bonus: 3
+  _penalty: 6

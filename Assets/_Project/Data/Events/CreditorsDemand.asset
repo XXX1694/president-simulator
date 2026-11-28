@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4c3d0a6e5f4b9da0f1e2d3c4b5a654, type: 3}
+  m_Name: CreditorsDemand
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Events.EventDefinition
+  _id: CreditorsDemand
+  _title: "\u041a\u0440\u0435\u0434\u0438\u0442\u043e\u0440\u044b \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u0439"
+  _text: "\u0414\u043e\u043b\u0433 \u0442\u0440\u0435\u0432\u043e\u0436\u0438\u0442 \u0431\u0430\u043d\u043a\u0438."
+  _art: {fileID: 21300000, guid: ff6f9610ae57d473d930cdea8ee9529b, type: 3}
+  _minMonth: 0
+  _choices:
+  - _label: "\u041f\u0440\u043e\u0434\u0430\u0442\u044c \u0433\u043e\u0441\u0434\u043e\u043b\u044e"
+    _treasuryBillions: 6
+    _approval: -2
+    _army: 0
+    _gdpPercent: -0.4
+    _relationCountryId: 
+    _relation: 0
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u041f\u043e\u0434\u043d\u044f\u0442\u044c \u0441\u0431\u043e\u0440\u044b"
+    _treasuryBillions: 3
+    _approval: -2
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: Business
+    _groupShift: -6
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u041e\u0442\u043a\u0430\u0437\u0430\u0442\u044c"
+    _treasuryBillions: 0
+    _approval: 1
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 11400000, guid: e665eb256d2c510a9e632fda149537ef, type: 2}
+    _followUpMonths: 3
+  _trigger: 5
+  _triggerGroupId: 
+  _triggerThreshold: 0.25
+  _followUpOnly: 0

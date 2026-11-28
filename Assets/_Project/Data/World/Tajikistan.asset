@@ -40,6 +40,7 @@ MonoBehaviour:
   _startArmy: 32
   _startInflation: 0.05
   _startUnemployment: 0.08
+  _resourceShare: 0.005
   _mapColor: {r: 0.4784, g: 0.3608, b: 0.5412, a: 1}
   _labelSize: 0.11
   _labelPosition: {x: 73, y: 38.2}

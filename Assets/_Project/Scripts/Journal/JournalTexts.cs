@@ -1,4 +1,5 @@
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Intelligence;
 using PresidentSimulator.Military;
 using PresidentSimulator.Society;
@@ -30,6 +31,15 @@ namespace PresidentSimulator.Journal
         }
 
         public static string Mood(string group, GroupMood mood) => $"{group}: {Name(mood)}";
+
+        public static string Market(MarketPhase phase) => $"Мировой рынок: {Name(phase)}";
+
+        public static string Name(MarketPhase phase) => phase switch
+        {
+            MarketPhase.Boom => "подъём",
+            MarketPhase.Slump => "спад",
+            _ => "ровно"
+        };
 
         public static string Name(GroupMood mood) => mood switch
         {

@@ -24,10 +24,54 @@ MonoBehaviour:
     _gdpPercent: 0
     _relationCountryId: 
     _relation: 0
-  - _label: "\u0420\u0430\u0437\u0434\u0430\u0442\u044C \u0432\u044B\u043F\u043B\u0430\u0442\u044B"
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u044b\u043f\u043b\u0430\u0442\u044b"
     _treasuryBillions: 1
     _approval: 5
     _army: 0
     _gdpPercent: 0
     _relationCountryId: 
     _relation: 0
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0.8
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u0412\u043b\u043e\u0436\u0438\u0442\u044c \u0432 \u0437\u0430\u0432\u043e\u0434\u044b"
+    _treasuryBillions: 1
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0.6
+    _relationCountryId: 
+    _relation: 0
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  _trigger: 6
+  _triggerGroupId: 
+  _triggerThreshold: 0.6
+  _followUpOnly: 0

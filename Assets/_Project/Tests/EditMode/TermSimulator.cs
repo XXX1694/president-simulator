@@ -52,19 +52,19 @@ namespace PresidentSimulator.Tests
             return Diplomacy.TryDo(state, relation, action, _temperamentOf(relation.CountryId));
         }
 
-        public GameState Run(GameState state, Action<GameState, TermSimulator> eachMonth, Func<GameState, EventDefinition, int> chooseEvent)
+        public GameState Run(GameState state, Action<GameState, TermSimulator> eachMonth, Func<GameState, EventDefinition, int> chooseEvent, Func<List<PromiseDefinition>, PromiseDefinition> choosePromise = null)
         {
             if (PromiseRules.NeedsChoice(state, _promises))
-                state.PromiseId = PromiseRules.Offer(state, _promises)[0].Id;
+            {
+                var offers = PromiseRules.Offer(state, _promises);
+                state.PromiseId = (choosePromise != null ? choosePromise(offers) : offers[0]).Id;
+            }
 
             while (!state.IsOver)
             {
                 eachMonth(state, this);
                 _resolver.Advance(state);
-                if (!EventRules.IsEventMonth(state, _config))
-                    continue;
-
-                var picked = EventRules.Pick(state, _events);
+                var picked = EventRules.Due(state, _events, _config);
                 state.PendingEventId = picked != null ? picked.Id : string.Empty;
                 if (picked != null)
                     EventRules.Resolve(state, picked, picked.Choices[chooseEvent(state, picked)], _config);

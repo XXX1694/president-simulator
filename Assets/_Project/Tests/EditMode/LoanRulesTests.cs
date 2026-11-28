@@ -76,10 +76,11 @@ namespace PresidentSimulator.Tests
             for (var i = 0; i < _config.LoanTermMonths; i++)
                 _resolver.Advance(_state);
 
-            Assert.That(_state.Journal.Count, Is.EqualTo(2));
-            Assert.That(_state.Journal[0].Text, Is.EqualTo(JournalTexts.LoanRepaid));
-            Assert.That(_state.Journal[1].Text, Is.EqualTo(JournalTexts.LoanTaken));
-            Assert.That(_state.Journal[0].Kind, Is.EqualTo(JournalKind.Economy));
+            var loan = _state.Journal.FindAll(entry => entry.Text == JournalTexts.LoanRepaid || entry.Text == JournalTexts.LoanTaken);
+            Assert.That(loan.Count, Is.EqualTo(2));
+            Assert.That(loan[0].Text, Is.EqualTo(JournalTexts.LoanRepaid));
+            Assert.That(loan[1].Text, Is.EqualTo(JournalTexts.LoanTaken));
+            Assert.That(loan[0].Kind, Is.EqualTo(JournalKind.Economy));
         }
 
         [Test]

@@ -48,7 +48,7 @@ namespace PresidentSimulator.UI
 
         private void OnNodeClicked(TechDefinition tech)
         {
-            if (_state == null || !TechRules.TrySelect(_state, tech))
+            if (_state == null || !TechRules.TrySelect(_state, tech, _balance))
                 return;
 
             Refresh();
@@ -60,7 +60,7 @@ namespace PresidentSimulator.UI
             _economyRate.text = Rate(TechBranch.Economy);
             _armyRate.text = Rate(TechBranch.Army);
             foreach (var node in _nodes)
-                node.Bind(_state);
+                node.Bind(_state, _balance);
         }
 
         private string Rate(TechBranch branch)

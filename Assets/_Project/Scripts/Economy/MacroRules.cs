@@ -21,7 +21,7 @@ namespace PresidentSimulator.Economy
             var policy = state.Policy;
             var gap = policy.SpendingRate - policy.TaxRate - lawBudgetShare;
             var target = config.BaseInflation
-                + config.DeficitInflation * Mathf.Max(0f, gap)
+                + config.DeficitInflation * (1f + config.BoomInflationBoost * MarketRules.Boom(state)) * Mathf.Max(0f, gap)
                 - config.SurplusDisinflation * Mathf.Max(0f, -gap)
                 + config.OverheatInflation * Mathf.Max(0f, annualGrowth - config.PotentialGrowth)
                 + (state.HasLoan ? config.LoanInflation : 0f);
@@ -60,8 +60,9 @@ namespace PresidentSimulator.Economy
         public static float DemandGrowth(GameState state, BalanceConfig config, float lawBudgetShare)
         {
             var gap = state.Policy.SpendingRate - state.Policy.TaxRate - lawBudgetShare;
+            var slack = 1f + config.SlumpStimulusBoost * MarketRules.Slump(state);
             return gap >= 0f
-                ? Mathf.Min(config.DeficitStimulus * gap, config.StimulusCap)
+                ? Mathf.Min(config.DeficitStimulus * gap, config.StimulusCap) * slack
                 : config.SurplusDrag * gap;
         }
 

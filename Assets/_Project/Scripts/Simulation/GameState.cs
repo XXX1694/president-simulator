@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Events;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
@@ -51,6 +52,10 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public float Unemployment { get; set; }
         [field: SerializeField] public List<GroupState> Groups { get; set; } = new();
         [field: SerializeField] public List<MonthRecord> History { get; set; } = new();
+        [field: SerializeField] public float MarketIndex { get; set; }
+        [field: SerializeField] public float ResourceShare { get; set; }
+        [field: SerializeField] public List<ScheduledEvent> Scheduled { get; set; } = new();
+        [field: SerializeField] public List<ScheduledEvent> EventLog { get; set; } = new();
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
         public bool HasLoan => LoanDueMonth != Never;

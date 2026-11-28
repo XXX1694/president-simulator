@@ -16,5 +16,5 @@ MonoBehaviour:
   _title: 'Поднять ВВП на 25%'
   _kind: 0
   _target: 0.25
-  _bonus: 6
-  _penalty: 5
+  _bonus: 3
+  _penalty: 6

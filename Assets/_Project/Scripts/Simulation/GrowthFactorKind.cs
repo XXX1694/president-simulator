@@ -11,6 +11,7 @@ namespace PresidentSimulator.Simulation
         Laws,
         Inflation,
         Society,
-        Demand
+        Demand,
+        Market
     }
 }

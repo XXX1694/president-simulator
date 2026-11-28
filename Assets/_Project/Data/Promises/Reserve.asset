@@ -16,5 +16,5 @@ MonoBehaviour:
   _title: 'Накопить казну в 20% ВВП'
   _kind: 3
   _target: 0.2
-  _bonus: 6
-  _penalty: 5
+  _bonus: 9
+  _penalty: 3

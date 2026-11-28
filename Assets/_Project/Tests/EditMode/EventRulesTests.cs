@@ -70,7 +70,7 @@ namespace PresidentSimulator.Tests
         [Test]
         public void Pick_EmptyDeck_ReturnsNull()
         {
-            Assert.That(EventRules.Pick(new GameState(), new EventDefinition[0]), Is.Null);
+            Assert.That(EventRules.Pick(new GameState(), new EventDefinition[0], _config), Is.Null);
         }
     }
 }

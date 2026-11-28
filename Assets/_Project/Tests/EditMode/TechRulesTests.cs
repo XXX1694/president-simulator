@@ -33,14 +33,36 @@ namespace PresidentSimulator.Tests
         [Test]
         public void TrySelect_LockedTech_IsRefused()
         {
-            Assert.That(TechRules.TrySelect(_state, _second), Is.False);
-            Assert.That(TechRules.TrySelect(_state, _first), Is.True);
+            Assert.That(TechRules.TrySelect(_state, _second, _config), Is.False);
+            Assert.That(TechRules.TrySelect(_state, _first, _config), Is.True);
+        }
+
+        [Test]
+        public void TrySelect_ChargesTheTreasuryOnce()
+        {
+            var state = new GameState { Gdp = 200d, Treasury = 5d };
+            var cost = TechRules.Cost(state, _first, _config);
+
+            Assert.That(cost, Is.EqualTo(200d * _config.ResearchCostPerPoint * _first.Cost).Within(1e-9));
+            Assert.That(TechRules.TrySelect(state, _first, _config), Is.True);
+            Assert.That(state.Treasury, Is.EqualTo(5d - cost).Within(1e-9));
+            Assert.That(TechRules.Cost(state, _first, _config), Is.EqualTo(0d));
+        }
+
+        [Test]
+        public void TrySelect_WithoutMoney_IsRefused()
+        {
+            var state = new GameState { Gdp = 200d, Treasury = 0d };
+
+            Assert.That(TechRules.CanSelect(state, _first, _config), Is.False);
+            Assert.That(TechRules.TrySelect(state, _first, _config), Is.False);
+            Assert.That(state.TechProgress, Is.Empty);
         }
 
         [Test]
         public void Advance_AccumulatesAndCompletes()
         {
-            TechRules.TrySelect(_state, _first);
+            TechRules.TrySelect(_state, _first, _config);
             var perMonth = TechRules.MonthlyPoints(_state.Policy, TechBranch.Economy, _config);
             var months = Mathf.CeilToInt(_first.Cost / perMonth);
 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _title: 'Довести армию до 65'
   _kind: 4
   _target: 65
-  _bonus: 6
-  _penalty: 5
+  _bonus: 9
+  _penalty: 3

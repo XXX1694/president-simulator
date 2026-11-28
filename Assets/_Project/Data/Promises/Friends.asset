@@ -16,5 +16,5 @@ MonoBehaviour:
   _title: 'Подружиться с двумя соседями'
   _kind: 5
   _target: 2
-  _bonus: 6
+  _bonus: 5
   _penalty: 5

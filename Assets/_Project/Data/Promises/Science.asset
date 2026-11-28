@@ -16,5 +16,5 @@ MonoBehaviour:
   _title: 'Изучить 6 технологий'
   _kind: 1
   _target: 6
-  _bonus: 6
-  _penalty: 5
+  _bonus: 3
+  _penalty: 6

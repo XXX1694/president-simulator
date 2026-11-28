@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Economy;
+using PresidentSimulator.Events;
 using PresidentSimulator.Society;
 using PresidentSimulator.World;
 
@@ -43,8 +44,12 @@ namespace PresidentSimulator.Simulation
         public static void Prepare(GameState state, CountryDefinition country, BalanceConfig config, IReadOnlyList<SocialGroupDefinition> groups)
         {
             MacroRules.EnsureStarted(state, config, country);
+            MarketRules.Refresh(state, config);
+            state.ResourceShare = country != null ? country.ResourceShare : 0f;
             SocietyRules.EnsureGroups(state, groups);
             state.History ??= new List<MonthRecord>();
+            state.Scheduled ??= new List<ScheduledEvent>();
+            state.EventLog ??= new List<ScheduledEvent>();
         }
 
         private static bool IsNeighbor(CountryDefinition country, CountryDefinition other)

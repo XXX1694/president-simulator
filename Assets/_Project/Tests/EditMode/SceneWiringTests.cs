@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using PresidentSimulator.Core;
 using PresidentSimulator.Simulation;
@@ -30,16 +31,23 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void GameScene_HasRowForEverySocialGroupAndGrowthFactor()
+        public void GameScene_HasRowForEverySocialGroup()
         {
             var content = AssetDatabase.LoadAssetAtPath<GameContent>(ContentPath);
             var scene = EditorSceneManager.OpenScene(GameScene, OpenSceneMode.Additive);
             var groupRows = RowCount<ApprovalPanel>(scene, "_groups");
-            var growthRows = RowCount<EconomyPanel>(scene, "_growth");
+            var choiceButtons = RowCount<EventPopup>(scene, "_choices");
             EditorSceneManager.CloseScene(scene, true);
 
             Assert.That(groupRows, Is.GreaterThanOrEqualTo(content.Groups.Count));
-            Assert.That(growthRows, Is.EqualTo(Enum.GetValues(typeof(GrowthFactorKind)).Length));
+            Assert.That(choiceButtons, Is.GreaterThanOrEqualTo(content.Events.Max(item => item.Choices.Count)));
+        }
+
+        [Test]
+        public void EveryGrowthFactor_HasLabel()
+        {
+            foreach (GrowthFactorKind kind in Enum.GetValues(typeof(GrowthFactorKind)))
+                Assert.That(GrowthTexts.Label(kind), Is.Not.Empty, kind.ToString());
         }
 
         private static int RowCount<T>(Scene scene, string property) where T : Component

@@ -87,6 +87,13 @@ namespace PresidentSimulator.Society
             return (group.Lean(levers) - mean) * scale;
         }
 
+        public static void Shift(GameState state, string groupId, float delta, BalanceConfig config)
+        {
+            var entry = Find(state, groupId);
+            if (entry != null)
+                entry.Offset = Mathf.Clamp(entry.Offset + delta, -config.MaxGroupOffset, config.MaxGroupOffset);
+        }
+
         public static void Advance(GameState state, IReadOnlyList<SocialGroupDefinition> groups, BalanceConfig config, float annualGrowth)
         {
             if (groups == null || state.Groups == null)

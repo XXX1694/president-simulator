@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4c3d0a6e5f4b9da0f1e2d3c4b5a654, type: 3}
+  m_Name: PensionRally
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Events.EventDefinition
+  _id: PensionRally
+  _title: "\u041c\u0438\u0442\u0438\u043d\u0433 \u043f\u0435\u043d\u0441\u0438\u043e\u043d\u0435\u0440\u043e\u0432"
+  _text: "\u0421\u0442\u0430\u0440\u0438\u043a\u0438 \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u043f\u0440\u0438\u0431\u0430\u0432\u043a\u0438."
+  _art: {fileID: 21300000, guid: 7c02f1182803b4466b08ff7ba0ff9f66, type: 3}
+  _minMonth: 0
+  _choices:
+  - _label: "\u0420\u0430\u0437\u043e\u0432\u0430\u044f \u0432\u044b\u043f\u043b\u0430\u0442\u0430"
+    _treasuryBillions: -2.5
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: Pensioners
+    _groupShift: 10
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u0418\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u044f"
+    _treasuryBillions: -1
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: Pensioners
+    _groupShift: 6
+    _inflationPoints: 0.5
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u041d\u0435 \u0443\u0441\u0442\u0443\u043f\u0430\u0442\u044c"
+    _treasuryBillions: 0
+    _approval: -4
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: Pensioners
+    _groupShift: -4
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  _trigger: 1
+  _triggerGroupId: Pensioners
+  _triggerThreshold: 0
+  _followUpOnly: 0

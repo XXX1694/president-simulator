@@ -23,11 +23,13 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _goal;
         [SerializeField] private GroupRow[] _groups = Array.Empty<GroupRow>();
 
+        public event Action Opened;
+
         public bool IsOpen => _panel.activeSelf;
 
         private void Awake()
         {
-            _toggle.onClick.AddListener(() => _panel.SetActive(!_panel.activeSelf));
+            _toggle.onClick.AddListener(Toggle);
             _panel.SetActive(false);
         }
 
@@ -50,6 +52,14 @@ namespace PresidentSimulator.UI
             _values.text = values.ToString().TrimEnd();
             _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · Выборы {Format.Points(ElectionRules.Score(state, _balance))}% из {Format.Points(_balance.ReelectionApproval)}%";
             ShowGroups(state, groups);
+        }
+
+        private void Toggle()
+        {
+            var open = !_panel.activeSelf;
+            _panel.SetActive(open);
+            if (open)
+                Opened?.Invoke();
         }
 
         private void ShowGroups(GameState state, IReadOnlyList<SocialGroupDefinition> groups)

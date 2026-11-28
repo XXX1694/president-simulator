@@ -82,6 +82,18 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void VersionEight_Loads_WithEmptyEventSchedule()
+        {
+            Write(Legacy(8, Core + Sections + ",\"<Inflation>k__BackingField\":0.07,\"<Unemployment>k__BackingField\":0.05"));
+
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+            Assert.That(state.Inflation, Is.EqualTo(0.07f));
+            Assert.That(state.Scheduled, Is.Empty);
+            Assert.That(state.EventLog, Is.Empty);
+            Assert.That(state.MarketIndex, Is.EqualTo(0f));
+        }
+
+        [Test]
         public void VersionFive_IsRejected()
         {
             Write(Legacy(5, Core));

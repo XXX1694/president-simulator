@@ -26,11 +26,26 @@ namespace PresidentSimulator.Technology
             return entry?.Points ?? 0f;
         }
 
-        public static bool TrySelect(GameState state, TechDefinition tech)
+        public static bool IsStarted(GameState state, TechDefinition tech) => state.TechProgress.Exists(item => item.TechId == tech.Id);
+
+        public static double Cost(GameState state, TechDefinition tech, BalanceConfig config)
         {
-            if (state.IsOver || !IsAvailable(state, tech))
+            return IsStarted(state, tech) ? 0d : state.Gdp * config.ResearchCostPerPoint * tech.Cost;
+        }
+
+        public static bool CanSelect(GameState state, TechDefinition tech, BalanceConfig config)
+        {
+            return !state.IsOver && IsAvailable(state, tech) && !IsActive(state, tech) && state.Treasury >= Cost(state, tech, config);
+        }
+
+        public static bool TrySelect(GameState state, TechDefinition tech, BalanceConfig config)
+        {
+            if (!CanSelect(state, tech, config))
                 return false;
 
+            state.Treasury -= Cost(state, tech, config);
+            if (!IsStarted(state, tech))
+                state.TechProgress.Add(new TechProgress { TechId = tech.Id });
             state.ActiveTechId = tech.Id;
             return true;
         }

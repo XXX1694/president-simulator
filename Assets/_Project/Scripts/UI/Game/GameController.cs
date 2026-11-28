@@ -38,6 +38,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private NegotiationScreen _negotiation;
         [SerializeField] private EventPopup _eventPopup;
         [SerializeField] private ApprovalPanel _approvalPanel;
+        [SerializeField] private GrowthPanel _growthPanel;
         [SerializeField] private PromisePopup _promisePopup;
         [SerializeField] private PromiseTracker _promiseTracker;
         [SerializeField] private TechScreen _techScreen;
@@ -98,6 +99,8 @@ namespace PresidentSimulator.UI
             _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
             _techScreen.Changed += OnDiplomacyChanged;
+            _approvalPanel.Opened += _growthPanel.Hide;
+            _growthPanel.Opened += _approvalPanel.Hide;
             _economy.Changed += OnDiplomacyChanged;
             _army.Changed += OnDiplomacyChanged;
             _lawsPanel.Changed += OnDiplomacyChanged;
@@ -155,12 +158,12 @@ namespace PresidentSimulator.UI
                 _toast.Hide();
                 AudioDirector.Play(_state.Outcome == GameOutcome.Reelected ? SoundId.Victory : SoundId.Defeat);
                 _approvalPanel.Hide();
+                _growthPanel.Hide();
                 _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1), RegisterRecord(), PromiseRules.Find(_content.Promises, _state.PromiseId));
                 return;
             }
 
-            if (EventRules.IsEventMonth(_state, _balance))
-                _state.PendingEventId = EventRules.Pick(_state, _content.Events)?.Id;
+            _state.PendingEventId = EventRules.Due(_state, _content.Events, _balance)?.Id ?? string.Empty;
 
             var saved = TryAutosave();
             _mapDock.CloseAll();
@@ -244,7 +247,7 @@ namespace PresidentSimulator.UI
                 return;
 
             AudioDirector.Play(SoundId.Event);
-            _eventPopup.Show(pending, _state, _balance, CountryName);
+            _eventPopup.Show(pending, _state, _balance, CountryName, GroupName);
         }
 
         private void OnEventChosen(EventChoice choice)
@@ -259,6 +262,17 @@ namespace PresidentSimulator.UI
         {
             var country = _map.FindCountry(id);
             return country != null ? country.DisplayName : id;
+        }
+
+        private string GroupName(string id)
+        {
+            foreach (var group in _content.Groups)
+            {
+                if (group != null && group.Id == id)
+                    return group.Title;
+            }
+
+            return id;
         }
 
         private void OpenTalks()
@@ -295,6 +309,7 @@ namespace PresidentSimulator.UI
         {
             _policy.ShowForecast(_resolver.Forecast(_state), _state);
             _approvalPanel.Bind(_resolver, _state, _content.Groups);
+            _growthPanel.Bind(_resolver, _state);
             var promise = PromiseRules.Find(_content.Promises, _state.PromiseId);
             _promiseTracker.Bind(_state, promise);
             _economy.Bind(_state, _resolver);
@@ -417,9 +432,10 @@ namespace PresidentSimulator.UI
                 return;
             }
 
-            if (_approvalPanel.IsOpen)
+            if (_approvalPanel.IsOpen || _growthPanel.IsOpen)
             {
                 _approvalPanel.Hide();
+                _growthPanel.Hide();
                 return;
             }
 

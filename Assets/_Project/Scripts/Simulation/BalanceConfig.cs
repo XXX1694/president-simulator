@@ -142,6 +142,21 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(1)] private int _alertMonthsLeft = 12;
         [SerializeField, Range(-100, 0)] private int _alertHostileRelation = -30;
 
+        [Header("World market")]
+        [SerializeField, Min(6)] private int _marketMinPeriodMonths = 30;
+        [SerializeField, Min(6)] private int _marketMaxPeriodMonths = 42;
+        [SerializeField, Range(0f, 0.1f)] private float _marketGrowthSwing = 0.015f;
+        [SerializeField, Range(0f, 1f)] private float _marketPhaseThreshold = 0.33f;
+        [SerializeField, Min(0f)] private float _slumpStimulusBoost = 3f;
+        [SerializeField, Min(0f)] private float _boomInflationBoost = 2f;
+
+        [Header("Research cost")]
+        [SerializeField, Range(0f, 0.01f)] private float _researchCostPerPoint = 0.00025f;
+
+        [Header("Triggered events")]
+        [SerializeField, Range(0f, 1f)] private float _triggeredEventShare = 0.7f;
+        [SerializeField, Min(0)] private int _triggeredEventCooldownMonths = 10;
+
         [Header("Election")]
         [SerializeField, Range(0f, 1f)] private float _electionMemoryWeight = 0.35f;
 
@@ -240,6 +255,15 @@ namespace PresidentSimulator.Simulation
         public float GrowthApprovalPerPoint => _growthApprovalPerPoint;
         public float GrowthSoftCap => _growthSoftCap;
         public float ElectionMemoryWeight => _electionMemoryWeight;
+        public int MarketMinPeriodMonths => _marketMinPeriodMonths;
+        public int MarketMaxPeriodMonths => _marketMaxPeriodMonths;
+        public float MarketGrowthSwing => _marketGrowthSwing;
+        public float MarketPhaseThreshold => _marketPhaseThreshold;
+        public float SlumpStimulusBoost => _slumpStimulusBoost;
+        public float BoomInflationBoost => _boomInflationBoost;
+        public float ResearchCostPerPoint => _researchCostPerPoint;
+        public float TriggeredEventShare => _triggeredEventShare;
+        public int TriggeredEventCooldownMonths => _triggeredEventCooldownMonths;
         public float DeficitStimulus => _deficitStimulus;
         public float StimulusCap => _stimulusCap;
         public float SurplusDrag => _surplusDrag;

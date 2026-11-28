@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4c3d0a6e5f4b9da0f1e2d3c4b5a654, type: 3}
+  m_Name: RatingDowngrade
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Events.EventDefinition
+  _id: RatingDowngrade
+  _title: "\u0420\u0435\u0439\u0442\u0438\u043d\u0433 \u043f\u043e\u043d\u0438\u0436\u0435\u043d"
+  _text: "\u0417\u0430\u043d\u0438\u043c\u0430\u0442\u044c \u0441\u0442\u0430\u043b\u043e \u0434\u043e\u0440\u043e\u0436\u0435."
+  _art: {fileID: 21300000, guid: ff6f9610ae57d473d930cdea8ee9529b, type: 3}
+  _minMonth: 0
+  _choices:
+  - _label: "\u0417\u0430\u0442\u044f\u043d\u0443\u0442\u044c \u043f\u043e\u044f\u0441\u0430"
+    _treasuryBillions: 0
+    _approval: -3
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  - _label: "\u0417\u0430\u043d\u044f\u0442\u044c \u0434\u043e\u0440\u043e\u0436\u0435"
+    _treasuryBillions: -4
+    _approval: 0
+    _army: 0
+    _gdpPercent: 0
+    _relationCountryId: 
+    _relation: 0
+    _groupId: 
+    _groupShift: 0
+    _inflationPoints: 0
+    _unemploymentPoints: 0
+    _requiredArmy: 0
+    _failTreasuryBillions: 0
+    _failApproval: 0
+    _failArmy: 0
+    _failRelation: 0
+    _followUp: {fileID: 0}
+    _followUpMonths: 3
+  _trigger: 0
+  _triggerGroupId: 
+  _triggerThreshold: 0
+  _followUpOnly: 1

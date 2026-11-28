@@ -38,6 +38,7 @@ namespace PresidentSimulator.World
         [SerializeField, Range(0f, 100f)] private float _startArmy;
         [SerializeField, Range(0f, 0.5f)] private float _startInflation = 0.05f;
         [SerializeField, Range(0f, 0.5f)] private float _startUnemployment = 0.06f;
+        [SerializeField, Range(0f, 0.2f)] private float _resourceShare = 0.01f;
 
         [Header("Map")]
         [SerializeField] private Color _mapColor = Color.gray;
@@ -68,6 +69,7 @@ namespace PresidentSimulator.World
         public float StartArmy => _startArmy;
         public float StartInflation => _startInflation;
         public float StartUnemployment => _startUnemployment;
+        public float ResourceShare => _resourceShare;
         public Color MapColor => _mapColor;
         public Vector2 LabelPosition => _labelPosition;
         public Vector2 CapitalPosition => _capitalPosition;

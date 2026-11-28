@@ -115,6 +115,15 @@ MonoBehaviour:
   _alertApprovalMargin: 10
   _alertMonthsLeft: 12
   _alertHostileRelation: -30
+  _marketMinPeriodMonths: 30
+  _marketMaxPeriodMonths: 42
+  _marketGrowthSwing: 0.015
+  _marketPhaseThreshold: 0.33
+  _slumpStimulusBoost: 3
+  _boomInflationBoost: 2
+  _researchCostPerPoint: 0.00025
+  _triggeredEventShare: 0.7
+  _triggeredEventCooldownMonths: 10
   _electionMemoryWeight: 0.35
   _deficitStimulus: 0.1
   _stimulusCap: 0.015

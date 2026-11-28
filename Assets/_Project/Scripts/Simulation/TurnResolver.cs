@@ -74,6 +74,7 @@ namespace PresidentSimulator.Simulation
             MacroRules.Advance(state, _config, growth, lawBudget);
             var completed = TechRules.Advance(state, _techs, _config, research);
             state.Month++;
+            ReportMarket(state);
             if (completed != null)
                 JournalRules.Add(state, JournalKind.Technology, JournalTexts.Technology(completed.Title));
             treasuryDelta -= LoanRules.Settle(state);
@@ -111,7 +112,8 @@ namespace PresidentSimulator.Simulation
                 new(GrowthFactorKind.Laws, LawRules.Effects(state, _laws).Growth),
                 new(GrowthFactorKind.Inflation, MacroRules.GrowthDrag(state, _config)),
                 new(GrowthFactorKind.Society, SocietyRules.Effects(state, _groups, _config).Growth),
-                new(GrowthFactorKind.Demand, MacroRules.DemandGrowth(state, _config, LawRules.Effects(state, _laws).Budget))
+                new(GrowthFactorKind.Demand, MacroRules.DemandGrowth(state, _config, LawRules.Effects(state, _laws).Budget)),
+                new(GrowthFactorKind.Market, MarketRules.Growth(state, _config))
             };
         }
 
@@ -125,7 +127,8 @@ namespace PresidentSimulator.Simulation
                 policy.SocialSpending * monthlyGdp,
                 policy.DefenseSpending * monthlyGdp,
                 LawRules.Effects(state, _laws).Budget * monthlyGdp,
-                MonthlyDebtInterest(state));
+                MonthlyDebtInterest(state),
+                MarketRules.Revenue(state) * monthlyGdp);
         }
 
         public List<ApprovalFactor> ApprovalBreakdown(GameState state)
@@ -141,6 +144,15 @@ namespace PresidentSimulator.Simulation
             state.PromiseEffect = PromiseRules.ElectionEffect(state, PromiseRules.Find(_promises, state.PromiseId));
             state.ElectionResult = ElectionRules.Result(state, _config, state.PromiseEffect);
             state.Approval = Mathf.Clamp(state.Approval + state.PromiseEffect, 0f, MaxStat);
+        }
+
+        private void ReportMarket(GameState state)
+        {
+            var before = MarketRules.Phase(state, _config);
+            MarketRules.Refresh(state, _config);
+            var now = MarketRules.Phase(state, _config);
+            if (now != before)
+                JournalRules.Add(state, JournalKind.Economy, JournalTexts.Market(now));
         }
 
         private void ReportMoods(GameState state)
@@ -189,7 +201,8 @@ namespace PresidentSimulator.Simulation
         private double MonthlyBudgetBalance(GameState state)
         {
             var policy = state.Policy;
-            return (policy.TaxRate - policy.SpendingRate) * state.Gdp / MonthsPerYear + LawRules.Effects(state, _laws).Budget * state.Gdp / MonthsPerYear;
+            var share = policy.TaxRate - policy.SpendingRate + LawRules.Effects(state, _laws).Budget + MarketRules.Revenue(state);
+            return share * state.Gdp / MonthsPerYear;
         }
 
         private double MonthlyDebtInterest(GameState state)

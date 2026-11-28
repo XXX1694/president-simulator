@@ -47,7 +47,7 @@ namespace PresidentSimulator.Tests
 
                 state.Month = state.ForecastEventMonth;
 
-                Assert.That(EventRules.Pick(state, _deck).Id, Is.EqualTo(state.ForecastEventId));
+                Assert.That(EventRules.Pick(state, _deck, _config).Id, Is.EqualTo(state.ForecastEventId));
             }
         }
 
@@ -58,7 +58,7 @@ namespace PresidentSimulator.Tests
             {
                 var state = NewState(seed);
                 state.Month = 8;
-                state.PendingEventId = EventRules.Pick(state, _deck).Id;
+                state.PendingEventId = EventRules.Pick(state, _deck, _config).Id;
 
                 Assert.That(_rules.TryForecast(state, _deck), Is.True);
                 Assert.That(state.ForecastEventId, Is.Not.EqualTo(state.PendingEventId));
@@ -67,7 +67,7 @@ namespace PresidentSimulator.Tests
                 state.PendingEventId = string.Empty;
                 state.Month = state.ForecastEventMonth;
 
-                Assert.That(EventRules.Pick(state, _deck).Id, Is.EqualTo(state.ForecastEventId));
+                Assert.That(EventRules.Pick(state, _deck, _config).Id, Is.EqualTo(state.ForecastEventId));
             }
         }
 

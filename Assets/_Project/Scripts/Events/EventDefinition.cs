@@ -14,11 +14,21 @@ namespace PresidentSimulator.Events
         [SerializeField, Min(0)] private int _minMonth;
         [SerializeField] private EventChoice[] _choices = Array.Empty<EventChoice>();
 
+        [Header("Appears when")]
+        [SerializeField] private EventTrigger _trigger;
+        [SerializeField] private string _triggerGroupId;
+        [SerializeField] private float _triggerThreshold;
+        [SerializeField] private bool _followUpOnly;
+
         public string Id => _id;
         public string Title => _title;
         public string Text => _text;
         public Sprite Art => _art;
         public int MinMonth => _minMonth;
         public IReadOnlyList<EventChoice> Choices => _choices;
+        public EventTrigger Trigger => _trigger;
+        public string TriggerGroupId => _triggerGroupId;
+        public float TriggerThreshold => _triggerThreshold;
+        public bool IsFollowUpOnly => _followUpOnly;
     }
 }

@@ -26,6 +26,7 @@ namespace PresidentSimulator.Tests
         private const int LawCount = 6;
         private const double SafeReserveShare = 0.03d;
         private const int HoardMonths = 34;
+        private const int AdaptiveEdge = 3;
         private const int HoardWins = 13;
         private const int HoardWinsOnHard = 5;
 
@@ -110,6 +111,24 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void StaticStrategies_OnHard_RarelyWin()
+        {
+            Assert.That(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
+            Assert.That(Count(Run(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
+            Assert.That(Count(Run(TechAndTrade, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
+        }
+
+        [Test]
+        public void Adaptive_BeatsStaticPlay()
+        {
+            var hard = Count(RunAdaptive(Difficulty.Hard), GameOutcome.Reelected);
+            var best = Math.Max(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Count(Run(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected));
+
+            Assert.That(Count(RunAdaptive(Difficulty.Normal), GameOutcome.Reelected), Is.GreaterThanOrEqualTo(MostSeeds));
+            Assert.That(hard, Is.GreaterThanOrEqualTo(best + AdaptiveEdge));
+        }
+
+        [Test]
         public void Engaged_OnHard_IsNotGuaranteed()
         {
             Assert.That(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThan(Seeds));
@@ -175,6 +194,21 @@ namespace PresidentSimulator.Tests
                 text.AppendLine($"BALANCE {name} Hard | wins {Count(hard, GameOutcome.Reelected)} of {Seeds} approval {hard.Average(s => s.Approval):0.0}");
             }
 
+            foreach (var difficulty in new[] { Difficulty.Normal, Difficulty.Hard })
+            {
+                var adaptive = RunAdaptive(difficulty);
+                text.AppendLine($"BALANCE Adaptive {difficulty} | wins {Count(adaptive, GameOutcome.Reelected)} of {Seeds} approval {adaptive.Average(s => s.Approval):0.0} vote {adaptive.Average(s => s.ElectionResult):0.0} treasury {adaptive.Average(s => s.Treasury):0.0}");
+            }
+
+            var resolver = new TurnResolver(_config, _techs, _promises, _laws, _groups);
+            foreach (var (name, results) in new[] { ("Adaptive", RunAdaptive(Difficulty.Hard)), ("EngagedPlus", Run(EngagedPlus, Difficulty.Hard)), ("Engaged", Run(Engaged, Difficulty.Hard)) })
+            {
+                var line = new StringBuilder($"BALANCE detail {name} Hard | vote {results.Average(s => s.ElectionResult):0.0} promise {results.Average(s => s.PromiseEffect):0.0} techs {results.Average(s => s.ResearchedTechIds.Count):0.0} laws {results.Average(s => s.EnactedLawIds.Count):0.0} gdp {results.Average(s => s.Gdp):0} treasury {results.Average(s => s.Treasury):0} infl {results.Average(s => s.Inflation) * 100:0.0} unemp {results.Average(s => s.Unemployment) * 100:0.0} avgApproval {results.Average(s => ElectionRules.TermAverage(s)):0.0} |");
+                foreach (ApprovalFactorKind kind in Enum.GetValues(typeof(ApprovalFactorKind)))
+                    line.Append($" {kind} {results.Average(s => resolver.ApprovalBreakdown(s).First(f => f.Kind == kind).Value):0.0}");
+                text.AppendLine(line.ToString());
+            }
+
             var spam = Run(ActionSpam);
             text.AppendLine($"BALANCE ActionSpam Normal | losses {Seeds - Count(spam, GameOutcome.Reelected)} of {Seeds} approval {spam.Average(s => s.Approval):0.0} laws {spam.Average(s => s.EnactedLawIds.Count):0.0}");
 
@@ -194,13 +228,13 @@ namespace PresidentSimulator.Tests
             Debug.Log(text.ToString());
         }
 
-        private List<GameState> Run(Action<GameState, TermSimulator> play, Difficulty difficulty = Difficulty.Normal, CountryDefinition country = null)
+        private List<GameState> Run(Action<GameState, TermSimulator> play, Difficulty difficulty = Difficulty.Normal, CountryDefinition country = null, Func<GameState, EventDefinition, int> choose = null, Func<List<PromiseDefinition>, PromiseDefinition> promise = null)
         {
             var results = new List<GameState>();
             for (var seed = 1; seed <= Seeds; seed++)
             {
                 var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty, _groups);
-                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament, _laws, _groups).Run(state, play, BestChoice));
+                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament, _laws, _groups).Run(state, play, choose ?? BestChoice, promise));
             }
 
             return results;
@@ -227,6 +261,113 @@ namespace PresidentSimulator.Tests
             return effect.Approval + treasury * 0.5 + effect.GdpPercent * 3 + effect.Relation * 0.1 + effect.Army * 0.2;
         }
 
+        private List<GameState> RunAdaptive(Difficulty difficulty) => Run(Adaptive, difficulty, null, WiseChoice, SafePromise);
+
+        private static PromiseDefinition SafePromise(List<PromiseDefinition> offers)
+        {
+            return offers.OrderBy(offer => offer.Kind switch
+            {
+                PromiseKind.TreatyCount => 0,
+                PromiseKind.TechCount => 1,
+                PromiseKind.GdpGrowth => 2,
+                PromiseKind.Friends => 3,
+                _ => 4
+            }).First();
+        }
+
+        private int WiseChoice(GameState state, EventDefinition definition)
+        {
+            var best = 0;
+            for (var i = 1; i < definition.Choices.Count; i++)
+            {
+                if (WiseScore(state, definition.Choices[i]) > WiseScore(state, definition.Choices[best]))
+                    best = i;
+            }
+
+            return best;
+        }
+
+        private double WiseScore(GameState state, EventChoice choice)
+        {
+            var effect = EventRules.Outcome(state, choice, _config);
+            var group = SocietyRules.Find(state, choice.GroupId);
+            var upset = group != null && group.Mood == GroupMood.Discontent;
+            var hot = state.Inflation > _config.ToleratedInflation;
+            var idle = state.Unemployment > _config.ToleratedUnemployment;
+            return Score(state, choice)
+                + effect.GroupShift * (upset ? 0.4 : 0.05)
+                - effect.InflationPoints * (hot ? 1.5 : 0.3)
+                - effect.UnemploymentPoints * (idle ? 1.0 : 0.2)
+                - (choice.FollowUp != null ? 2.0 : 0.0);
+        }
+
+        private static void Adaptive(GameState state, TermSimulator sim)
+        {
+            var config = sim.Config;
+            var tax = 0.22f;
+            var spending = 0.22f;
+            var economy = 1f;
+            var social = 1f;
+            var defense = 0.6f;
+            if (state.MarketIndex < -config.MarketPhaseThreshold)
+            {
+                spending = 0.27f;
+                defense = 0.5f;
+            }
+
+            if (state.MarketIndex > config.MarketPhaseThreshold)
+            {
+                spending = 0.205f;
+                economy = 0.8f;
+            }
+
+            if (state.Inflation > config.ToleratedInflation)
+                spending -= 0.02f;
+            if (state.Unemployment > config.ToleratedUnemployment)
+                social = 0.85f;
+
+            foreach (var group in state.Groups)
+            {
+                if (group.Mood != GroupMood.Discontent)
+                    continue;
+
+                if (group.GroupId == "Pensioners" || group.GroupId == "Workers")
+                {
+                    social = 1f;
+                    economy = 0.85f;
+                }
+                else if (group.GroupId == "Security")
+                    defense = 0.9f;
+                else if (group.GroupId == "Business")
+                    tax -= 0.02f;
+            }
+
+            state.Policy.TaxRate = tax;
+            state.Policy.SpendingRate = spending;
+            state.Policy.EconomyWeight = economy;
+            state.Policy.SocialWeight = social;
+            state.Policy.DefenseWeight = defense;
+
+            var reserve = state.Gdp * SafeReserveShare;
+            if (string.IsNullOrEmpty(state.ActiveTechId))
+            {
+                var next = sim.Techs.FirstOrDefault(tech => TechRules.IsAvailable(state, tech));
+                if (next != null)
+                    TechRules.TrySelect(state, next, config);
+            }
+
+            SignTrade(state, sim);
+            foreach (var law in sim.Laws)
+            {
+                var helps = law.GrowthBonus > 0f || law.ApprovalBonus > 0f || law.ResearchBonus > 0f;
+                if (helps && state.Treasury - LawRules.Cost(state, law) > reserve && LawRules.TryEnact(state, law, config))
+                    break;
+            }
+
+            if (state.Treasury < 0d)
+                sim.Loans.TryTake(state);
+        }
+
         private static void Passive(GameState state, TermSimulator sim)
         {
         }
@@ -243,7 +384,7 @@ namespace PresidentSimulator.Tests
             {
                 var next = sim.Techs.FirstOrDefault(tech => TechRules.IsAvailable(state, tech));
                 if (next != null)
-                    TechRules.TrySelect(state, next);
+                    TechRules.TrySelect(state, next, sim.Config);
             }
 
             foreach (var relation in state.Relations)
@@ -369,7 +510,7 @@ namespace PresidentSimulator.Tests
 
             var next = sim.Techs.Where(tech => TechRules.IsAvailable(state, tech)).OrderBy(tech => tech.Branch == TechBranch.Economy ? 0 : 1).FirstOrDefault();
             if (next != null)
-                TechRules.TrySelect(state, next);
+                TechRules.TrySelect(state, next, sim.Config);
         }
 
         private static void SignTrade(GameState state, TermSimulator sim)
