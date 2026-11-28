@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Events;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
@@ -14,6 +15,7 @@ namespace PresidentSimulator.Save
         private const int SectionsVersion = 7;
         private const int SocietyVersion = 8;
         private const int WorldVersion = 9;
+        private const int BudgetHistoryVersion = 10;
 
         public static bool TryUpgrade(SaveFile file, int currentVersion)
         {
@@ -28,6 +30,8 @@ namespace PresidentSimulator.Save
                 AddWorld(file.State);
 
             Repair(file.State);
+            if (file.Version < BudgetHistoryVersion)
+                AddBudgetHistory(file.State);
             file.Version = currentVersion;
             return true;
         }
@@ -68,6 +72,13 @@ namespace PresidentSimulator.Save
             state.ResourceShare = 0f;
             state.Scheduled = new List<ScheduledEvent>();
             state.EventLog = new List<ScheduledEvent>();
+        }
+
+        private static void AddBudgetHistory(GameState state)
+        {
+            var gap = MacroRules.BudgetGap(state, 0f);
+            foreach (var record in state.History)
+                record.BudgetGap = gap;
         }
 
         private static void AddSociety(GameState state)

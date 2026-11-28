@@ -1,5 +1,6 @@
 using System.IO;
 using NUnit.Framework;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Save;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Society;
@@ -91,6 +92,21 @@ namespace PresidentSimulator.Tests
             Assert.That(state.Scheduled, Is.Empty);
             Assert.That(state.EventLog, Is.Empty);
             Assert.That(state.MarketIndex, Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void OlderHistory_GetsTheCurrentBudgetGap_SoNoImpulseAppearsOnLoad()
+        {
+            const string history = ",\"<History>k__BackingField\":[{\"<Month>k__BackingField\":3,\"<Approval>k__BackingField\":50.0},{\"<Month>k__BackingField\":4,\"<Approval>k__BackingField\":51.0}]";
+            Write(Legacy(9, Core + Sections + history));
+
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+
+            var gap = MacroRules.BudgetGap(state, 0f);
+            Assert.That(gap, Is.Not.EqualTo(0f));
+            Assert.That(state.History, Has.Count.EqualTo(2));
+            Assert.That(state.History[0].BudgetGap, Is.EqualTo(gap));
+            Assert.That(MacroRules.UsualGap(state, ScriptableObject.CreateInstance<BalanceConfig>(), gap), Is.EqualTo(gap).Within(1e-6f));
         }
 
         [Test]

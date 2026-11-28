@@ -39,7 +39,10 @@ namespace PresidentSimulator.Tests
         private const int StaticWinsOnHard = 45;
         private const int BurstWinsOnHard = 60;
         private const int BurstGap = 10;
-        private const int MoodMonthsShare = 10;
+        private const int BurstEdge = 20;
+        private const int ScheduleWinsOnHard = 15;
+        private const int MoodMonthsShare = 5;
+        private const int GroupEventsPerHundredGames = 125;
         private const int MarketEdge = 10;
         private const int HolidayWinsOnHard = 45;
         private const int HolidayGap = 15;
@@ -140,8 +143,8 @@ namespace PresidentSimulator.Tests
         [Test]
         public void FourYearSchedule_IsNotReliableOnHard()
         {
-            Assert.That(Count(RunWide(YearPlan, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
-            Assert.That(Count(RunWide(YearPlan, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
+            Assert.That(Count(RunWide(YearPlan, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(ScheduleWinsOnHard));
+            Assert.That(Count(RunWide(YearPlan, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected), Is.LessThanOrEqualTo(ScheduleWinsOnHard));
         }
 
         [Test]
@@ -154,6 +157,18 @@ namespace PresidentSimulator.Tests
             Assert.That(burst, Is.LessThanOrEqualTo(BurstWinsOnHard));
             Assert.That(longBurst, Is.LessThanOrEqualTo(BurstWinsOnHard));
             Assert.That(adaptive, Is.GreaterThanOrEqualTo(Math.Max(burst, longBurst) + BurstGap));
+        }
+
+        [Test]
+        public void ElectionEveSplurge_AddsLittleToTheSamePlay()
+        {
+            var plain = Count(RunWide(EngagedPlus, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var burst = Count(RunWide(FinalBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var reacting = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+            var reactingBurst = Count(RunWide(AdaptiveBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+
+            Assert.That(burst - plain, Is.LessThanOrEqualTo(BurstEdge));
+            Assert.That(reactingBurst - reacting, Is.LessThanOrEqualTo(BurstEdge));
         }
 
         [Test]
@@ -170,7 +185,7 @@ namespace PresidentSimulator.Tests
             }, Difficulty.Hard, null, SafePromise);
 
             Assert.That(moods * MoodMonthsShare, Is.GreaterThanOrEqualTo(months));
-            Assert.That(games.Sum(GroupEvents), Is.GreaterThan(0));
+            Assert.That(games.Sum(GroupEvents), Is.GreaterThanOrEqualTo(GroupEventsPerHundredGames));
         }
 
         [Test]
@@ -309,18 +324,21 @@ namespace PresidentSimulator.Tests
             foreach (var (name, play) in new (string, Action<GameState, TermSimulator>)[] { ("EngagedPlus", EngagedPlus), ("Adaptive", Adaptive), ("Populist", Populist), ("Austerity", Austerity) })
             {
                 var months = 0;
+                var any = 0;
                 var support = 0;
                 var discontent = 0;
                 var games = RunWide((state, sim) =>
                 {
                     play(state, sim);
                     months++;
+                    if (state.Groups.Any(group => group.Mood != GroupMood.Neutral))
+                        any++;
                     if (state.Groups.Any(group => group.Mood == GroupMood.Support))
                         support++;
                     if (state.Groups.Any(group => group.Mood == GroupMood.Discontent))
                         discontent++;
                 }, Difficulty.Hard, null, SafePromise);
-                text.AppendLine($"BALANCE moods {name} Hard | months {months} support {support} discontent {discontent} group events {games.Sum(GroupEvents)} widest offset {games.Average(game => game.Groups.Max(group => Mathf.Abs(group.Offset))):0.0}");
+                text.AppendLine($"BALANCE moods {name} Hard | months {months} any {any} support {support} discontent {discontent} group events {games.Sum(GroupEvents)} widest offset {games.Average(game => game.Groups.Max(group => Mathf.Abs(group.Offset))):0.0}");
             }
 
             var spam = Run(ActionSpam);
@@ -586,11 +604,6 @@ namespace PresidentSimulator.Tests
             var hoarding = state.Month < HoardMonths;
             state.Policy.TaxRate = hoarding ? 0.3f : 0.06f;
             state.Policy.SpendingRate = hoarding ? 0.15f : 0.25f;
-        }
-
-        private static PromiseDefinition HardPromise(List<PromiseDefinition> offers)
-        {
-            return offers.OrderBy(offer => offer.Kind == PromiseKind.Army ? 0 : 1).ThenBy(offer => offer.Bonus).First();
         }
 
         private static void YearPlan(GameState state, TermSimulator sim)
