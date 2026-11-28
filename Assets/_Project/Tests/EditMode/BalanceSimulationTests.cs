@@ -41,6 +41,19 @@ namespace PresidentSimulator.Tests
             (0.25f, 0.19f, 0f, 0.3f, 0.3f),
             (0.14f, 0.2f, 0.3f, 1f, 0.6f)
         };
+
+        private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] TunedPlans =
+        {
+            (0.22f, 0.22f, 0.6f, 1f, 0.6f),
+            (0.22f, 0.19f, 1f, 1f, 0.6f),
+            (0.22f, 0.2f, 0.6f, 1f, 0.3f),
+            (0.22f, 0.22f, 1f, 1f, 0.3f),
+            (0.15f, 0.23f, 1f, 1f, 0.3f),
+            (0.05f, 0.26f, 1f, 1f, 0.3f)
+        };
+        private const int TunedSegmentMonths = 10;
+        private const int TunedTailMonth = 44;
+        private const int TunedLoanMonth = 6;
         private const int StaticWinsOnHard = 45;
         private const int GiftWinsOnHard = 55;
         private const int GiftGap = 10;
@@ -137,7 +150,7 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void StaticStrategies_OnHard_LoseMoreOftenThanWin()
+        public void UntunedPlans_OnHard_LoseMoreOftenThanWin()
         {
             Assert.That(Count(RunWide(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
             Assert.That(Count(RunWide(EngagedPlus, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(StaticWinsOnHard));
@@ -173,6 +186,9 @@ namespace PresidentSimulator.Tests
                 Assert.That(Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected) - plain, Is.LessThanOrEqualTo(GiftEdge), gift.Method.Name);
             foreach (var gift in new Action<GameState, TermSimulator>[] { AdaptiveBurst, AdaptiveTaxGift })
                 Assert.That(Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected) - reacting, Is.LessThanOrEqualTo(GiftEdge), gift.Method.Name);
+
+            var tuned = Count(RunWide(TunedPlanNoTail, Difficulty.Hard, null, SciencePromise), GameOutcome.Reelected);
+            Assert.That(Count(RunWide(TunedPlan, Difficulty.Hard, null, SciencePromise), GameOutcome.Reelected) - tuned, Is.LessThanOrEqualTo(GiftEdge));
         }
 
         [Test]
@@ -313,6 +329,8 @@ namespace PresidentSimulator.Tests
                     ("Engaged", RunWide(Engaged, difficulty)),
                     ("TechAndTrade", RunWide(TechAndTrade, difficulty)),
                     ("HoardSplurge", RunWide(HoardThenSplurge, difficulty)),
+                    ("TunedPlan", RunWide(TunedPlan, difficulty, null, SciencePromise)),
+                    ("TunedPlanNoTail", RunWide(TunedPlanNoTail, difficulty, null, SciencePromise)),
                     ("YearPlan", RunWide(YearPlan, difficulty)),
                     ("YearPlanSafe", RunWide(YearPlan, difficulty, null, SafePromise)),
                     ("FinalBurst", RunWide(FinalBurst, difficulty, null, SafePromise)),
@@ -613,6 +631,43 @@ namespace PresidentSimulator.Tests
             var hoarding = state.Month < HoardMonths;
             state.Policy.TaxRate = hoarding ? 0.3f : 0.06f;
             state.Policy.SpendingRate = hoarding ? 0.15f : 0.25f;
+        }
+
+        private static PromiseDefinition SciencePromise(List<PromiseDefinition> offers)
+        {
+            return offers.OrderBy(offer => offer.Kind switch
+            {
+                PromiseKind.TechCount => 0,
+                PromiseKind.TreatyCount => 1,
+                PromiseKind.GdpGrowth => 2,
+                PromiseKind.Friends => 3,
+                _ => 4
+            }).First();
+        }
+
+        private static void TunedPlan(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Apply(state, TunedPlans[state.Month >= TunedTailMonth ? TunedPlans.Length - 1 : Math.Min(state.Month / TunedSegmentMonths, TunedPlans.Length - 2)]);
+            if (state.Month == TunedLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void TunedPlanNoTail(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Apply(state, TunedPlans[Math.Min(state.Month / TunedSegmentMonths, TunedPlans.Length - 3)]);
+            if (state.Month == TunedLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void Apply(GameState state, (float Tax, float Spending, float Economy, float Social, float Defense) plan)
+        {
+            state.Policy.TaxRate = plan.Tax;
+            state.Policy.SpendingRate = plan.Spending;
+            state.Policy.EconomyWeight = plan.Economy;
+            state.Policy.SocialWeight = plan.Social;
+            state.Policy.DefenseWeight = plan.Defense;
         }
 
         private static void YearPlan(GameState state, TermSimulator sim)

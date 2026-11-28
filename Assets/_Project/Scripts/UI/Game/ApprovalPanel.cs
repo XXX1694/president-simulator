@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Society;
 using TMPro;
@@ -44,7 +45,7 @@ namespace PresidentSimulator.UI
                 if (factor.Kind != ApprovalFactorKind.Base && Mathf.Abs(factor.Value) < HiddenThreshold)
                     continue;
 
-                labels.AppendLine(Label(factor.Kind));
+                labels.AppendLine(factor.Kind == ApprovalFactorKind.Taxes ? TaxLabel(state) : Label(factor.Kind));
                 values.AppendLine(factor.Kind == ApprovalFactorKind.Base ? Format.Points(factor.Value) : Format.SignedPoints(factor.Value));
             }
 
@@ -52,6 +53,13 @@ namespace PresidentSimulator.UI
             _values.text = values.ToString().TrimEnd();
             _goal.text = $"Цель {Format.Points(resolver.Forecast(state).ApprovalTarget)}% · Выборы {Format.Points(ElectionRules.Score(state, _balance))}% из {Format.Points(_balance.ReelectionApproval)}%";
             ShowGroups(state, groups);
+        }
+
+        private string TaxLabel(GameState state)
+        {
+            var habit = Format.Percentage(MacroRules.HabitualTax(state, _balance));
+            var label = Label(ApprovalFactorKind.Taxes);
+            return habit == Format.Percentage(state.Policy.TaxRate) ? label : $"{label} (привычка {habit})";
         }
 
         private void Toggle()
