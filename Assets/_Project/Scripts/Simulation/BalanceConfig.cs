@@ -82,10 +82,11 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(0f, 1f)] private float _toleratedReserve = 0.12f;
         [SerializeField, Min(0f)] private float _reserveApprovalPenaltyPerPoint = 0.5f;
         [SerializeField] private float _deficitApprovalPenaltyPerPoint = 0.25f;
+        [SerializeField, Range(0f, 1f)] private float _toleratedDebt = 0.1f;
 
         [Header("Difficulty")]
         [SerializeField] private float _easyApprovalBonus = 4f;
-        [SerializeField] private float _hardApprovalPenalty = 7f;
+        [SerializeField] private float _hardApprovalPenalty = 10f;
         [SerializeField] private float _easyPressureMultiplier = 0.5f;
         [SerializeField] private float _hardPressureMultiplier = 1.5f;
 
@@ -151,9 +152,9 @@ namespace PresidentSimulator.Simulation
         [Header("World market")]
         [SerializeField, Min(6)] private int _marketMinPeriodMonths = 30;
         [SerializeField, Min(6)] private int _marketMaxPeriodMonths = 42;
-        [SerializeField, Range(0f, 0.1f)] private float _marketGrowthSwing = 0.02f;
+        [SerializeField, Range(0f, 0.1f)] private float _marketGrowthSwing = 0.035f;
         [SerializeField, Range(0f, 1f)] private float _marketPhaseThreshold = 0.33f;
-        [SerializeField, Min(0f)] private float _slumpStimulusBoost = 3f;
+        [SerializeField, Min(0f)] private float _slumpStimulusBoost = 6f;
         [SerializeField, Min(0f)] private float _boomInflationBoost = 2f;
 
         [Header("Research cost")]
@@ -292,6 +293,7 @@ namespace PresidentSimulator.Simulation
         public float ApprovalFatiguePerYear => _approvalFatiguePerYear;
         public float ToleratedDeficit => _toleratedDeficit;
         public float DeficitApprovalPenaltyPerPoint => _deficitApprovalPenaltyPerPoint;
+        public float ToleratedDebt => _toleratedDebt;
         public float EasyApprovalBonus => _easyApprovalBonus;
         public float HardApprovalPenalty => _hardApprovalPenalty;
         public float EasyPressureMultiplier => _easyPressureMultiplier;

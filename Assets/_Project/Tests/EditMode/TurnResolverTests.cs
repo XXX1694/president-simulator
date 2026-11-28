@@ -36,6 +36,24 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void DebtWithinWhatVotersTolerate_CostsNoApproval()
+        {
+            var state = CreateState();
+            state.Treasury = -StartGdp * (_config.ToleratedDebt - 0.02f);
+
+            Assert.That(DebtFactor(state), Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void DebtAboveWhatVotersTolerate_CostsApprovalForTheExcess()
+        {
+            var state = CreateState();
+            state.Treasury = -StartGdp * (_config.ToleratedDebt + 0.05f);
+
+            Assert.That(DebtFactor(state), Is.EqualTo(-_config.DebtApprovalPenaltyPerPoint * 5f).Within(1e-3f));
+        }
+
+        [Test]
         public void Advance_BalancedBudgetWithoutDebt_KeepsTreasury()
         {
             var state = CreateState();
@@ -221,6 +239,17 @@ namespace PresidentSimulator.Tests
                 Army = StartArmy,
                 Policy = new Policy { TaxRate = _config.DefaultTaxRate, SpendingRate = _config.DefaultSpendingRate }
             };
+        }
+
+        private float DebtFactor(GameState state)
+        {
+            foreach (var factor in _resolver.ApprovalBreakdown(state))
+            {
+                if (factor.Kind == ApprovalFactorKind.Debt)
+                    return factor.Value;
+            }
+
+            return float.NaN;
         }
     }
 }

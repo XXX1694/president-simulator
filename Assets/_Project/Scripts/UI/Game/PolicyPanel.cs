@@ -88,7 +88,7 @@ namespace PresidentSimulator.UI
             if (habit == current)
                 return current;
 
-            return $"{current} <size={HintSizePercent}%><color=#{ColorUtility.ToHtmlStringRGB(_palette.TextDim)}>привыкли к {habit}</color></size>";
+            return $"{current} <size={HintSizePercent}%><color=#{ColorUtility.ToHtmlStringRGB(_palette.TextDim)}>привычка {habit}</color></size>";
         }
 
         private Color Trend(float delta) => Mathf.Abs(delta) < NeutralBand ? _palette.Text : _palette.Tone(delta, _palette.Text);

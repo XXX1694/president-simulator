@@ -76,8 +76,9 @@ MonoBehaviour:
   _toleratedReserve: 0.12
   _reserveApprovalPenaltyPerPoint: 0.5
   _deficitApprovalPenaltyPerPoint: 0.25
+  _toleratedDebt: 0.1
   _easyApprovalBonus: 4
-  _hardApprovalPenalty: 7
+  _hardApprovalPenalty: 10
   _easyPressureMultiplier: 0.5
   _hardPressureMultiplier: 1.5
   _armyPerDefensePoint: 8
@@ -123,9 +124,9 @@ MonoBehaviour:
   _alertHostileRelation: -30
   _marketMinPeriodMonths: 30
   _marketMaxPeriodMonths: 42
-  _marketGrowthSwing: 0.02
+  _marketGrowthSwing: 0.035
   _marketPhaseThreshold: 0.33
-  _slumpStimulusBoost: 3
+  _slumpStimulusBoost: 6
   _boomInflationBoost: 2
   _researchCostPerPoint: 0.00025
   _triggeredEventShare: 0.7

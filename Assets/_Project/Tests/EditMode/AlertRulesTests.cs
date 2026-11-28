@@ -51,11 +51,29 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void NegativeTreasury_Warns()
+        public void SmallDebt_IsOnlyInformation()
         {
             _state.Treasury = -0.5d;
 
+            AssertSingle(AlertSeverity.Info);
+        }
+
+        [Test]
+        public void DebtAboveWhatVotersTolerate_Warns()
+        {
+            _state.Treasury = -_state.Gdp * (_config.ToleratedDebt + 0.05f);
+
             AssertSingle(AlertSeverity.Warning);
+        }
+
+        [Test]
+        public void MarketSlumpAndBoom_AreInformation()
+        {
+            _state.MarketIndex = -1f;
+            AssertSingle(AlertSeverity.Info);
+
+            _state.MarketIndex = 1f;
+            AssertSingle(AlertSeverity.Info);
         }
 
         [Test]

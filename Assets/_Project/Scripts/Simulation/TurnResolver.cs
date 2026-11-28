@@ -235,7 +235,7 @@ namespace PresidentSimulator.Simulation
                 new(ApprovalFactorKind.Social, SocialApproval(policy.SocialSpending)),
                 new(ApprovalFactorKind.Taxes, -TaxApproval(MacroRules.HabitualTax(state, _config))),
                 new(ApprovalFactorKind.Growth, GrowthApproval(annualGrowth)),
-                new(ApprovalFactorKind.Debt, -_config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent),
+                new(ApprovalFactorKind.Debt, -_config.DebtApprovalPenaltyPerPoint * Mathf.Max(0f, (float)state.DebtRatio - _config.ToleratedDebt) * Percent),
                 new(ApprovalFactorKind.Deficit, -_config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent),
                 new(ApprovalFactorKind.Security, -_config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, secureLevel - state.Army)),
                 new(ApprovalFactorKind.Fatigue, -_config.ApprovalFatiguePerYear * pressure * state.Month / MonthsPerYear),

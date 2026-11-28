@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Society;
@@ -25,7 +26,7 @@ namespace PresidentSimulator.Alerts
             if (state.Approval < config.OustedApproval + config.AlertApprovalMargin)
                 alerts.Add(new Alert(AlertSeverity.Danger, "Рейтинг близок к отставке"));
             if (state.Treasury < 0d)
-                alerts.Add(new Alert(AlertSeverity.Warning, "Казна в минусе"));
+                alerts.Add(DebtAlert(state, config));
             if (electionNear && ElectionRules.Score(state, config) < config.ReelectionApproval)
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Рейтинг ниже проходного, до выборов {monthsLeft} мес."));
             foreach (var relation in state.Relations)
@@ -37,6 +38,7 @@ namespace PresidentSimulator.Alerts
             if (electionNear && promise != null && !IsOnTrack(state, promise, config))
                 alerts.Add(new Alert(AlertSeverity.Warning, "Обещание под угрозой"));
             AddEconomy(alerts, state, config);
+            AddMarket(alerts, state, config);
             AddSociety(alerts, state, config, groups);
             if (IsResearchIdle(state, techs))
                 alerts.Add(new Alert(AlertSeverity.Info, "Наука простаивает"));
@@ -70,6 +72,23 @@ namespace PresidentSimulator.Alerts
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Безработица {Rate(state.Unemployment)}%"));
         }
 
+        private static Alert DebtAlert(GameState state, BalanceConfig config)
+        {
+            var debt = Share((float)state.DebtRatio);
+            return state.DebtRatio > config.ToleratedDebt
+                ? new Alert(AlertSeverity.Warning, $"Долг {debt}% ВВП отнимает рейтинг")
+                : new Alert(AlertSeverity.Info, $"Долг {debt}% ВВП, терпимо до {Share(config.ToleratedDebt)}%");
+        }
+
+        private static void AddMarket(List<Alert> alerts, GameState state, BalanceConfig config)
+        {
+            var phase = MarketRules.Phase(state, config);
+            if (phase == MarketPhase.Slump)
+                alerts.Add(new Alert(AlertSeverity.Info, "Спад на рынке: дефицит даёт больше роста"));
+            else if (phase == MarketPhase.Boom)
+                alerts.Add(new Alert(AlertSeverity.Info, "Подъём на рынке: дефицит разгоняет цены"));
+        }
+
         private static void AddSociety(List<Alert> alerts, GameState state, BalanceConfig config, IReadOnlyList<SocialGroupDefinition> groups)
         {
             if (groups == null)
@@ -83,6 +102,8 @@ namespace PresidentSimulator.Alerts
         }
 
         private static string Rate(float fraction) => (fraction * Percent).ToString("0.0", Culture);
+
+        private static string Share(float fraction) => (fraction * Percent).ToString("0.#", Culture);
 
         private static bool IsResearchIdle(GameState state, IReadOnlyList<TechDefinition> techs)
         {
