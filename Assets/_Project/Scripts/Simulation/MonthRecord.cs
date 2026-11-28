@@ -14,5 +14,6 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public double Treasury { get; set; }
         [field: SerializeField] public double Gdp { get; set; }
         [field: SerializeField] public float BudgetGap { get; set; }
+        [field: SerializeField] public float TaxRate { get; set; }
     }
 }

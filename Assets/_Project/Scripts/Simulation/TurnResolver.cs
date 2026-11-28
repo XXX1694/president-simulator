@@ -173,7 +173,8 @@ namespace PresidentSimulator.Simulation
                 Unemployment = state.Unemployment,
                 Treasury = state.Treasury,
                 Gdp = state.Gdp,
-                BudgetGap = MacroRules.BudgetGap(state, lawBudget)
+                BudgetGap = MacroRules.BudgetGap(state, lawBudget),
+                TaxRate = state.Policy.TaxRate
             });
             if (state.History.Count > MaxHistory)
                 state.History.RemoveRange(0, state.History.Count - MaxHistory);
@@ -232,7 +233,7 @@ namespace PresidentSimulator.Simulation
             {
                 new(ApprovalFactorKind.Base, _config.BaseApproval + DifficultyRules.ApprovalOffset(state.Difficulty, _config)),
                 new(ApprovalFactorKind.Social, SocialApproval(policy.SocialSpending)),
-                new(ApprovalFactorKind.Taxes, -TaxApproval(policy.TaxRate)),
+                new(ApprovalFactorKind.Taxes, -TaxApproval(MacroRules.HabitualTax(state, _config))),
                 new(ApprovalFactorKind.Growth, GrowthApproval(annualGrowth)),
                 new(ApprovalFactorKind.Debt, -_config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent),
                 new(ApprovalFactorKind.Deficit, -_config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent),

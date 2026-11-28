@@ -70,6 +70,7 @@ MonoBehaviour:
   _socialSoftCap: 0.1
   _socialApprovalAboveCap: 0.25
   _taxCutApprovalShare: 0.5
+  _taxMemoryMonths: 12
   _approvalFatiguePerYear: 2.5
   _toleratedDeficit: 0.03
   _toleratedReserve: 0.12

@@ -78,7 +78,10 @@ namespace PresidentSimulator.Save
         {
             var gap = MacroRules.BudgetGap(state, 0f);
             foreach (var record in state.History)
+            {
                 record.BudgetGap = gap;
+                record.TaxRate = state.Policy.TaxRate;
+            }
         }
 
         private static void AddSociety(GameState state)

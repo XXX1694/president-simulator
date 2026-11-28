@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using PresidentSimulator.Economy;
 using PresidentSimulator.Simulation;
@@ -143,6 +144,55 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void TaxCut_IsCreditedGraduallyOverAYear()
+        {
+            RememberTax(0.25f, _config.TaxMemoryMonths);
+            _state.Policy.TaxRate = 0.19f;
+
+            var expected = (0.25f * (_config.TaxMemoryMonths - 1) + 0.19f) / _config.TaxMemoryMonths;
+            Assert.That(MacroRules.HabitualTax(_state, _config), Is.EqualTo(expected).Within(1e-5f));
+
+            _state.History.Clear();
+            RememberTax(0.19f, _config.TaxMemoryMonths);
+            Assert.That(MacroRules.HabitualTax(_state, _config), Is.EqualTo(0.19f).Within(1e-5f));
+        }
+
+        [Test]
+        public void TaxHike_HurtsAtOnce()
+        {
+            RememberTax(0.2f, _config.TaxMemoryMonths);
+            _state.Policy.TaxRate = 0.26f;
+
+            Assert.That(MacroRules.HabitualTax(_state, _config), Is.EqualTo(0.26f));
+        }
+
+        [Test]
+        public void FirstMonth_TaxIsTakenAsSet()
+        {
+            _state.Policy.TaxRate = 0.12f;
+
+            Assert.That(MacroRules.HabitualTax(_state, _config), Is.EqualTo(0.12f));
+        }
+
+        [Test]
+        public void FreshTaxCut_IsCreditedOneMonthAtATime()
+        {
+            RememberTax(0.25f, _config.TaxMemoryMonths);
+            _state.Policy.TaxRate = 0.25f;
+            var before = TaxFactor();
+
+            _state.Policy.TaxRate = 0.19f;
+            var fresh = TaxFactor();
+
+            _state.History.Clear();
+            RememberTax(0.19f, _config.TaxMemoryMonths);
+            var settled = TaxFactor();
+
+            Assert.That(settled, Is.GreaterThan(before));
+            Assert.That(fresh - before, Is.EqualTo((settled - before) / _config.TaxMemoryMonths).Within(1e-3f));
+        }
+
+        [Test]
         public void HoardedTreasury_CostsApproval()
         {
             _state.Treasury = _state.Gdp * 0.1d;
@@ -210,5 +260,13 @@ namespace PresidentSimulator.Tests
             Assert.That(_state.History[1].Month, Is.EqualTo(2));
             Assert.That(_state.History[1].Approval, Is.EqualTo(_state.Approval));
         }
+
+        private void RememberTax(float rate, int months)
+        {
+            for (var month = 1; month <= months; month++)
+                _state.History.Add(new MonthRecord { Month = month, TaxRate = rate });
+        }
+
+        private float TaxFactor() => _resolver.ApprovalBreakdown(_state).First(factor => factor.Kind == ApprovalFactorKind.Taxes).Value;
     }
 }

@@ -95,7 +95,7 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void OlderHistory_GetsTheCurrentBudgetGap_SoNoImpulseAppearsOnLoad()
+        public void OlderHistory_GetsTheCurrentBudgetAndTax_SoNothingJumpsOnLoad()
         {
             const string history = ",\"<History>k__BackingField\":[{\"<Month>k__BackingField\":3,\"<Approval>k__BackingField\":50.0},{\"<Month>k__BackingField\":4,\"<Approval>k__BackingField\":51.0}]";
             Write(Legacy(9, Core + Sections + history));
@@ -106,7 +106,12 @@ namespace PresidentSimulator.Tests
             Assert.That(gap, Is.Not.EqualTo(0f));
             Assert.That(state.History, Has.Count.EqualTo(2));
             Assert.That(state.History[0].BudgetGap, Is.EqualTo(gap));
-            Assert.That(MacroRules.UsualGap(state, ScriptableObject.CreateInstance<BalanceConfig>(), gap), Is.EqualTo(gap).Within(1e-6f));
+            Assert.That(state.History[1].TaxRate, Is.EqualTo(state.Policy.TaxRate));
+
+            var config = ScriptableObject.CreateInstance<BalanceConfig>();
+            Assert.That(MacroRules.UsualGap(state, config, gap), Is.EqualTo(gap).Within(1e-6f));
+            Assert.That(MacroRules.HabitualTax(state, config), Is.EqualTo(state.Policy.TaxRate).Within(1e-6f));
+            Object.DestroyImmediate(config);
         }
 
         [Test]

@@ -28,6 +28,11 @@ namespace PresidentSimulator.Tests
         private const int HoardMonths = 34;
         private const int HolidayMonths = 12;
         private const int BurstMonths = 3;
+        private const int GiftMonths = 6;
+        private const float ModestGiftTax = 0.14f;
+        private const float YearGiftTax = 0.17f;
+        private const float GiftSpending = 0.3f;
+        private const float GiftSideWeight = 0.3f;
 
         private static readonly (float Tax, float Spending, float Economy, float Social, float Defense)[] YearPlans =
         {
@@ -37,9 +42,9 @@ namespace PresidentSimulator.Tests
             (0.14f, 0.2f, 0.3f, 1f, 0.6f)
         };
         private const int StaticWinsOnHard = 45;
-        private const int BurstWinsOnHard = 60;
-        private const int BurstGap = 10;
-        private const int BurstEdge = 20;
+        private const int GiftWinsOnHard = 55;
+        private const int GiftGap = 10;
+        private const int GiftEdge = 15;
         private const int ScheduleWinsOnHard = 15;
         private const int MoodMonthsShare = 5;
         private const int GroupEventsPerHundredGames = 125;
@@ -148,27 +153,26 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void ElectionEveSplurge_DoesNotBeatReactingOnHard()
+        public void ElectionYearGifts_DoNotBeatReactingOnHard()
         {
             var adaptive = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-            var burst = Count(RunWide(FinalBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-            var longBurst = Count(RunWide(LongBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-
-            Assert.That(burst, Is.LessThanOrEqualTo(BurstWinsOnHard));
-            Assert.That(longBurst, Is.LessThanOrEqualTo(BurstWinsOnHard));
-            Assert.That(adaptive, Is.GreaterThanOrEqualTo(Math.Max(burst, longBurst) + BurstGap));
+            foreach (var gift in new Action<GameState, TermSimulator>[] { FinalBurst, LongBurst, TaxGift, ModestTaxGift, YearLongTaxGift, SpendingGift })
+            {
+                var wins = Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
+                Assert.That(wins, Is.LessThanOrEqualTo(GiftWinsOnHard), gift.Method.Name);
+                Assert.That(adaptive, Is.GreaterThanOrEqualTo(wins + GiftGap), gift.Method.Name);
+            }
         }
 
         [Test]
-        public void ElectionEveSplurge_AddsLittleToTheSamePlay()
+        public void ElectionYearGifts_AddLittleToTheSamePlay()
         {
             var plain = Count(RunWide(EngagedPlus, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-            var burst = Count(RunWide(FinalBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
             var reacting = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-            var reactingBurst = Count(RunWide(AdaptiveBurst, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
-
-            Assert.That(burst - plain, Is.LessThanOrEqualTo(BurstEdge));
-            Assert.That(reactingBurst - reacting, Is.LessThanOrEqualTo(BurstEdge));
+            foreach (var gift in new Action<GameState, TermSimulator>[] { FinalBurst, TaxGift, ModestTaxGift, YearLongTaxGift, SpendingGift })
+                Assert.That(Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected) - plain, Is.LessThanOrEqualTo(GiftEdge), gift.Method.Name);
+            foreach (var gift in new Action<GameState, TermSimulator>[] { AdaptiveBurst, AdaptiveTaxGift })
+                Assert.That(Count(RunWide(gift, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected) - reacting, Is.LessThanOrEqualTo(GiftEdge), gift.Method.Name);
         }
 
         [Test]
@@ -313,6 +317,11 @@ namespace PresidentSimulator.Tests
                     ("YearPlanSafe", RunWide(YearPlan, difficulty, null, SafePromise)),
                     ("FinalBurst", RunWide(FinalBurst, difficulty, null, SafePromise)),
                     ("LongBurst", RunWide(LongBurst, difficulty, null, SafePromise)),
+                    ("TaxGift", RunWide(TaxGift, difficulty, null, SafePromise)),
+                    ("ModestTaxGift", RunWide(ModestTaxGift, difficulty, null, SafePromise)),
+                    ("YearLongTaxGift", RunWide(YearLongTaxGift, difficulty, null, SafePromise)),
+                    ("SpendingGift", RunWide(SpendingGift, difficulty, null, SafePromise)),
+                    ("AdaptiveTaxGift", RunWide(AdaptiveTaxGift, difficulty, null, SafePromise)),
                     ("TaxHoliday12", RunWide(TaxHoliday, difficulty, null, SafePromise)),
                     ("TaxHoliday24", RunWide(LongTaxHoliday, difficulty, null, SafePromise)),
                     ("Passive", RunWide(Passive, difficulty))
@@ -643,9 +652,51 @@ namespace PresidentSimulator.Tests
             Burst(state, sim, BurstMonths);
         }
 
+        private static void TaxGift(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            if (IsElectionEve(state, sim, GiftMonths))
+                state.Policy.TaxRate = sim.Config.MinTaxRate;
+        }
+
+        private static void ModestTaxGift(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            if (IsElectionEve(state, sim, GiftMonths))
+                state.Policy.TaxRate = ModestGiftTax;
+        }
+
+        private static void YearLongTaxGift(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            if (IsElectionEve(state, sim, GiftMonths * 2))
+                state.Policy.TaxRate = YearGiftTax;
+        }
+
+        private static void AdaptiveTaxGift(GameState state, TermSimulator sim)
+        {
+            Adaptive(state, sim);
+            if (IsElectionEve(state, sim, GiftMonths))
+                state.Policy.TaxRate = ModestGiftTax;
+        }
+
+        private static void SpendingGift(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            if (!IsElectionEve(state, sim, GiftMonths))
+                return;
+
+            state.Policy.SpendingRate = GiftSpending;
+            state.Policy.EconomyWeight = GiftSideWeight;
+            state.Policy.SocialWeight = 1f;
+            state.Policy.DefenseWeight = GiftSideWeight;
+        }
+
+        private static bool IsElectionEve(GameState state, TermSimulator sim, int months) => state.Month >= sim.Config.TermLengthMonths - months;
+
         private static void Burst(GameState state, TermSimulator sim, int months)
         {
-            if (state.Month < sim.Config.TermLengthMonths - months)
+            if (!IsElectionEve(state, sim, months))
                 return;
 
             state.Policy.TaxRate = sim.Config.MinTaxRate;

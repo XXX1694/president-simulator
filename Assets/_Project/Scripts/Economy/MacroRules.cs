@@ -60,6 +60,19 @@ namespace PresidentSimulator.Economy
             return sum / (state.History.Count - first);
         }
 
+        public static float HabitualTax(GameState state, BalanceConfig config)
+        {
+            var current = state.Policy.TaxRate;
+            if (state.History == null || state.History.Count == 0)
+                return current;
+
+            var first = Mathf.Max(0, state.History.Count - (config.TaxMemoryMonths - 1));
+            var sum = current;
+            for (var i = first; i < state.History.Count; i++)
+                sum += state.History[i].TaxRate;
+            return Mathf.Max(current, sum / (state.History.Count - first + 1));
+        }
+
         public static float ReserveApproval(GameState state, BalanceConfig config)
         {
             if (state.Gdp <= 0d)

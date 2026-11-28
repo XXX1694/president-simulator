@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Economy;
 using PresidentSimulator.Simulation;
 using TMPro;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace PresidentSimulator.UI
     {
         private const float Percent = 100f;
         private const float NeutralBand = 0.5f;
+        private const int HintSizePercent = 70;
 
         [SerializeField] private UiPalette _palette;
         [SerializeField] private BalanceConfig _balance;
@@ -76,6 +78,17 @@ namespace PresidentSimulator.UI
             _forecastInflation.color = Trend((state.Inflation - forecast.InflationTarget) * Percent);
             _forecastUnemployment.text = $"{Format.Rate(state.Unemployment)} → {Format.Rate(forecast.UnemploymentTarget)}";
             _forecastUnemployment.color = Trend((state.Unemployment - forecast.UnemploymentTarget) * Percent);
+            _taxValue.text = TaxText(state);
+        }
+
+        private string TaxText(GameState state)
+        {
+            var current = Format.Percentage(state.Policy.TaxRate);
+            var habit = Format.Percentage(MacroRules.HabitualTax(state, _balance));
+            if (habit == current)
+                return current;
+
+            return $"{current} <size={HintSizePercent}%><color=#{ColorUtility.ToHtmlStringRGB(_palette.TextDim)}>привыкли к {habit}</color></size>";
         }
 
         private Color Trend(float delta) => Mathf.Abs(delta) < NeutralBand ? _palette.Text : _palette.Tone(delta, _palette.Text);

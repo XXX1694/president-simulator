@@ -76,6 +76,7 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(0f, 1f)] private float _socialSoftCap = 0.1f;
         [SerializeField] private float _socialApprovalAboveCap = 0.25f;
         [SerializeField, Range(0f, 1f)] private float _taxCutApprovalShare = 0.5f;
+        [SerializeField, Min(1)] private int _taxMemoryMonths = 12;
         [SerializeField] private float _approvalFatiguePerYear = 2.5f;
         [SerializeField, Range(0f, 1f)] private float _toleratedDeficit = 0.03f;
         [SerializeField, Range(0f, 1f)] private float _toleratedReserve = 0.12f;
@@ -287,6 +288,7 @@ namespace PresidentSimulator.Simulation
         public float SocialSoftCap => _socialSoftCap;
         public float SocialApprovalAboveCap => _socialApprovalAboveCap;
         public float TaxCutApprovalShare => _taxCutApprovalShare;
+        public int TaxMemoryMonths => _taxMemoryMonths;
         public float ApprovalFatiguePerYear => _approvalFatiguePerYear;
         public float ToleratedDeficit => _toleratedDeficit;
         public float DeficitApprovalPenaltyPerPoint => _deficitApprovalPenaltyPerPoint;
