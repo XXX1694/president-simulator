@@ -54,6 +54,10 @@ namespace PresidentSimulator.Tests
         private const int TunedSegmentMonths = 10;
         private const int TunedTailMonth = 44;
         private const int TunedLoanMonth = 6;
+        private const float SmallStateRate = 0.15f;
+        private const float SmallStateSideWeight = 0.6f;
+        private const float SlumpStimulus = 0.05f;
+        private const float BoomRestraint = 0.02f;
         private const int StaticWinsOnHard = 45;
         private const int GiftWinsOnHard = 55;
         private const int GiftGap = 10;
@@ -221,7 +225,7 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void WatchingTheMarket_PaysOffOnHard()
+        public void MarketBranches_HelpAnUntunedBudgetOnHard()
         {
             var watching = Count(RunWide(Adaptive, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
             var blind = Count(RunWide(AdaptiveBlind, Difficulty.Hard, null, SafePromise), GameOutcome.Reelected);
@@ -331,6 +335,10 @@ namespace PresidentSimulator.Tests
                     ("HoardSplurge", RunWide(HoardThenSplurge, difficulty)),
                     ("TunedPlan", RunWide(TunedPlan, difficulty, null, SciencePromise)),
                     ("TunedPlanNoTail", RunWide(TunedPlanNoTail, difficulty, null, SciencePromise)),
+                    ("TunedPlanWatchingMarket", RunWide(TunedPlanWatchingMarket, difficulty, null, SciencePromise)),
+                    ("SmallState", RunWide(SmallState, difficulty, null, SafePromise)),
+                    ("SmallStateWatchingMarket", RunWide(SmallStateWatchingMarket, difficulty, null, SafePromise)),
+                    ("SocialYearShift", RunWide(SocialYearShift, difficulty, null, SafePromise)),
                     ("YearPlan", RunWide(YearPlan, difficulty)),
                     ("YearPlanSafe", RunWide(YearPlan, difficulty, null, SafePromise)),
                     ("FinalBurst", RunWide(FinalBurst, difficulty, null, SafePromise)),
@@ -659,6 +667,39 @@ namespace PresidentSimulator.Tests
             Apply(state, TunedPlans[Math.Min(state.Month / TunedSegmentMonths, TunedPlans.Length - 3)]);
             if (state.Month == TunedLoanMonth)
                 sim.Loans.TryTake(state);
+        }
+
+        private static void SocialYearShift(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            if (IsElectionEve(state, sim, GiftMonths * 2))
+                Apply(state, (ModestGiftTax, state.Policy.SpendingRate, GiftSideWeight, 1f, GiftSideWeight));
+        }
+
+        private static void TunedPlanWatchingMarket(GameState state, TermSimulator sim)
+        {
+            TunedPlan(state, sim);
+            FollowMarket(state, sim);
+        }
+
+        private static void SmallState(GameState state, TermSimulator sim)
+        {
+            EngagedPlus(state, sim);
+            Apply(state, (SmallStateRate, SmallStateRate, SmallStateSideWeight, 1f, SmallStateSideWeight));
+        }
+
+        private static void SmallStateWatchingMarket(GameState state, TermSimulator sim)
+        {
+            SmallState(state, sim);
+            FollowMarket(state, sim);
+        }
+
+        private static void FollowMarket(GameState state, TermSimulator sim)
+        {
+            if (state.MarketIndex < -sim.Config.MarketPhaseThreshold)
+                state.Policy.SpendingRate += SlumpStimulus;
+            else if (state.MarketIndex > sim.Config.MarketPhaseThreshold)
+                state.Policy.SpendingRate -= BoomRestraint;
         }
 
         private static void Apply(GameState state, (float Tax, float Spending, float Economy, float Social, float Defense) plan)
