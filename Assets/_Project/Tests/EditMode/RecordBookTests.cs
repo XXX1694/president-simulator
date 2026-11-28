@@ -11,7 +11,7 @@ namespace PresidentSimulator.Tests
         {
             var book = new RecordBook();
 
-            Assert.That(book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.LostElection, Approval = 49f }), Is.False);
+            Assert.That(book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.LostElection, ElectionResult = 49f }), Is.False);
             Assert.That(book.Entries, Is.Empty);
         }
 
@@ -19,9 +19,9 @@ namespace PresidentSimulator.Tests
         public void Register_BetterWin_UpdatesBest()
         {
             var book = new RecordBook();
-            book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.Reelected, Approval = 55f });
+            book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.Reelected, ElectionResult = 55f });
 
-            var improved = book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.Reelected, Approval = 61f });
+            var improved = book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.Reelected, ElectionResult = 61f });
 
             Assert.That(improved, Is.True);
             Assert.That(book.Find("KAZ", Difficulty.Normal).BestApproval, Is.EqualTo(61f));
@@ -32,7 +32,7 @@ namespace PresidentSimulator.Tests
         public void Register_KeepsDifficultiesApart()
         {
             var book = new RecordBook();
-            book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.Reelected, Approval = 55f, Difficulty = Difficulty.Hard });
+            book.Register(new GameState { CountryId = "KAZ", Outcome = GameOutcome.Reelected, ElectionResult = 55f, Difficulty = Difficulty.Hard });
 
             Assert.That(book.Find("KAZ", Difficulty.Normal), Is.Null);
         }

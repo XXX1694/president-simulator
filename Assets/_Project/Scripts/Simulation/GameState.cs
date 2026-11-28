@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Journal;
+using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
 using UnityEngine;
 
@@ -28,6 +29,7 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public string PromiseId { get; set; }
         [field: SerializeField] public double StartGdp { get; set; }
         [field: SerializeField] public float PromiseEffect { get; set; }
+        [field: SerializeField] public float ElectionResult { get; set; }
         [field: SerializeField] public string PendingEventId { get; set; }
         [field: SerializeField] public string LastEventId { get; set; }
         [field: SerializeField] public List<string> ResearchedTechIds { get; set; } = new();
@@ -45,6 +47,10 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public int CrisisBonusUntilMonth { get; set; } = Never;
         [field: SerializeField] public string ForecastEventId { get; set; }
         [field: SerializeField] public int ForecastEventMonth { get; set; } = Never;
+        [field: SerializeField] public float Inflation { get; set; }
+        [field: SerializeField] public float Unemployment { get; set; }
+        [field: SerializeField] public List<GroupState> Groups { get; set; } = new();
+        [field: SerializeField] public List<MonthRecord> History { get; set; } = new();
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
         public bool HasLoan => LoanDueMonth != Never;

@@ -31,6 +31,8 @@ namespace PresidentSimulator.UI
             return (value >= 0f ? "+" : "−") + System.Math.Abs(value).ToString("0.0", Culture) + "%";
         }
 
+        public static string Rate(float fraction) => (fraction * Percent).ToString("0.0", Culture) + "%";
+
         public static string Points(float value) => value.ToString("0", Culture);
 
         public static string SignedPoints(float value) => (value >= 0f ? "+" : "−") + System.Math.Abs(value).ToString("0.0", Culture);

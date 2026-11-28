@@ -9,6 +9,7 @@ namespace PresidentSimulator.Journal
         Law,
         Army,
         Intelligence,
-        Economy
+        Economy,
+        Society
     }
 }

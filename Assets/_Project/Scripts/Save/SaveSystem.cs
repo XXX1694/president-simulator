@@ -8,9 +8,10 @@ namespace PresidentSimulator.Save
 {
     public sealed class SaveSystem
     {
-        public const int CurrentVersion = 7;
+        public const int CurrentVersion = 8;
         private const string FileName = "campaign.json";
         private const string TempSuffix = ".tmp";
+        private const string BackupSuffix = ".bak";
 
         private readonly string _path;
 
@@ -23,7 +24,10 @@ namespace PresidentSimulator.Save
 
         public bool HasSave => TryLoad(out _);
 
-        public void Save(GameState state)
+        private string TempPath => _path + TempSuffix;
+        private string BackupPath => _path + BackupSuffix;
+
+        public bool Save(GameState state)
         {
             var file = new SaveFile
             {
@@ -32,26 +36,36 @@ namespace PresidentSimulator.Save
                 State = state
             };
 
+            try
+            {
+                Write(JsonUtility.ToJson(file));
+                return true;
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Save file could not be written: {exception.Message}");
+                return false;
+            }
+        }
+
+        private void Write(string json)
+        {
             var directory = Path.GetDirectoryName(_path);
             if (!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
 
-            var tempPath = _path + TempSuffix;
-            File.WriteAllText(tempPath, JsonUtility.ToJson(file));
-            File.Copy(tempPath, _path, true);
-            File.Delete(tempPath);
+            File.WriteAllText(TempPath, json);
+            if (File.Exists(_path))
+                File.Replace(TempPath, _path, BackupPath);
+            else
+                File.Move(TempPath, _path);
         }
 
         public bool TryLoad(out GameState state)
         {
             state = null;
-            if (!File.Exists(_path))
-                return false;
-
-            var file = Read();
-            if (file is not { Version: CurrentVersion, State: not null })
-                return false;
-            if (file.State.IsOver || string.IsNullOrEmpty(file.State.CountryId))
+            var file = ReadUpgraded(_path) ?? ReadUpgraded(BackupPath);
+            if (file == null || file.State.IsOver || string.IsNullOrEmpty(file.State.CountryId))
                 return false;
 
             state = file.State;
@@ -60,15 +74,31 @@ namespace PresidentSimulator.Save
 
         public void Delete()
         {
-            if (File.Exists(_path))
-                File.Delete(_path);
+            DeleteFile(_path);
+            DeleteFile(BackupPath);
+            DeleteFile(TempPath);
         }
 
-        private SaveFile Read()
+        private static SaveFile ReadUpgraded(string path)
+        {
+            if (!File.Exists(path))
+                return null;
+
+            var file = Read(path);
+            return SaveMigrator.TryUpgrade(file, CurrentVersion) ? file : null;
+        }
+
+        private static void DeleteFile(string path)
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+
+        private static SaveFile Read(string path)
         {
             try
             {
-                return JsonUtility.FromJson<SaveFile>(File.ReadAllText(_path));
+                return JsonUtility.FromJson<SaveFile>(File.ReadAllText(path));
             }
             catch (Exception exception) when (exception is IOException or ArgumentException or UnauthorizedAccessException)
             {

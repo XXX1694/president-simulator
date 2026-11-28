@@ -36,6 +36,8 @@ namespace PresidentSimulator.World
         [SerializeField] private double _startTreasuryBillions;
         [SerializeField, Range(0f, 100f)] private float _startApproval;
         [SerializeField, Range(0f, 100f)] private float _startArmy;
+        [SerializeField, Range(0f, 0.5f)] private float _startInflation = 0.05f;
+        [SerializeField, Range(0f, 0.5f)] private float _startUnemployment = 0.06f;
 
         [Header("Map")]
         [SerializeField] private Color _mapColor = Color.gray;
@@ -64,6 +66,8 @@ namespace PresidentSimulator.World
         public double StartTreasuryBillions => _startTreasuryBillions;
         public float StartApproval => _startApproval;
         public float StartArmy => _startArmy;
+        public float StartInflation => _startInflation;
+        public float StartUnemployment => _startUnemployment;
         public Color MapColor => _mapColor;
         public Vector2 LabelPosition => _labelPosition;
         public Vector2 CapitalPosition => _capitalPosition;

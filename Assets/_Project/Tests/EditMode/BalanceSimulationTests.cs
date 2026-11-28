@@ -9,6 +9,7 @@ using PresidentSimulator.Laws;
 using PresidentSimulator.Military;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
+using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
 using PresidentSimulator.World;
 using UnityEditor;
@@ -24,6 +25,7 @@ namespace PresidentSimulator.Tests
         private const int SpamLosses = 15;
         private const int LawCount = 6;
         private const double SafeReserveShare = 0.03d;
+        private const int HoardMonths = 34;
 
         private BalanceConfig _config;
         private MapDefinition _map;
@@ -31,6 +33,7 @@ namespace PresidentSimulator.Tests
         private EventDefinition[] _events;
         private PromiseDefinition[] _promises;
         private LawDefinition[] _laws;
+        private SocialGroupDefinition[] _groups;
 
         [OneTimeSetUp]
         public void LoadData()
@@ -41,6 +44,7 @@ namespace PresidentSimulator.Tests
             _events = LoadAll<EventDefinition>("Events").OrderBy(item => item.Id).ToArray();
             _promises = LoadAll<PromiseDefinition>("Promises").OrderBy(item => item.Id).ToArray();
             _laws = LoadAll<LawDefinition>("Laws").OrderBy(item => item.Id).ToArray();
+            _groups = LoadAll<SocialGroupDefinition>("Society").OrderBy(item => item.Id).ToArray();
         }
 
         [Test]
@@ -91,6 +95,19 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void HoardThenSplurge_IsNotReliable()
+        {
+            Assert.That(Count(Run(HoardThenSplurge), GameOutcome.Reelected), Is.LessThan(MostSeeds));
+            Assert.That(Count(Run(HoardThenSplurge, Difficulty.Hard), GameOutcome.Reelected), Is.LessThanOrEqualTo(Seeds / 2));
+        }
+
+        [Test]
+        public void TechAndTrade_OnHard_IsNotReliable()
+        {
+            Assert.That(Count(Run(TechAndTrade, Difficulty.Hard), GameOutcome.Reelected), Is.LessThan(MostSeeds));
+        }
+
+        [Test]
         public void Engaged_OnHard_IsNotGuaranteed()
         {
             Assert.That(Count(Run(Engaged, Difficulty.Hard), GameOutcome.Reelected), Is.LessThan(Seeds));
@@ -138,7 +155,7 @@ namespace PresidentSimulator.Tests
             {
                 ("Passive", Passive), ("Engaged", Engaged), ("Populist", Populist), ("Austerity", Austerity),
                 ("PressureSpam", PressureSpam), ("LateSplurge", LateSplurge), ("GrowthOnly", GrowthOnly), ("NoDefense", NoDefense),
-                ("ActionSpam", ActionSpam), ("EngagedPlus", EngagedPlus)
+                ("ActionSpam", ActionSpam), ("EngagedPlus", EngagedPlus), ("TechAndTrade", TechAndTrade), ("HoardSplurge", HoardThenSplurge)
             };
             var text = new StringBuilder("BALANCE strategy | win lost bankrupt ousted | approval | treasury | gdp | months\n");
             foreach (var difficulty in new[] { Difficulty.Easy, Difficulty.Hard })
@@ -150,6 +167,12 @@ namespace PresidentSimulator.Tests
 
             var plusHard = Run(EngagedPlus, Difficulty.Hard);
             text.AppendLine($"BALANCE EngagedPlus Hard | wins {Count(plusHard, GameOutcome.Reelected)} of {Seeds} approval {plusHard.Average(s => s.Approval):0.0} laws {plusHard.Average(s => s.EnactedLawIds.Count):0.0}");
+            foreach (var (name, play) in new (string, Action<GameState, TermSimulator>)[] { ("TechAndTrade", TechAndTrade), ("HoardSplurge", HoardThenSplurge) })
+            {
+                var hard = Run(play, Difficulty.Hard);
+                text.AppendLine($"BALANCE {name} Hard | wins {Count(hard, GameOutcome.Reelected)} of {Seeds} approval {hard.Average(s => s.Approval):0.0}");
+            }
+
             var spam = Run(ActionSpam);
             text.AppendLine($"BALANCE ActionSpam Normal | losses {Seeds - Count(spam, GameOutcome.Reelected)} of {Seeds} approval {spam.Average(s => s.Approval):0.0} laws {spam.Average(s => s.EnactedLawIds.Count):0.0}");
 
@@ -163,7 +186,7 @@ namespace PresidentSimulator.Tests
             foreach (var (name, play) in strategies)
             {
                 var results = Run(play);
-                text.AppendLine($"BALANCE {name,-12} | {Count(results, GameOutcome.Reelected),2} {Count(results, GameOutcome.LostElection),2} {Count(results, GameOutcome.Bankrupt),2} {Count(results, GameOutcome.Ousted),2} | {results.Average(s => s.Approval):0.0} | {results.Average(s => s.Treasury):0.0} | {results.Average(s => s.Gdp):0.0} | {results.Average(s => s.Month):0.0}");
+                text.AppendLine($"BALANCE {name,-12} | {Count(results, GameOutcome.Reelected),2} {Count(results, GameOutcome.LostElection),2} {Count(results, GameOutcome.Bankrupt),2} {Count(results, GameOutcome.Ousted),2} | {results.Average(s => s.Approval):0.0} vote {results.Average(s => s.ElectionResult):0.0} | {results.Average(s => s.Treasury):0.0} | {results.Average(s => s.Gdp):0.0} | {results.Average(s => s.Month):0.0}");
             }
 
             Debug.Log(text.ToString());
@@ -174,8 +197,8 @@ namespace PresidentSimulator.Tests
             var results = new List<GameState>();
             for (var seed = 1; seed <= Seeds; seed++)
             {
-                var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty);
-                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament, _laws).Run(state, play, BestChoice));
+                var state = NewGameFactory.Create(country != null ? country : _map.FindCountry("KAZ"), _map.Countries, _config, seed, difficulty, _groups);
+                results.Add(new TermSimulator(_config, _techs, _events, _promises, id => _map.FindCountry(id).Temperament, _laws, _groups).Run(state, play, BestChoice));
             }
 
             return results;
@@ -318,6 +341,44 @@ namespace PresidentSimulator.Tests
             state.Policy.EconomyWeight = 1f;
             state.Policy.SocialWeight = 0f;
             state.Policy.DefenseWeight = 0f;
+        }
+
+        private static void TechAndTrade(GameState state, TermSimulator sim)
+        {
+            state.Policy.EconomyWeight = 1f;
+            state.Policy.SocialWeight = 1f;
+            state.Policy.DefenseWeight = 0.3f;
+            ResearchEconomyFirst(state, sim);
+            SignTrade(state, sim);
+        }
+
+        private static void HoardThenSplurge(GameState state, TermSimulator sim)
+        {
+            TechAndTrade(state, sim);
+            var hoarding = state.Month < HoardMonths;
+            state.Policy.TaxRate = hoarding ? 0.3f : 0.06f;
+            state.Policy.SpendingRate = hoarding ? 0.15f : 0.25f;
+        }
+
+        private static void ResearchEconomyFirst(GameState state, TermSimulator sim)
+        {
+            if (!string.IsNullOrEmpty(state.ActiveTechId))
+                return;
+
+            var next = sim.Techs.Where(tech => TechRules.IsAvailable(state, tech)).OrderBy(tech => tech.Branch == TechBranch.Economy ? 0 : 1).FirstOrDefault();
+            if (next != null)
+                TechRules.TrySelect(state, next);
+        }
+
+        private static void SignTrade(GameState state, TermSimulator sim)
+        {
+            foreach (var relation in state.Relations)
+            {
+                if (sim.Do(state, relation, DiplomaticAction.Trade))
+                    continue;
+                if (!relation.HasTrade && state.Treasury > state.Gdp * 0.04)
+                    sim.Do(state, relation, DiplomaticAction.Aid);
+            }
         }
 
         private static void NoDefense(GameState state, TermSimulator sim)

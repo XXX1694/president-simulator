@@ -1,14 +1,19 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
+using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
 
 namespace PresidentSimulator.Alerts
 {
     public static class AlertRules
     {
-        public static List<Alert> Evaluate(GameState state, BalanceConfig config, IReadOnlyList<TechDefinition> techs, PromiseDefinition promise, Func<string, string> countryName)
+        private const float Percent = 100f;
+        private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("ru-RU");
+
+        public static List<Alert> Evaluate(GameState state, BalanceConfig config, IReadOnlyList<TechDefinition> techs, PromiseDefinition promise, Func<string, string> countryName, IReadOnlyList<SocialGroupDefinition> groups = null)
         {
             var alerts = new List<Alert>();
             if (state.IsOver)
@@ -21,7 +26,7 @@ namespace PresidentSimulator.Alerts
                 alerts.Add(new Alert(AlertSeverity.Danger, "Рейтинг близок к отставке"));
             if (state.Treasury < 0d)
                 alerts.Add(new Alert(AlertSeverity.Warning, "Казна в минусе"));
-            if (electionNear && state.Approval < config.ReelectionApproval)
+            if (electionNear && ElectionRules.Score(state, config) < config.ReelectionApproval)
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Рейтинг ниже проходного, до выборов {monthsLeft} мес."));
             foreach (var relation in state.Relations)
             {
@@ -31,6 +36,8 @@ namespace PresidentSimulator.Alerts
 
             if (electionNear && promise != null && !IsOnTrack(state, promise, config))
                 alerts.Add(new Alert(AlertSeverity.Warning, "Обещание под угрозой"));
+            AddEconomy(alerts, state, config);
+            AddSociety(alerts, state, config, groups);
             if (IsResearchIdle(state, techs))
                 alerts.Add(new Alert(AlertSeverity.Info, "Наука простаивает"));
 
@@ -54,6 +61,28 @@ namespace PresidentSimulator.Alerts
             var elapsed = Math.Min(1f, (float)state.Month / config.TermLengthMonths);
             return PromiseRules.IsKept(state, promise) || PromiseRules.Progress(state, promise) >= elapsed;
         }
+
+        private static void AddEconomy(List<Alert> alerts, GameState state, BalanceConfig config)
+        {
+            if (state.Inflation > config.ToleratedInflation)
+                alerts.Add(new Alert(AlertSeverity.Warning, $"Инфляция {Rate(state.Inflation)}%"));
+            if (state.Unemployment > config.ToleratedUnemployment)
+                alerts.Add(new Alert(AlertSeverity.Warning, $"Безработица {Rate(state.Unemployment)}%"));
+        }
+
+        private static void AddSociety(List<Alert> alerts, GameState state, BalanceConfig config, IReadOnlyList<SocialGroupDefinition> groups)
+        {
+            if (groups == null)
+                return;
+
+            foreach (var group in groups)
+            {
+                if (group != null && SocietyRules.Find(state, group.Id) != null && SocietyRules.Mood(state, group, config) == GroupMood.Discontent)
+                    alerts.Add(new Alert(AlertSeverity.Warning, $"{group.Title}: недовольство"));
+            }
+        }
+
+        private static string Rate(float fraction) => (fraction * Percent).ToString("0.#", Culture);
 
         private static bool IsResearchIdle(GameState state, IReadOnlyList<TechDefinition> techs)
         {

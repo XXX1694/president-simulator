@@ -88,6 +88,15 @@ namespace PresidentSimulator.Events
             return true;
         }
 
+        public static bool ClearUnknownPending(GameState state, IReadOnlyList<EventDefinition> deck)
+        {
+            if (string.IsNullOrEmpty(state.PendingEventId) || Find(deck, state.PendingEventId) != null)
+                return false;
+
+            state.PendingEventId = string.Empty;
+            return true;
+        }
+
         public static bool HasCrisisBonus(GameState state) => state.CrisisArmyBonus > 0f && state.Month <= state.CrisisBonusUntilMonth;
 
         public static float CheckStrength(GameState state) => state.Army + (HasCrisisBonus(state) ? state.CrisisArmyBonus : 0f);

@@ -5,6 +5,7 @@ using PresidentSimulator.Economy;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Laws;
 using PresidentSimulator.Promises;
+using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
 using UnityEngine;
 
@@ -16,18 +17,21 @@ namespace PresidentSimulator.Simulation
         private const float Percent = 100f;
         private const float MaxStat = 100f;
         private const int SeedMultiplier = 7919;
+        private const int MaxHistory = 240;
 
         private readonly BalanceConfig _config;
         private readonly IReadOnlyList<TechDefinition> _techs;
         private readonly IReadOnlyList<PromiseDefinition> _promises;
         private readonly IReadOnlyList<LawDefinition> _laws;
+        private readonly IReadOnlyList<SocialGroupDefinition> _groups;
 
-        public TurnResolver(BalanceConfig config, IReadOnlyList<TechDefinition> techs = null, IReadOnlyList<PromiseDefinition> promises = null, IReadOnlyList<LawDefinition> laws = null)
+        public TurnResolver(BalanceConfig config, IReadOnlyList<TechDefinition> techs = null, IReadOnlyList<PromiseDefinition> promises = null, IReadOnlyList<LawDefinition> laws = null, IReadOnlyList<SocialGroupDefinition> groups = null)
         {
             _config = config;
             _techs = techs;
             _promises = promises;
             _laws = laws;
+            _groups = groups;
         }
 
         public Forecast Forecast(GameState state)
@@ -37,7 +41,9 @@ namespace PresidentSimulator.Simulation
                 MonthlyBudgetBalance(state),
                 growth,
                 ApprovalTarget(state, growth),
-                ArmyTarget(state));
+                ArmyTarget(state),
+                MacroRules.InflationTarget(state, _config, growth, LawRules.Effects(state, _laws).Budget),
+                MacroRules.UnemploymentTarget(state, _config, growth));
         }
 
         public MonthReport Advance(GameState state)
@@ -46,25 +52,33 @@ namespace PresidentSimulator.Simulation
                 return new MonthReport(state.Month, 0d, 0d, 0f, 0f, state.LastAnnualGrowth, 0f, state.Outcome, null);
 
             state.Policy.Sanitize(_config);
+            MacroRules.EnsureStarted(state, _config);
 
             var shock = RollShock(state);
-            var growth = ExpectedAnnualGrowth(state) + shock;
+            var expected = ExpectedAnnualGrowth(state);
+            var growth = expected + shock;
             var treasuryDelta = MonthlyBudgetBalance(state) + MonthlyDebtInterest(state);
             var gdpDelta = state.Gdp * growth / MonthsPerYear;
             var approvalTarget = ApprovalTarget(state, growth);
             var approvalDelta = (approvalTarget - state.Approval) * _config.ApprovalInertia;
             var armyDelta = (ArmyTarget(state) - state.Army) * _config.ArmyInertia;
+            var research = ResearchBonus(state);
+            var lawBudget = LawRules.Effects(state, _laws).Budget;
 
             state.Treasury += treasuryDelta;
             state.Gdp += gdpDelta;
             state.Approval = Mathf.Clamp(state.Approval + approvalDelta, 0f, MaxStat);
             state.Army = Mathf.Clamp(state.Army + armyDelta, 0f, MaxStat);
             state.LastAnnualGrowth = growth;
-            var completed = TechRules.Advance(state, _techs, _config, LawRules.Effects(state, _laws).Research);
+            SocietyRules.Advance(state, _groups, _config, expected);
+            MacroRules.Advance(state, _config, growth, lawBudget);
+            var completed = TechRules.Advance(state, _techs, _config, research);
             state.Month++;
             if (completed != null)
                 JournalRules.Add(state, JournalKind.Technology, JournalTexts.Technology(completed.Title));
             treasuryDelta -= LoanRules.Settle(state);
+            ReportMoods(state);
+            Record(state);
             ApplyPromise(state);
             state.Outcome = EvaluateOutcome(state);
 
@@ -78,6 +92,11 @@ namespace PresidentSimulator.Simulation
             return Mathf.Clamp(state.Army + (ArmyTarget(state) - state.Army) * _config.ArmyInertia, 0f, MaxStat);
         }
 
+        public float ResearchBonus(GameState state)
+        {
+            return LawRules.Effects(state, _laws).Research + SocietyRules.Effects(state, _groups, _config).Research;
+        }
+
         public List<GrowthFactor> GrowthBreakdown(GameState state)
         {
             var policy = state.Policy;
@@ -89,7 +108,10 @@ namespace PresidentSimulator.Simulation
                 new(GrowthFactorKind.Trade, _config.TradeGrowthBonus * DiplomacyRules.TradeCount(state)),
                 new(GrowthFactorKind.Hostility, -(_config.HostileGrowthPenalty * DiplomacyRules.HostileCount(state))),
                 new(GrowthFactorKind.Science, TechRules.Effects(state, _techs).Growth),
-                new(GrowthFactorKind.Laws, LawRules.Effects(state, _laws).Growth)
+                new(GrowthFactorKind.Laws, LawRules.Effects(state, _laws).Growth),
+                new(GrowthFactorKind.Inflation, MacroRules.GrowthDrag(state, _config)),
+                new(GrowthFactorKind.Society, SocietyRules.Effects(state, _groups, _config).Growth),
+                new(GrowthFactorKind.Demand, MacroRules.DemandGrowth(state, _config, LawRules.Effects(state, _laws).Budget))
             };
         }
 
@@ -106,13 +128,42 @@ namespace PresidentSimulator.Simulation
                 MonthlyDebtInterest(state));
         }
 
+        public List<ApprovalFactor> ApprovalBreakdown(GameState state)
+        {
+            return ApprovalFactors(state, ExpectedAnnualGrowth(state));
+        }
+
         private void ApplyPromise(GameState state)
         {
             if (state.Month < _config.TermLengthMonths)
                 return;
 
             state.PromiseEffect = PromiseRules.ElectionEffect(state, PromiseRules.Find(_promises, state.PromiseId));
+            state.ElectionResult = ElectionRules.Result(state, _config, state.PromiseEffect);
             state.Approval = Mathf.Clamp(state.Approval + state.PromiseEffect, 0f, MaxStat);
+        }
+
+        private void ReportMoods(GameState state)
+        {
+            foreach (var group in SocietyRules.SettleMoods(state, _groups, _config))
+                JournalRules.Add(state, JournalKind.Society, JournalTexts.Mood(group.Title, SocietyRules.Find(state, group.Id).Mood));
+        }
+
+        private static void Record(GameState state)
+        {
+            state.History ??= new List<MonthRecord>();
+            state.History.Add(new MonthRecord
+            {
+                Month = state.Month,
+                Approval = state.Approval,
+                Growth = state.LastAnnualGrowth,
+                Inflation = state.Inflation,
+                Unemployment = state.Unemployment,
+                Treasury = state.Treasury,
+                Gdp = state.Gdp
+            });
+            if (state.History.Count > MaxHistory)
+                state.History.RemoveRange(0, state.History.Count - MaxHistory);
         }
 
         private GameOutcome EvaluateOutcome(GameState state)
@@ -124,7 +175,7 @@ namespace PresidentSimulator.Simulation
             if (state.Month < _config.TermLengthMonths)
                 return GameOutcome.InProgress;
 
-            return state.Approval >= _config.ReelectionApproval ? GameOutcome.Reelected : GameOutcome.LostElection;
+            return state.ElectionResult >= _config.ReelectionApproval ? GameOutcome.Reelected : GameOutcome.LostElection;
         }
 
         private float ExpectedAnnualGrowth(GameState state)
@@ -146,12 +197,8 @@ namespace PresidentSimulator.Simulation
             if (state.Treasury >= 0d)
                 return 0d;
 
-            return state.Treasury * _config.DebtAnnualInterest * TechRules.Effects(state, _techs).InterestMultiplier / MonthsPerYear;
-        }
-
-        public List<ApprovalFactor> ApprovalBreakdown(GameState state)
-        {
-            return ApprovalFactors(state, ExpectedAnnualGrowth(state));
+            var rate = (_config.DebtAnnualInterest + MacroRules.InterestPremium(state, _config)) * TechRules.Effects(state, _techs).InterestMultiplier;
+            return state.Treasury * rate / MonthsPerYear;
         }
 
         private float ApprovalTarget(GameState state, float annualGrowth)
@@ -172,14 +219,24 @@ namespace PresidentSimulator.Simulation
                 new(ApprovalFactorKind.Base, _config.BaseApproval + DifficultyRules.ApprovalOffset(state.Difficulty, _config)),
                 new(ApprovalFactorKind.Social, SocialApproval(policy.SocialSpending)),
                 new(ApprovalFactorKind.Taxes, -TaxApproval(policy.TaxRate)),
-                new(ApprovalFactorKind.Growth, _config.GrowthApprovalPerPoint * annualGrowth * Percent),
+                new(ApprovalFactorKind.Growth, GrowthApproval(annualGrowth)),
                 new(ApprovalFactorKind.Debt, -_config.DebtApprovalPenaltyPerPoint * (float)state.DebtRatio * Percent),
                 new(ApprovalFactorKind.Deficit, -_config.DeficitApprovalPenaltyPerPoint * Mathf.Max(0f, policy.SpendingRate - policy.TaxRate - _config.ToleratedDeficit) * Percent),
                 new(ApprovalFactorKind.Security, -_config.InsecurityApprovalPenaltyPerPoint * Mathf.Max(0f, secureLevel - state.Army)),
                 new(ApprovalFactorKind.Fatigue, -_config.ApprovalFatiguePerYear * pressure * state.Month / MonthsPerYear),
                 new(ApprovalFactorKind.Science, TechRules.Effects(state, _techs).Approval),
-                new(ApprovalFactorKind.Laws, LawRules.Effects(state, _laws).Approval)
+                new(ApprovalFactorKind.Laws, LawRules.Effects(state, _laws).Approval),
+                new(ApprovalFactorKind.Inflation, MacroRules.InflationApproval(state, _config)),
+                new(ApprovalFactorKind.Unemployment, MacroRules.UnemploymentApproval(state, _config)),
+                new(ApprovalFactorKind.Society, SocietyRules.Effects(state, _groups, _config).Approval)
             };
+        }
+
+        private float GrowthApproval(float annualGrowth)
+        {
+            var felt = Mathf.Min(annualGrowth, _config.GrowthSoftCap);
+            var excess = Mathf.Max(0f, annualGrowth - _config.GrowthSoftCap);
+            return (_config.GrowthApprovalPerPoint * felt + _config.GrowthApprovalAboveCap * excess) * Percent;
         }
 
         private float SocialApproval(float socialSpending)
@@ -200,7 +257,8 @@ namespace PresidentSimulator.Simulation
         {
             var own = _config.ArmyPerDefensePoint * state.Policy.DefenseSpending * Percent;
             var allies = _config.SecurityArmyBonus * DiplomacyRules.SecurityCount(state);
-            return Mathf.Clamp(own + allies + TechRules.Effects(state, _techs).Army + LawRules.Effects(state, _laws).Army, 0f, MaxStat);
+            var bonus = TechRules.Effects(state, _techs).Army + LawRules.Effects(state, _laws).Army + SocietyRules.Effects(state, _groups, _config).Army;
+            return Mathf.Clamp(own + allies + bonus, 0f, MaxStat);
         }
 
         private float RollShock(GameState state)

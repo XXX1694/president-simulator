@@ -28,10 +28,10 @@ namespace PresidentSimulator.Records
             }
 
             entry.Wins++;
-            if (state.Approval <= entry.BestApproval)
+            if (state.ElectionResult <= entry.BestApproval)
                 return false;
 
-            entry.BestApproval = state.Approval;
+            entry.BestApproval = state.ElectionResult;
             return true;
         }
     }

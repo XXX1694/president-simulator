@@ -118,10 +118,11 @@ namespace PresidentSimulator.Tests
             _state.EnactedLawIds.Add("unpopular");
             var after = resolver.Forecast(_state);
 
-            Assert.That(after.AnnualGrowth - before.AnnualGrowth, Is.EqualTo(0.006f).Within(1e-6f));
+            var growth = 0.006f - 0.003f * _config.SurplusDrag;
+            Assert.That(after.AnnualGrowth - before.AnnualGrowth, Is.EqualTo(growth).Within(1e-6f));
             Assert.That(after.ArmyTarget - before.ArmyTarget, Is.EqualTo(10f).Within(1e-4f));
             Assert.That(after.MonthlyBalance - before.MonthlyBalance, Is.EqualTo(0.003d * Gdp / 12d).Within(1e-6));
-            Assert.That(after.ApprovalTarget - before.ApprovalTarget, Is.EqualTo(-2f + 0.006f * 100f * _config.GrowthApprovalPerPoint).Within(1e-3f));
+            Assert.That(after.ApprovalTarget - before.ApprovalTarget, Is.EqualTo(-2f + growth * 100f * _config.GrowthApprovalPerPoint).Within(1e-3f));
         }
 
         [Test]

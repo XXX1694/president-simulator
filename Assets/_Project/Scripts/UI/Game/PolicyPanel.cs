@@ -27,6 +27,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _forecastGrowth;
         [SerializeField] private TMP_Text _forecastApproval;
         [SerializeField] private TMP_Text _forecastArmy;
+        [SerializeField] private TMP_Text _forecastInflation;
+        [SerializeField] private TMP_Text _forecastUnemployment;
         [SerializeField] private LayoutElement _economyBar;
         [SerializeField] private LayoutElement _socialBar;
         [SerializeField] private LayoutElement _defenseBar;
@@ -70,6 +72,10 @@ namespace PresidentSimulator.UI
             _forecastApproval.color = Trend(forecast.ApprovalTarget - state.Approval);
             _forecastArmy.text = $"{Format.Points(state.Army)} → {Format.Points(forecast.ArmyTarget)}";
             _forecastArmy.color = Trend(forecast.ArmyTarget - state.Army);
+            _forecastInflation.text = $"{Format.Rate(state.Inflation)} → {Format.Rate(forecast.InflationTarget)}";
+            _forecastInflation.color = Trend((state.Inflation - forecast.InflationTarget) * Percent);
+            _forecastUnemployment.text = $"{Format.Rate(state.Unemployment)} → {Format.Rate(forecast.UnemploymentTarget)}";
+            _forecastUnemployment.color = Trend((state.Unemployment - forecast.UnemploymentTarget) * Percent);
         }
 
         private Color Trend(float delta) => Mathf.Abs(delta) < NeutralBand ? _palette.Text : _palette.Tone(delta, _palette.Text);

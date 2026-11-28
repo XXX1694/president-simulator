@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Economy;
+using PresidentSimulator.Society;
 using PresidentSimulator.World;
 
 namespace PresidentSimulator.Simulation
 {
     public static class NewGameFactory
     {
-        public static GameState Create(CountryDefinition country, IEnumerable<CountryDefinition> world, BalanceConfig config, int seed, Difficulty difficulty = Difficulty.Normal)
+        public static GameState Create(CountryDefinition country, IEnumerable<CountryDefinition> world, BalanceConfig config, int seed, Difficulty difficulty = Difficulty.Normal, IReadOnlyList<SocialGroupDefinition> groups = null)
         {
             var state = new GameState
             {
@@ -34,7 +36,15 @@ namespace PresidentSimulator.Simulation
                     state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.InitialRelation });
             }
 
+            Prepare(state, country, config, groups);
             return state;
+        }
+
+        public static void Prepare(GameState state, CountryDefinition country, BalanceConfig config, IReadOnlyList<SocialGroupDefinition> groups)
+        {
+            MacroRules.EnsureStarted(state, config, country);
+            SocietyRules.EnsureGroups(state, groups);
+            state.History ??= new List<MonthRecord>();
         }
 
         private static bool IsNeighbor(CountryDefinition country, CountryDefinition other)

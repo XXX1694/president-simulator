@@ -1,6 +1,7 @@
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Intelligence;
 using PresidentSimulator.Military;
+using PresidentSimulator.Society;
 
 namespace PresidentSimulator.Journal
 {
@@ -27,6 +28,15 @@ namespace PresidentSimulator.Journal
         {
             return outcome == IntelOutcome.Exposed ? $"{country}: операция раскрыта" : $"{country}: влияние";
         }
+
+        public static string Mood(string group, GroupMood mood) => $"{group}: {Name(mood)}";
+
+        public static string Name(GroupMood mood) => mood switch
+        {
+            GroupMood.Support => "опора",
+            GroupMood.Discontent => "недовольство",
+            _ => "нейтралитет"
+        };
 
         private static string Name(DiplomaticAction action) => action switch
         {

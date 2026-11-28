@@ -46,7 +46,8 @@ namespace PresidentSimulator.UI
             _cardCrest.color = tone;
             _description.text = OutcomeTexts.Description(state.Outcome);
             _date.text = date;
-            _approval.text = Format.Points(state.Approval) + "%";
+            var voted = state.Outcome is GameOutcome.Reelected or GameOutcome.LostElection;
+            _approval.text = Format.Points(voted ? state.ElectionResult : state.Approval) + "%";
             _gdp.text = Format.Money(state.Gdp);
             _treasury.text = Format.Money(state.Treasury);
             _promise.text = PromiseLine(state, promise);

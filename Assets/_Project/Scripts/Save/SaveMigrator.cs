@@ -1,0 +1,67 @@
+using System.Collections.Generic;
+using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Journal;
+using PresidentSimulator.Simulation;
+using PresidentSimulator.Society;
+using PresidentSimulator.Technology;
+
+namespace PresidentSimulator.Save
+{
+    public static class SaveMigrator
+    {
+        public const int OldestSupportedVersion = 6;
+        private const int SectionsVersion = 7;
+        private const int SocietyVersion = 8;
+
+        public static bool TryUpgrade(SaveFile file, int currentVersion)
+        {
+            if (file?.State == null || file.Version < OldestSupportedVersion || file.Version > currentVersion)
+                return false;
+
+            if (file.Version < SectionsVersion)
+                AddSections(file.State);
+            if (file.Version < SocietyVersion)
+                AddSociety(file.State);
+
+            Repair(file.State);
+            file.Version = currentVersion;
+            return true;
+        }
+
+        private static void Repair(GameState state)
+        {
+            state.Policy ??= new Policy();
+            state.Relations ??= new List<RelationState>();
+            state.ResearchedTechIds ??= new List<string>();
+            state.TechProgress ??= new List<TechProgress>();
+            state.Journal ??= new List<JournalEntry>();
+            state.EnactedLawIds ??= new List<string>();
+            state.Groups ??= new List<GroupState>();
+            state.History ??= new List<MonthRecord>();
+        }
+
+        private static void AddSections(GameState state)
+        {
+            state.Journal = new List<JournalEntry>();
+            state.EnactedLawIds = new List<string>();
+            state.LastLawMonth = GameState.Never;
+            state.LastArmyOrderMonth = GameState.Never;
+            state.LastRearmMonth = GameState.Never;
+            state.LoanDue = 0d;
+            state.LoanDueMonth = GameState.Never;
+            state.LastIntelMonth = GameState.Never;
+            state.CrisisArmyBonus = 0f;
+            state.CrisisBonusUntilMonth = GameState.Never;
+            state.ForecastEventId = string.Empty;
+            state.ForecastEventMonth = GameState.Never;
+        }
+
+        private static void AddSociety(GameState state)
+        {
+            state.Inflation = 0f;
+            state.Unemployment = 0f;
+            state.Groups = new List<GroupState>();
+            state.History = new List<MonthRecord>();
+        }
+    }
+}

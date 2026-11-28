@@ -34,6 +34,8 @@ MonoBehaviour:
   _startTreasuryBillions: 0
   _startApproval: 0
   _startArmy: 0
+  _startInflation: 0.05
+  _startUnemployment: 0.06
   _mapColor: {r: 0.3686, g: 0.3255, b: 0.4706, a: 1}
   _labelSize: 0.32
   _labelPosition: {x: 56, y: 53.8}

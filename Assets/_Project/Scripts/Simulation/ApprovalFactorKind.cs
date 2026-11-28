@@ -11,6 +11,9 @@ namespace PresidentSimulator.Simulation
         Security,
         Fatigue,
         Science,
-        Laws
+        Laws,
+        Inflation,
+        Unemployment,
+        Society
     }
 }

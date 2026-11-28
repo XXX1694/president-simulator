@@ -27,16 +27,97 @@ MonoBehaviour:
   _debtAnnualInterest: 0.08
   _shockBaseAmplitude: 0.01
   _shockAmplitudePerYear: 0.01
+  _baseInflation: 0.045
+  _deficitInflation: 0.3
+  _surplusDisinflation: 0.2
+  _overheatInflation: 0.8
+  _potentialGrowth: 0.045
+  _loanInflation: 0.005
+  _inflationInertia: 0.2
+  _toleratedInflation: 0.06
+  _inflationApprovalPenaltyPerPoint: 1
+  _highInflation: 0.1
+  _inflationGrowthDrag: 0.15
+  _inflationInterestPass: 1
+  _minInflation: 0.005
+  _maxInflation: 0.6
+  _naturalUnemployment: 0.06
+  _trendGrowth: 0.03
+  _okunFactor: 0.5
+  _taxWedge: 0.15
+  _unemploymentInertia: 0.12
+  _toleratedUnemployment: 0.075
+  _unemploymentApprovalPenaltyPerPoint: 0.8
+  _minUnemployment: 0.02
+  _maxUnemployment: 0.3
+  _groupInertia: 0.2
+  _groupMoodMargin: 8
+  _maxGroupOffset: 40
   _baseApproval: 38
   _socialApprovalPerPoint: 2
   _taxApprovalPenaltyPerPoint: 1.2
   _growthApprovalPerPoint: 2.5
+  _growthSoftCap: 0.06
+  _growthApprovalAboveCap: 0.5
   _debtApprovalPenaltyPerPoint: 0.5
   _secureArmyLevel: 30
   _insecurityApprovalPenaltyPerPoint: 0.4
   _approvalInertia: 0.25
+  _socialSoftCap: 0.1
+  _socialApprovalAboveCap: 0.25
+  _taxCutApprovalShare: 0.5
+  _approvalFatiguePerYear: 2.5
+  _toleratedDeficit: 0.03
+  _deficitApprovalPenaltyPerPoint: 0.25
+  _easyApprovalBonus: 4.5
+  _hardApprovalPenalty: 3
+  _easyPressureMultiplier: 0.5
+  _hardPressureMultiplier: 1.5
   _armyPerDefensePoint: 8
   _armyInertia: 0.15
+  _tradeGrowthBonus: 0.004
+  _securityArmyBonus: 8
+  _tradeRelationRequired: 30
+  _securityRelationRequired: 50
+  _treatyRelationGain: 5
+  _aidCostShare: 0.008
+  _referenceGdpBillions: 260
+  _aidRelationGain: 10
+  _pressureApprovalGain: 1.5
+  _hostileGrowthPenalty: 0.008
+  _hostileSecurityDemand: 10
+  _pressureRelationLoss: 15
+  _researchBasePoints: 1
+  _researchPointsPerSpendingPoint: 0.5
+  _eventIntervalMonths: 2
+  _lawIntervalMonths: 6
+  _drillsCostShare: 0.002
+  _drillsArmyGain: 3
+  _rearmCostShare: 0.008
+  _rearmArmyGain: 10
+  _rearmCooldownMonths: 6
+  _downsizeArmyLoss: 8
+  _downsizeRefundShare: 0.004
+  _downsizeApprovalLoss: 2
+  _loanShare: 0.05
+  _loanPremium: 0.12
+  _loanTermMonths: 12
+  _forecastCostShare: 0.001
+  _counterIntelCostShare: 0.003
+  _counterIntelArmyBonus: 10
+  _counterIntelMonths: 6
+  _influenceCostShare: 0.004
+  _influenceRelationGain: 8
+  _influenceExposureChance: 0.25
+  _exposureRelationLoss: 10
+  _exposureApprovalLoss: 3
+  _alertApprovalMargin: 10
+  _alertMonthsLeft: 12
+  _alertHostileRelation: -30
+  _electionMemoryWeight: 0.35
+  _deficitStimulus: 0.1
+  _stimulusCap: 0.015
+  _surplusDrag: 0.15
   _bankruptcyDebtRatio: 0.6
   _oustedApproval: 20
   _reelectionApproval: 50

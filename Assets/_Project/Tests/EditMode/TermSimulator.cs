@@ -8,6 +8,7 @@ using PresidentSimulator.Laws;
 using PresidentSimulator.Military;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Simulation;
+using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
 
 namespace PresidentSimulator.Tests
@@ -22,7 +23,7 @@ namespace PresidentSimulator.Tests
         private readonly Func<string, LeaderTemperament> _temperamentOf;
         private readonly IReadOnlyList<LawDefinition> _laws;
 
-        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises, Func<string, LeaderTemperament> temperamentOf, IReadOnlyList<LawDefinition> laws = null)
+        public TermSimulator(BalanceConfig config, IReadOnlyList<TechDefinition> techs, IReadOnlyList<EventDefinition> events, IReadOnlyList<PromiseDefinition> promises, Func<string, LeaderTemperament> temperamentOf, IReadOnlyList<LawDefinition> laws = null, IReadOnlyList<SocialGroupDefinition> groups = null)
         {
             _config = config;
             _techs = techs;
@@ -30,7 +31,7 @@ namespace PresidentSimulator.Tests
             _promises = promises;
             _temperamentOf = temperamentOf;
             _laws = laws;
-            _resolver = new TurnResolver(config, techs, promises, laws);
+            _resolver = new TurnResolver(config, techs, promises, laws, groups);
             Diplomacy = new DiplomacyRules(config);
             Army = new ArmyRules(config);
             Loans = new LoanRules(config);
@@ -64,6 +65,7 @@ namespace PresidentSimulator.Tests
                     continue;
 
                 var picked = EventRules.Pick(state, _events);
+                state.PendingEventId = picked != null ? picked.Id : string.Empty;
                 if (picked != null)
                     EventRules.Resolve(state, picked, picked.Choices[chooseEvent(state, picked)], _config);
             }

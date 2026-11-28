@@ -22,6 +22,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private StatRow[] _growth = Array.Empty<StatRow>();
         [SerializeField] private StatRow _growthTotal;
         [SerializeField] private ActionButton _loan;
+        [SerializeField] private StatRow _inflation;
+        [SerializeField] private StatRow _unemployment;
 
         private LoanRules _rules;
         private GameState _state;
@@ -37,6 +39,7 @@ namespace PresidentSimulator.UI
             _state = state;
             ShowBudget(resolver.Budget(state));
             ShowGrowth(resolver);
+            ShowIndicators(resolver.Forecast(state));
             ShowLoan();
         }
 
@@ -77,6 +80,12 @@ namespace PresidentSimulator.UI
             }
 
             _growthTotal.Show(Format.SignedPercentage(total), _palette.Tone(total, _palette.Text));
+        }
+
+        private void ShowIndicators(Forecast forecast)
+        {
+            _inflation.Show($"{Format.Rate(_state.Inflation)} → {Format.Rate(forecast.InflationTarget)}", _state.Inflation > _balance.ToleratedInflation ? _palette.Warning : _palette.Text);
+            _unemployment.Show($"{Format.Rate(_state.Unemployment)} → {Format.Rate(forecast.UnemploymentTarget)}", _state.Unemployment > _balance.ToleratedUnemployment ? _palette.Warning : _palette.Text);
         }
 
         private void ShowLoan()

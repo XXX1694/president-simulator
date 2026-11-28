@@ -26,11 +26,45 @@ namespace PresidentSimulator.Simulation
         [SerializeField] private float _shockBaseAmplitude = 0.01f;
         [SerializeField] private float _shockAmplitudePerYear = 0.01f;
 
+        [Header("Inflation (annual rates)")]
+        [SerializeField, Range(0f, 0.3f)] private float _baseInflation = 0.045f;
+        [SerializeField, Min(0f)] private float _deficitInflation = 0.3f;
+        [SerializeField, Min(0f)] private float _surplusDisinflation = 0.2f;
+        [SerializeField, Min(0f)] private float _overheatInflation = 0.8f;
+        [SerializeField, Range(0f, 0.3f)] private float _potentialGrowth = 0.045f;
+        [SerializeField, Range(0f, 0.1f)] private float _loanInflation = 0.005f;
+        [SerializeField, Range(0f, 1f)] private float _inflationInertia = 0.2f;
+        [SerializeField, Range(0f, 0.3f)] private float _toleratedInflation = 0.06f;
+        [SerializeField, Min(0f)] private float _inflationApprovalPenaltyPerPoint = 1f;
+        [SerializeField, Range(0f, 0.5f)] private float _highInflation = 0.1f;
+        [SerializeField, Min(0f)] private float _inflationGrowthDrag = 0.15f;
+        [SerializeField, Min(0f)] private float _inflationInterestPass = 1f;
+        [SerializeField, Range(0f, 0.1f)] private float _minInflation = 0.005f;
+        [SerializeField, Range(0.1f, 1f)] private float _maxInflation = 0.6f;
+
+        [Header("Unemployment")]
+        [SerializeField, Range(0f, 0.3f)] private float _naturalUnemployment = 0.06f;
+        [SerializeField, Range(0f, 0.3f)] private float _trendGrowth = 0.03f;
+        [SerializeField, Min(0f)] private float _okunFactor = 0.5f;
+        [SerializeField, Min(0f)] private float _taxWedge = 0.15f;
+        [SerializeField, Range(0f, 1f)] private float _unemploymentInertia = 0.12f;
+        [SerializeField, Range(0f, 0.3f)] private float _toleratedUnemployment = 0.075f;
+        [SerializeField, Min(0f)] private float _unemploymentApprovalPenaltyPerPoint = 0.8f;
+        [SerializeField, Range(0f, 0.1f)] private float _minUnemployment = 0.02f;
+        [SerializeField, Range(0.1f, 1f)] private float _maxUnemployment = 0.3f;
+
+        [Header("Society")]
+        [SerializeField, Range(0f, 1f)] private float _groupInertia = 0.2f;
+        [SerializeField, Range(0f, 50f)] private float _groupMoodMargin = 8f;
+        [SerializeField, Range(0f, 100f)] private float _maxGroupOffset = 40f;
+
         [Header("Approval (points per percent of GDP)")]
         [SerializeField] private float _baseApproval = 40f;
         [SerializeField] private float _socialApprovalPerPoint = 2f;
         [SerializeField] private float _taxApprovalPenaltyPerPoint = 1.2f;
         [SerializeField] private float _growthApprovalPerPoint = 2.5f;
+        [SerializeField, Range(0f, 0.3f)] private float _growthSoftCap = 0.06f;
+        [SerializeField, Min(0f)] private float _growthApprovalAboveCap = 0.5f;
         [SerializeField] private float _debtApprovalPenaltyPerPoint = 0.4f;
         [SerializeField] private float _secureArmyLevel = 30f;
         [SerializeField] private float _insecurityApprovalPenaltyPerPoint = 0.4f;
@@ -40,10 +74,10 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Range(0f, 1f)] private float _taxCutApprovalShare = 0.5f;
         [SerializeField] private float _approvalFatiguePerYear = 2.5f;
         [SerializeField, Range(0f, 1f)] private float _toleratedDeficit = 0.03f;
-        [SerializeField] private float _deficitApprovalPenaltyPerPoint = 0.5f;
+        [SerializeField] private float _deficitApprovalPenaltyPerPoint = 0.25f;
 
         [Header("Difficulty")]
-        [SerializeField] private float _easyApprovalBonus = 6f;
+        [SerializeField] private float _easyApprovalBonus = 4.5f;
         [SerializeField] private float _hardApprovalPenalty = 3f;
         [SerializeField] private float _easyPressureMultiplier = 0.5f;
         [SerializeField] private float _hardPressureMultiplier = 1.5f;
@@ -107,11 +141,45 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(1)] private int _alertMonthsLeft = 12;
         [SerializeField, Range(-100, 0)] private int _alertHostileRelation = -30;
 
+        [Header("Election")]
+        [SerializeField, Range(0f, 1f)] private float _electionMemoryWeight = 0.35f;
+
+        [Header("Demand")]
+        [SerializeField, Min(0f)] private float _deficitStimulus = 0.1f;
+        [SerializeField, Range(0f, 0.1f)] private float _stimulusCap = 0.015f;
+        [SerializeField, Min(0f)] private float _surplusDrag = 0.15f;
+
         [Header("Game over")]
         [SerializeField, Range(0f, 1f)] private float _bankruptcyDebtRatio = 0.6f;
         [SerializeField, Range(0f, 100f)] private float _oustedApproval = 20f;
         [SerializeField, Range(0f, 100f)] private float _reelectionApproval = 50f;
 
+        public float BaseInflation => _baseInflation;
+        public float DeficitInflation => _deficitInflation;
+        public float SurplusDisinflation => _surplusDisinflation;
+        public float OverheatInflation => _overheatInflation;
+        public float PotentialGrowth => _potentialGrowth;
+        public float LoanInflation => _loanInflation;
+        public float InflationInertia => _inflationInertia;
+        public float ToleratedInflation => _toleratedInflation;
+        public float InflationApprovalPenaltyPerPoint => _inflationApprovalPenaltyPerPoint;
+        public float HighInflation => _highInflation;
+        public float InflationGrowthDrag => _inflationGrowthDrag;
+        public float InflationInterestPass => _inflationInterestPass;
+        public float MinInflation => _minInflation;
+        public float MaxInflation => _maxInflation;
+        public float NaturalUnemployment => _naturalUnemployment;
+        public float TrendGrowth => _trendGrowth;
+        public float OkunFactor => _okunFactor;
+        public float TaxWedge => _taxWedge;
+        public float UnemploymentInertia => _unemploymentInertia;
+        public float ToleratedUnemployment => _toleratedUnemployment;
+        public float UnemploymentApprovalPenaltyPerPoint => _unemploymentApprovalPenaltyPerPoint;
+        public float MinUnemployment => _minUnemployment;
+        public float MaxUnemployment => _maxUnemployment;
+        public float GroupInertia => _groupInertia;
+        public float GroupMoodMargin => _groupMoodMargin;
+        public float MaxGroupOffset => _maxGroupOffset;
         public int LawIntervalMonths => _lawIntervalMonths;
         public float DrillsCostShare => _drillsCostShare;
         public float DrillsArmyGain => _drillsArmyGain;
@@ -168,6 +236,12 @@ namespace PresidentSimulator.Simulation
         public float SocialApprovalPerPoint => _socialApprovalPerPoint;
         public float TaxApprovalPenaltyPerPoint => _taxApprovalPenaltyPerPoint;
         public float GrowthApprovalPerPoint => _growthApprovalPerPoint;
+        public float GrowthSoftCap => _growthSoftCap;
+        public float ElectionMemoryWeight => _electionMemoryWeight;
+        public float DeficitStimulus => _deficitStimulus;
+        public float StimulusCap => _stimulusCap;
+        public float SurplusDrag => _surplusDrag;
+        public float GrowthApprovalAboveCap => _growthApprovalAboveCap;
         public float DebtApprovalPenaltyPerPoint => _debtApprovalPenaltyPerPoint;
         public float SecureArmyLevel => _secureArmyLevel;
         public float InsecurityApprovalPenaltyPerPoint => _insecurityApprovalPenaltyPerPoint;

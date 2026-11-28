@@ -8,6 +8,9 @@ namespace PresidentSimulator.Simulation
         Trade,
         Hostility,
         Science,
-        Laws
+        Laws,
+        Inflation,
+        Society,
+        Demand
     }
 }

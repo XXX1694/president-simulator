@@ -5,7 +5,6 @@ using PresidentSimulator.Core;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
 using PresidentSimulator.Journal;
-using PresidentSimulator.Laws;
 using PresidentSimulator.Save;
 using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
@@ -25,6 +24,7 @@ namespace PresidentSimulator.UI
     {
         [SerializeField] private MapDefinition _map;
         [SerializeField] private BalanceConfig _balance;
+        [SerializeField] private GameContent _content;
         [SerializeField] private InputActionAsset _input;
         [SerializeField] private GlobeView _globe;
         [SerializeField] private TopBar _topBar;
@@ -37,15 +37,11 @@ namespace PresidentSimulator.UI
         [SerializeField] private EndScreen _end;
         [SerializeField] private NegotiationScreen _negotiation;
         [SerializeField] private EventPopup _eventPopup;
-        [SerializeField] private EventDefinition[] _events = Array.Empty<EventDefinition>();
         [SerializeField] private ApprovalPanel _approvalPanel;
         [SerializeField] private PromisePopup _promisePopup;
         [SerializeField] private PromiseTracker _promiseTracker;
-        [SerializeField] private PromiseDefinition[] _promises = Array.Empty<PromiseDefinition>();
         [SerializeField] private TechScreen _techScreen;
         [SerializeField] private Button _techButton;
-        [SerializeField] private TechDefinition[] _techs = Array.Empty<TechDefinition>();
-        [SerializeField] private LawDefinition[] _laws = Array.Empty<LawDefinition>();
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
@@ -62,6 +58,9 @@ namespace PresidentSimulator.UI
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
+
+        private const string SaveFailedTitle = "Не удалось сохранить";
+        private const string SaveFailedBody = "Проверьте место на диске";
 
         private SaveSystem _saves;
         private TurnResolver _resolver;
@@ -80,7 +79,7 @@ namespace PresidentSimulator.UI
         private void Awake()
         {
             _saves = SaveSystem.CreateDefault();
-            _resolver = new TurnResolver(_balance, _techs, _promises, _laws);
+            _resolver = new TurnResolver(_balance, _content.Techs, _content.Promises, _content.Laws, _content.Groups);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
@@ -145,7 +144,7 @@ namespace PresidentSimulator.UI
 
         public void EndMonth()
         {
-            if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId) || PromiseRules.NeedsChoice(_state, _promises))
+            if (_state == null || _state.IsOver || !string.IsNullOrEmpty(_state.PendingEventId) || PromiseRules.NeedsChoice(_state, _content.Promises))
                 return;
 
             var report = _resolver.Advance(_state);
@@ -156,18 +155,18 @@ namespace PresidentSimulator.UI
                 _toast.Hide();
                 AudioDirector.Play(_state.Outcome == GameOutcome.Reelected ? SoundId.Victory : SoundId.Defeat);
                 _approvalPanel.Hide();
-                _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1), RegisterRecord(), PromiseRules.Find(_promises, _state.PromiseId));
+                _end.Show(_state, GameCalendar.Format(_balance.StartYear, _state.Month - 1), RegisterRecord(), PromiseRules.Find(_content.Promises, _state.PromiseId));
                 return;
             }
 
             if (EventRules.IsEventMonth(_state, _balance))
-                _state.PendingEventId = EventRules.Pick(_state, _events)?.Id;
+                _state.PendingEventId = EventRules.Pick(_state, _content.Events)?.Id;
 
-            Autosave();
             _mapDock.CloseAll();
             RefreshAll();
             AudioDirector.Play(string.IsNullOrEmpty(report.CompletedTech) ? SoundId.MonthEnd : SoundId.Research);
             _toast.ShowReport(report, GameCalendar.Format(_balance.StartYear, _state.Month));
+            Autosave();
             ClearSelection();
             ShowPendingEvent();
         }
@@ -180,6 +179,7 @@ namespace PresidentSimulator.UI
             if (wantsContinue && _saves.TryLoad(out var saved) && _map.FindCountry(saved.CountryId) != null)
             {
                 saved.Policy.Sanitize(_balance);
+                NewGameFactory.Prepare(saved, _map.FindCountry(saved.CountryId), _balance, _content.Groups);
                 StartSession(saved);
                 return;
             }
@@ -190,7 +190,7 @@ namespace PresidentSimulator.UI
         private void StartNewTerm()
         {
             var country = _map.FindCountry(GameSession.CountryId) ?? _map.FindPlayableCountry();
-            var state = NewGameFactory.Create(country, _map.Countries, _balance, Environment.TickCount, GameSession.Difficulty);
+            var state = NewGameFactory.Create(country, _map.Countries, _balance, Environment.TickCount, GameSession.Difficulty, _content.Groups);
             _saves.Save(state);
             _end.Hide();
             OnModalClosed();
@@ -207,11 +207,12 @@ namespace PresidentSimulator.UI
             _globe.Select(null);
             _countryPanel.Hide();
             _policy.Bind(_state.Policy);
+            EventRules.ClearUnknownPending(_state, _content.Events);
             RefreshAll();
             ClearSelection();
             ShowPendingEvent();
-            if (PromiseRules.NeedsChoice(_state, _promises))
-                _promisePopup.Show(PromiseRules.Offer(_state, _promises));
+            if (PromiseRules.NeedsChoice(_state, _content.Promises))
+                _promisePopup.Show(PromiseRules.Offer(_state, _content.Promises));
         }
 
         private void OnPromiseChosen(PromiseDefinition promise)
@@ -226,13 +227,13 @@ namespace PresidentSimulator.UI
 
         private void Autosave()
         {
-            if (SettingsService.Current.Autosave)
-                _saves.Save(_state);
+            if (SettingsService.Current.Autosave && !_saves.Save(_state))
+                _toast.Show(SaveFailedTitle, SaveFailedBody);
         }
 
         private void ShowPendingEvent()
         {
-            var pending = EventRules.Find(_events, _state.PendingEventId);
+            var pending = EventRules.Find(_content.Events, _state.PendingEventId);
             if (pending == null)
                 return;
 
@@ -242,7 +243,7 @@ namespace PresidentSimulator.UI
 
         private void OnEventChosen(EventChoice choice)
         {
-            EventRules.Resolve(_state, EventRules.Find(_events, _state.PendingEventId), choice, _balance);
+            EventRules.Resolve(_state, EventRules.Find(_content.Events, _state.PendingEventId), choice, _balance);
             Autosave();
             RefreshAll();
             OnModalClosed();
@@ -264,7 +265,7 @@ namespace PresidentSimulator.UI
         private void OpenTech()
         {
             if (!IsModalOpen)
-                _techScreen.Show(_state, LawRules.Effects(_state, _laws).Research);
+                _techScreen.Show(_state, _resolver.ResearchBonus(_state));
         }
 
         private void OnDiplomacyChanged()
@@ -287,22 +288,22 @@ namespace PresidentSimulator.UI
         private void RefreshForecast()
         {
             _policy.ShowForecast(_resolver.Forecast(_state), _state);
-            _approvalPanel.Bind(_resolver, _state);
-            var promise = PromiseRules.Find(_promises, _state.PromiseId);
+            _approvalPanel.Bind(_resolver, _state, _content.Groups);
+            var promise = PromiseRules.Find(_content.Promises, _state.PromiseId);
             _promiseTracker.Bind(_state, promise);
             _economy.Bind(_state, _resolver);
             _army.Bind(_state, _resolver);
-            _lawsPanel.Bind(_state, _laws);
-            _intel.Bind(_state, _map, _events);
+            _lawsPanel.Bind(_state, _content.Laws);
+            _intel.Bind(_state, _map, _content.Events);
             _journal.Bind(_state);
-            _alerts.Bind(AlertRules.Evaluate(_state, _balance, _techs, promise, CountryName));
+            _alerts.Bind(AlertRules.Evaluate(_state, _balance, _content.Techs, promise, CountryName, _content.Groups));
             ShowResearch();
             _globe.ShowRelations(RelationOf);
         }
 
         private void ShowResearch()
         {
-            var active = TechRules.Find(_techs, _state.ActiveTechId);
+            var active = TechRules.Find(_content.Techs, _state.ActiveTechId);
             _topBar.ShowResearch(active != null, active != null ? TechRules.Points(_state, active) / active.Cost : 0f);
         }
 
@@ -349,8 +350,10 @@ namespace PresidentSimulator.UI
 
         private void SaveManually()
         {
-            _saves.Save(_state);
-            _toast.Show("Игра сохранена", GameCalendar.Format(_balance.StartYear, _state.Month));
+            if (_saves.Save(_state))
+                _toast.Show("Игра сохранена", GameCalendar.Format(_balance.StartYear, _state.Month));
+            else
+                _toast.Show(SaveFailedTitle, SaveFailedBody);
         }
 
         private void ConfirmExitToMenu()

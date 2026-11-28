@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f5f202ab7ab49918b6374a06ef5f757, type: 3}
+  m_Name: Workers
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Society.SocialGroupDefinition
+  _id: Workers
+  _title: "\u0420\u0430\u0431\u043E\u0447\u0438\u0435"
+  _share: 0.3
+  _socialSpending: 1.2
+  _taxes: -0.4
+  _defenseSpending: 0
+  _investment: 0.3
+  _growth: 0.5
+  _inflation: -1
+  _unemployment: -1.5
+  _support:
+    _growth: 0.002
+    _approval: 0
+    _army: 0
+    _research: 0
+  _discontent:
+    _growth: -0.006
+    _approval: 0
+    _army: 0
+    _research: 0
