@@ -60,6 +60,26 @@ namespace PresidentSimulator.Tests
             (0.14f, 0.21f, 0.3f, 0.3f, 0f)
         };
         private const int DebtTailLoanMonth = 24;
+
+        private static readonly (int FromMonth, float Tax, float Spending, float Economy, float Social, float Defense)[] BestSteadySchedule =
+        {
+            (0, 0.18f, 0.16f, 0.6f, 0.3f, 0.3f),
+            (10, 0.18f, 0.15f, 0.2f, 0.6f, 0.3f),
+            (20, 0.18f, 0.17f, 0.2f, 0.6f, 0.3f),
+            (30, 0.14f, 0.16f, 0.2f, 1f, 0.4f),
+            (40, 0.13f, 0.17f, 0.3f, 1f, 0.4f),
+            (46, 0.14f, 0.21f, 0.3f, 0.3f, 0f)
+        };
+        private const int BestSteadyLoanMonth = 12;
+
+        private static readonly (int FromMonth, float Tax, float Spending, float Economy, float Social, float Defense)[] BestReactingSchedule =
+        {
+            (0, 0.27f, 0.19f, 1f, 0.6f, 0.6f),
+            (10, 0.23f, 0.18f, 0.3f, 1f, 0.3f),
+            (20, 0.23f, 0.19f, 0.6f, 1f, 0.3f),
+            (30, 0.16f, 0.19f, 0.3f, 1f, 0.6f)
+        };
+        private const int BestReactingLoanMonth = 18;
         private const int TunedSegmentMonths = 10;
         private const int TunedTailMonth = 44;
         private const int TunedLoanMonth = 6;
@@ -86,6 +106,8 @@ namespace PresidentSimulator.Tests
         private const int GiftGap = 10;
         private const int GiftEdge = 12;
         private const int TailEdge = 6;
+        private const float ReactingMargin = 2f;
+        private const int ReactionShareOfWins = 2;
         private const int SimpleGiftEdge = 8;
         private const int ScheduleWinsOnHard = 5;
         private const int MoodMonthsShare = 5;
@@ -204,6 +226,17 @@ namespace PresidentSimulator.Tests
                 Assert.That(Count(with, GameOutcome.Reelected), Is.GreaterThanOrEqualTo(Count(without, GameOutcome.Reelected) + edge), steady.Method.Name);
                 Assert.That(Count(without, GameOutcome.Reelected), Is.LessThanOrEqualTo(SteadyWinsOnHard * without.Count / Hundred), steady.Method.Name);
             }
+        }
+
+        [Test]
+        public void BestReactingPlan_FinishesWithMoreMarginThanBestSteadyPlanOnHard()
+        {
+            var steady = RunWide(BestSteady, Difficulty.Hard, null, SafePromise, LongRunSeeds);
+            var reacting = RunWide(BestReacting, Difficulty.Hard, null, ArmyPromise, LongRunSeeds);
+            var blind = RunWide(BestReactingWithoutReaction, Difficulty.Hard, null, ArmyPromise, LongRunSeeds);
+
+            Assert.That(reacting.Average(state => state.ElectionResult), Is.GreaterThanOrEqualTo(steady.Average(state => state.ElectionResult) + ReactingMargin));
+            Assert.That(Count(blind, GameOutcome.Reelected) * ReactionShareOfWins, Is.LessThanOrEqualTo(Count(reacting, GameOutcome.Reelected)));
         }
 
         [Test]
@@ -425,6 +458,7 @@ namespace PresidentSimulator.Tests
                     ("good", GoodBudget), ("good + market", GoodBudgetFollowingMarket), ("good + unemployment", GoodBudgetRelievingUnemployment),
                     ("small", SmallState), ("small + market", SmallStateWatchingMarket),
                     ("simple", EngagedPlus), ("simple + market", EngagedPlusWatchingMarket),
+                    ("best steady schedule", BestSteady), ("best reacting schedule", BestReacting), ("best reacting schedule without reaction", BestReactingWithoutReaction),
                     ("debt tail schedule", DebtTailSchedule), ("debt tail schedule + market", (state, sim) => { DebtTailSchedule(state, sim); FollowMarket(state, sim); }),
                     ("debt tail schedule without tail", DebtTailScheduleWithoutTail), ("debt tail schedule without tail + market", (state, sim) => { DebtTailScheduleWithoutTail(state, sim); FollowMarket(state, sim); })
                 };
@@ -435,7 +469,7 @@ namespace PresidentSimulator.Tests
                     var vote = 0d;
                     for (var first = 1; first <= 81; first += Seeds)
                     {
-                        var games = RunWide(play, difficulty, null, name.StartsWith("debt tail") ? SciencePromise : SafePromise, Seeds, first);
+                        var games = RunWide(play, difficulty, null, name.StartsWith("debt tail") ? SciencePromise : name.StartsWith("best reacting") ? ArmyPromise : SafePromise, Seeds, first);
                         wins += Count(games, GameOutcome.Reelected);
                         vote += games.Average(s => s.ElectionResult);
                         line.Append($" {Count(games, GameOutcome.Reelected)}");
@@ -727,6 +761,83 @@ namespace PresidentSimulator.Tests
             Apply(state, TunedPlans[state.Month >= TunedTailMonth ? TunedPlans.Length - 1 : Math.Min(state.Month / TunedSegmentMonths, TunedPlans.Length - 2)]);
             if (state.Month == TunedLoanMonth)
                 sim.Loans.TryTake(state);
+        }
+
+        private static PromiseDefinition ArmyPromise(List<PromiseDefinition> offers)
+        {
+            return offers.OrderBy(offer => offer.Kind switch
+            {
+                PromiseKind.Army => 0,
+                PromiseKind.TreatyCount => 1,
+                PromiseKind.TechCount => 2,
+                PromiseKind.GdpGrowth => 3,
+                PromiseKind.Friends => 4,
+                _ => 5
+            }).First();
+        }
+
+        private static void EngagedWithLaws(GameState state, TermSimulator sim)
+        {
+            Engaged(state, sim);
+
+            var reserve = state.Gdp * SafeReserveShare;
+            foreach (var law in sim.Laws)
+            {
+                var helps = law.GrowthBonus > 0f || law.ApprovalBonus > 0f || law.ResearchBonus > 0f;
+                if (helps && state.Treasury - LawRules.Cost(state, law) > reserve && LawRules.TryEnact(state, law, sim.Config))
+                    break;
+            }
+
+            if (state.Treasury < 0d)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void Follow(GameState state, (int FromMonth, float Tax, float Spending, float Economy, float Social, float Defense)[] schedule)
+        {
+            var plan = schedule[0];
+            foreach (var step in schedule)
+            {
+                if (state.Month >= step.FromMonth)
+                    plan = step;
+            }
+
+            Apply(state, (plan.Tax, plan.Spending, plan.Economy, plan.Social, plan.Defense));
+        }
+
+        private static void BestSteady(GameState state, TermSimulator sim)
+        {
+            EngagedWithLaws(state, sim);
+            Follow(state, BestSteadySchedule);
+            if (state.Month == BestSteadyLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void BestReactingWithoutReaction(GameState state, TermSimulator sim)
+        {
+            EngagedWithLaws(state, sim);
+            Follow(state, BestReactingSchedule);
+            if (state.Month == BestReactingLoanMonth)
+                sim.Loans.TryTake(state);
+        }
+
+        private static void BestReacting(GameState state, TermSimulator sim)
+        {
+            BestReactingWithoutReaction(state, sim);
+            var policy = state.Policy;
+            if (state.MarketIndex < -sim.Config.MarketPhaseThreshold)
+            {
+                policy.TaxRate -= 0.05f;
+                policy.SpendingRate += 0.02f;
+                policy.EconomyWeight = Mathf.Clamp01(policy.EconomyWeight - 0.2f);
+                policy.SocialWeight = Mathf.Clamp01(policy.SocialWeight + 0.2f);
+            }
+            else if (state.MarketIndex > sim.Config.MarketPhaseThreshold)
+            {
+                policy.SpendingRate -= 0.01f;
+                policy.EconomyWeight = Mathf.Clamp01(policy.EconomyWeight - 0.4f);
+                policy.SocialWeight = Mathf.Clamp01(policy.SocialWeight + 0.6f);
+                policy.DefenseWeight = Mathf.Clamp01(policy.DefenseWeight + 0.2f);
+            }
         }
 
         private static void DebtTailSchedule(GameState state, TermSimulator sim)
