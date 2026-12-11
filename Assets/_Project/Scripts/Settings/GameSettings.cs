@@ -7,7 +7,7 @@ namespace PresidentSimulator.Settings
     public sealed class GameSettings
     {
         public const float MinUiScale = 0.8f;
-        public const float MaxUiScale = 1.3f;
+        public const float MaxUiScale = 1f;
 
         [field: SerializeField] public float MasterVolume { get; set; } = 0.8f;
         [field: SerializeField] public float MusicVolume { get; set; } = 0.6f;
