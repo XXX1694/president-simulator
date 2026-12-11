@@ -39,3 +39,6 @@
 | Шейдеры эффектов глобуса `GlobeArc` (дуги дипломатии), `GlobeOverlay` (волна и рябь на поверхности), `GlobeSpark` (искры салюта, точка рисуется в шейдере без текстуры), материалы к ним; частицы салюта — встроенная система частиц Unity без сторонних пакетов | свои | собственные | `Art/Globe/Shaders`, `Art/Globe/Materials`, `Prefabs/Globe/Globe.prefab` (Effects) | 2026-12-11 |
 | Портреты лидеров MNG, AZE, GEO, ARM, TUR, PAK, IND (512 px) | сгенерированы в Higgsfield (GPT Image 2.6), вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-12-11 |
 | `Check.png` (галочка изученной технологии, белая, 128 px) | своя, нарисована скриптом (Pillow) | собственная | `Art/Icons`, экран «Наука» | 2026-12-11 |
+| Флаги IQ, SY, NP, BD (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags`, `Art/Globe/Materials/Flag_*.mat` | 2026-12-11 |
+| Контуры Ирака, Сирии, Непала, Бангладеш (основной полигон, упрощение Дугласа — Пекера 0,02°) | Natural Earth `ne_50m_admin_0_countries`, github.com/nvkelso/natural-earth-vector | Public domain | `Data/World`, `Art/Globe/Meshes` | 2026-12-11 |
+| Портреты лидеров IRQ, SYR, NPL, BGD (512 px) | сгенерированы в Higgsfield (GPT Image 2.6), вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-12-11 |

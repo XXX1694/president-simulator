@@ -12,7 +12,9 @@ namespace PresidentSimulator.Tests
     {
         private const string MapPath = "Assets/_Project/Data/World/CentralAsiaMap.asset";
         private const string EventsFolder = "Assets/_Project/Data/Events";
-        private const int MinNeighbors = 2;
+        private const int MinNeighbors = 3;
+        private const int MaxNeighbors = 6;
+        private const int PlayableCount = 20;
         private const int Seed = 1;
 
         private MapDefinition _map;
@@ -43,6 +45,20 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Map_HasTwentyPlayableCountries()
+        {
+            Assert.That(_map.Countries.Count, Is.EqualTo(PlayableCount));
+            Assert.That(_map.PlayableCountries().Count, Is.EqualTo(PlayableCount));
+        }
+
+        [Test]
+        public void PlayableCountries_HaveFewEnoughNeighborsForDiplomacyPanel()
+        {
+            foreach (var country in _map.PlayableCountries())
+                Assert.That(country.Neighbors.Count, Is.LessThanOrEqualTo(MaxNeighbors), country.Id);
+        }
+
+        [Test]
         public void PlayableNeighbors_ListEachOther()
         {
             foreach (var country in _map.PlayableCountries())
@@ -57,11 +73,25 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Neighbors_AreHostileToEachOtherOnlyBothWays()
+        {
+            foreach (var country in _map.PlayableCountries())
+            {
+                foreach (var id in country.Neighbors)
+                {
+                    var neighbor = _map.FindCountry(id);
+                    Assert.That(neighbor.RelationTo(country.Id) < 0, Is.EqualTo(country.RelationTo(id) < 0), country.Id + " ↔ " + id);
+                }
+            }
+        }
+
+        [Test]
         public void PlayableCountries_HaveStartingData()
         {
             foreach (var country in _map.PlayableCountries())
             {
                 Assert.That(country.Flag, Is.Not.Null, country.Id);
+                Assert.That(country.Portrait, Is.Not.Null, country.Id);
                 Assert.That(country.LeaderName, Is.Not.Empty, country.Id);
                 Assert.That(country.LeaderTitle, Is.Not.Empty, country.Id);
                 Assert.That(country.StartGdpBillions, Is.GreaterThan(0d), country.Id);

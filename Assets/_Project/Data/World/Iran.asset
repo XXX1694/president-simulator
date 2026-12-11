@@ -16,9 +16,15 @@ MonoBehaviour:
   _displayName: "\u0418\u0440\u0430\u043D"
   _capital: "\u0422\u0435\u0433\u0435\u0440\u0430\u043D"
   _populationMillions: 89
-  _isPlayable: 0
+  _isPlayable: 1
   _flag: {fileID: 21300000, guid: 21157e0fbd53c424a8b2a2440340e138, type: 3}
-  _neighbors: []
+  _neighbors:
+  - TUR
+  - ARM
+  - AZE
+  - TKM
+  - PAK
+  - IRQ
   _portrait: {fileID: 21300000, guid: 52f9081e364614dbbabbd995a82f0575, type: 3}
   _portraitVideo: {fileID: 32900000, guid: d04124492619d4ea5b7f60ba5c66193d, type: 3}
   _leaderName: "\u0420\u0435\u0437\u0430 \u0424\u0430\u0440\u0430\u0445\u0430\u043D\u0438"
@@ -35,17 +41,21 @@ MonoBehaviour:
     _value: 5
   - _countryId: PAK
     _value: 5
+  - _countryId: TKM
+    _value: 20
+  - _countryId: IRQ
+    _value: 35
   _aidGainMultiplier: 0.9
   _pressureLossMultiplier: 1
   _tradeOffset: -10
   _securityOffset: 10
-  _startGdpBillions: 0
-  _startTreasuryBillions: 0
-  _startApproval: 0
-  _startArmy: 0
-  _startInflation: 0.05
-  _startUnemployment: 0.06
-  _resourceShare: 0.01
+  _startGdpBillions: 400
+  _startTreasuryBillions: 50
+  _startApproval: 50
+  _startArmy: 65
+  _startInflation: 0.12
+  _startUnemployment: 0.09
+  _resourceShare: 0.04
   _mapColor: {r: 0.2431, g: 0.4314, b: 0.549, a: 1}
   _labelSize: 0.26
   _labelPosition: {x: 54.5, y: 32.5}

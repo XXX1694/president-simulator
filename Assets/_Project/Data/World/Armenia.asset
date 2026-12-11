@@ -37,6 +37,8 @@ MonoBehaviour:
     _value: -10
   - _countryId: GEO
     _value: 30
+  - _countryId: IRN
+    _value: 30
   _aidGainMultiplier: 1.3
   _pressureLossMultiplier: 1.3
   _tradeOffset: 0
