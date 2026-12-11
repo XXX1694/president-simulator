@@ -147,6 +147,7 @@ namespace PresidentSimulator.UI
 
         private void Update()
         {
+            _globe.Effects.Held = IsModalOpen;
             if (IsModalOpen)
                 return;
 
@@ -397,6 +398,7 @@ namespace PresidentSimulator.UI
             _season.Bind(month, GameCalendar.Format(_balance.StartYear, month));
             _diplomacy.Bind(_state, _map);
             RefreshForecast();
+            _globe.Effects.Observe(_state, _balance);
             if (_countryPanel.IsOpen && _globe.Selected != null)
                 ShowCountry(_globe.Selected);
         }

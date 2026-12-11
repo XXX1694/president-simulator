@@ -6,6 +6,8 @@ Shader "PresidentSimulator/BorderLine"
         _Glow ("Glow", Range(0, 1)) = 0
         _GlowFalloff ("Glow falloff", Range(1, 6)) = 2.2
         _Brightness ("Core brightness", Range(1, 3)) = 1
+        _GlowColor ("Glow tint color", Color) = (1, 1, 1, 1)
+        _GlowTint ("Glow tint", Range(0, 1)) = 0
     }
     SubShader
     {
@@ -42,6 +44,8 @@ Shader "PresidentSimulator/BorderLine"
                 half _Glow;
                 half _GlowFalloff;
                 half _Brightness;
+                half4 _GlowColor;
+                half _GlowTint;
             CBUFFER_END
 
             Varyings Vert(Attributes input)
@@ -60,7 +64,8 @@ Shader "PresidentSimulator/BorderLine"
                 half core = 1 - smoothstep(_Core - smoothing, _Core + smoothing, across);
                 half glow = pow(saturate(1 - across), _GlowFalloff) * _Glow;
                 half alpha = saturate(core + glow * (1 - core));
-                half3 color = input.color.rgb * lerp(1, _Brightness, core);
+                half3 glowColor = lerp(input.color.rgb, _GlowColor.rgb, _GlowTint);
+                half3 color = lerp(glowColor, input.color.rgb * _Brightness, core);
                 return half4(color, alpha * input.color.a);
             }
             ENDHLSL
