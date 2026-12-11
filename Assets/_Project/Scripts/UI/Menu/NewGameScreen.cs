@@ -58,6 +58,14 @@ namespace PresidentSimulator.UI
 
         public void Hide() => _window.Hide();
 
+        public void Begin() => UiSubmit.TryPress(_start);
+
+        public void PressDifficulty(int index)
+        {
+            if (index >= 0 && index < _difficultyButtons.Length)
+                UiSubmit.TryPress(_difficultyButtons[index]);
+        }
+
         private void CreateCountryOptions()
         {
             _countryTemplate.gameObject.SetActive(false);

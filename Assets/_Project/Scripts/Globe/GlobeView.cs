@@ -76,6 +76,12 @@ namespace PresidentSimulator.Globe
             _focus = target;
         }
 
+        public void FlyTo(Vector2 geo, float distance)
+        {
+            FlyTo(geo);
+            _distance = Mathf.Clamp(distance, _minDistance, _maxDistance);
+        }
+
         public void SetPlayer(CountryDefinition player)
         {
             foreach (var country in _countries)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PresidentSimulator.Alerts;
 using PresidentSimulator.Audio;
+using PresidentSimulator.Controls;
 using PresidentSimulator.Core;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Events;
@@ -65,6 +66,7 @@ namespace PresidentSimulator.UI
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
+        [SerializeField, Min(0f)] private float _endTurnCooldown = 0.35f;
 
         private const string SaveFailedTitle = "Не удалось сохранить";
         private const string SaveFailedBody = "Диск заполнен или недоступен";
@@ -74,6 +76,7 @@ namespace PresidentSimulator.UI
         private GameState _state;
         private CountryDefinition _player;
         private InputAction _menuAction;
+        private InputAction _confirmAction;
         private InputAction _endTurnAction;
         private InputAction _panAction;
         private InputAction _zoomAction;
@@ -83,23 +86,29 @@ namespace PresidentSimulator.UI
         private Action _afterEvent;
         private List<Alert> _alerts = new();
         private MonthSummary _lastSummary;
+        private CooldownGate _endTurnGate;
 
         public GameState State => _state;
 
-        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen || _summary.IsOpen || _history.IsOpen;
+        public bool AcceptsHotkeys => _state != null && !IsModalOpen && _modalClosedFrame != Time.frameCount;
+
+        public bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen || _summary.IsOpen || _history.IsOpen;
 
         private void Awake()
         {
             _saves = SaveSystem.CreateDefault();
             _resolver = new TurnResolver(_balance, _content.Techs, _content.Promises, _content.Laws, _content.Groups);
             _tracker = new MonthTracker(_balance);
+            _endTurnGate = new CooldownGate(_endTurnCooldown);
+            ControlBindings.EnsureLoaded(_input);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
+            _confirmAction = _input.FindAction(InputActionNames.Confirm, true);
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
             _zoomAction = _input.FindAction(InputActionNames.Zoom, true);
             _historyAction = _input.FindAction(InputActionNames.History, true);
 
-            _endTurn.onClick.AddListener(EndMonth);
+            _endTurn.onClick.AddListener(RequestEndMonth);
             _menuButton.onClick.AddListener(_pause.Show);
             _globe.CountrySelected += OnCountrySelected;
             _diplomacy.Picked += OnNeighborPicked;
@@ -139,6 +148,7 @@ namespace PresidentSimulator.UI
         private void OnEnable()
         {
             _menuAction.performed += OnMenuAction;
+            _confirmAction.performed += OnConfirmAction;
             _endTurnAction.performed += OnEndTurnAction;
             _historyAction.performed += OnHistoryAction;
             _input.FindActionMap(InputActionNames.GameMap, true).Enable();
@@ -147,6 +157,7 @@ namespace PresidentSimulator.UI
         private void OnDisable()
         {
             _menuAction.performed -= OnMenuAction;
+            _confirmAction.performed -= OnConfirmAction;
             _endTurnAction.performed -= OnEndTurnAction;
             _historyAction.performed -= OnHistoryAction;
         }
@@ -159,6 +170,7 @@ namespace PresidentSimulator.UI
             if (IsModalOpen)
                 return;
 
+            UiSubmit.ClearSelection();
             var pan = _panAction.ReadValue<Vector2>();
             if (pan != Vector2.zero)
                 _globe.Rotate(-pan * (_keyboardPanSpeed * Time.unscaledDeltaTime));
@@ -166,6 +178,26 @@ namespace PresidentSimulator.UI
             var zoom = _zoomAction.ReadValue<float>();
             if (!Mathf.Approximately(zoom, 0f))
                 _globe.ZoomBy(Mathf.Pow(_keyboardZoomPerSecond, zoom * Time.unscaledDeltaTime));
+        }
+
+        public void RequestEndMonth()
+        {
+            if (_endTurnGate.TryPass(Time.unscaledTime))
+                EndMonth();
+        }
+
+        public void FocusPlayer()
+        {
+            if (_player != null)
+                _globe.FlyTo(_player.LabelPosition, _startDistance);
+        }
+
+        public void ToggleTech()
+        {
+            if (_techScreen.IsOpen)
+                _techScreen.Hide();
+            else if (AcceptsHotkeys)
+                OpenTech();
         }
 
         public void EndMonth()
@@ -594,6 +626,14 @@ namespace PresidentSimulator.UI
                 return;
             }
 
+            if (_sectionDock.AnyOpen || _mapDock.AnyOpen)
+            {
+                _sectionDock.CloseAll();
+                _mapDock.CloseAll();
+                AudioDirector.Play(SoundId.Back);
+                return;
+            }
+
             _pause.Show();
         }
 
@@ -618,14 +658,35 @@ namespace PresidentSimulator.UI
                 return;
             }
 
-            if (IsModalOpen || _modalClosedFrame == Time.frameCount)
+            if (AcceptsHotkeys)
+                RequestEndMonth();
+        }
+
+        private void OnConfirmAction(InputAction.CallbackContext context)
+        {
+            if (IsModalOpen && UiSubmit.TrySubmitSelected())
                 return;
 
-            var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-            if (selected != null && selected.GetComponent<Button>() != null)
+            if (_summary.IsOpen)
+                _summary.Dismiss();
+            else if (_end.IsOpen)
+                _end.RequestNewTerm();
+            else if (_confirm.IsOpen)
+                _confirm.Confirm();
+            else if (_settings.IsOpen)
+                _settings.Hide();
+            else if (_pause.IsOpen)
+                _pause.Hide();
+            else if (_eventPopup.IsOpen || _promisePopup.IsOpen)
                 return;
-
-            EndMonth();
+            else if (_negotiation.IsOpen)
+                _negotiation.Hide();
+            else if (_techScreen.IsOpen)
+                _techScreen.Hide();
+            else if (_history.IsOpen)
+                _history.Hide();
+            else if (AcceptsHotkeys)
+                RequestEndMonth();
         }
     }
 }

@@ -7368,6 +7368,7 @@ GameObject:
   - component: {fileID: 98558162}
   - component: {fileID: 98558164}
   - component: {fileID: 98558163}
+  - component: {fileID: 98558165}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -7494,6 +7495,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98558161}
   m_CullTransparentMesh: 1
+--- !u!114 &98558165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 98558161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 98558163}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 2
+  _title: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u043C\u0435\u0441\u044F\u0446"
 --- !u!1 &99110332
 GameObject:
   m_ObjectHideFlags: 0
@@ -17368,6 +17385,7 @@ GameObject:
   - component: {fileID: 260449892}
   - component: {fileID: 260449894}
   - component: {fileID: 260449893}
+  - component: {fileID: 260449895}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -17494,6 +17512,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 260449891}
   m_CullTransparentMesh: 1
+--- !u!114 &260449895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260449891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 260449893}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 22
+  _title: "\u0421\u0442\u043E\u043B\u0438\u0446\u044B"
 --- !u!1 &264850432
 GameObject:
   m_ObjectHideFlags: 0
@@ -29897,6 +29931,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.EventPopup
   _window: {fileID: 448360303}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
   _title: {fileID: 1758251874}
   _text: {fileID: 290745177}
   _art: {fileID: 2072406067}
@@ -32308,6 +32343,7 @@ GameObject:
   - component: {fileID: 487385357}
   - component: {fileID: 487385359}
   - component: {fileID: 487385358}
+  - component: {fileID: 487385360}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -32434,6 +32470,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 487385356}
   m_CullTransparentMesh: 1
+--- !u!114 &487385360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 487385356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 487385358}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 14
+  _title: "\u0410\u0440\u043C\u0438\u044F"
 --- !u!1 &487628003
 GameObject:
   m_ObjectHideFlags: 0
@@ -39269,7 +39321,7 @@ MonoBehaviour:
   m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_SubmitAction: {fileID: 0}
   m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
@@ -44717,6 +44769,7 @@ GameObject:
   m_Component:
   - component: {fileID: 692903417}
   - component: {fileID: 692903416}
+  - component: {fileID: 692903418}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -44777,6 +44830,7 @@ MonoBehaviour:
   _keyboardPanSpeed: 500
   _keyboardZoomPerSecond: 2
   _startDistance: 2.2
+  _endTurnCooldown: 0.35
 --- !u!4 &692903417
 Transform:
   m_ObjectHideFlags: 0
@@ -44792,6 +44846,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &692903418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692903415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36dbef095e42d44b4b4646fed0af8f10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.GameHotkeys
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _game: {fileID: 692903416}
+  _sectionDock: {fileID: 83432533}
+  _mapDock: {fileID: 1389479018}
+  _policy: {fileID: 1447884413}
+  _diplomacy: {fileID: 1181851849}
+  _economy: {fileID: 372514038}
+  _army: {fileID: 898660947}
+  _laws: {fileID: 707701989}
+  _intel: {fileID: 839561612}
+  _journal: {fileID: 1069874976}
+  _alerts: {fileID: 1252422615}
+  _layers: {fileID: 1389479012}
+  _event: {fileID: 448360305}
+  _promise: {fileID: 1660313967}
+  _negotiation: {fileID: 1819439935}
 --- !u!1 &695238225
 GameObject:
   m_ObjectHideFlags: 0
@@ -57150,6 +57232,7 @@ GameObject:
   - component: {fileID: 864211439}
   - component: {fileID: 864211441}
   - component: {fileID: 864211440}
+  - component: {fileID: 864211442}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -57276,6 +57359,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 864211438}
   m_CullTransparentMesh: 1
+--- !u!114 &864211442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864211438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 864211440}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 11
+  _title: "\u0414\u0438\u043F\u043B\u043E\u043C\u0430\u0442\u0438\u044F"
 --- !u!1 &865678902
 GameObject:
   m_ObjectHideFlags: 0
@@ -61076,6 +61175,7 @@ GameObject:
   - component: {fileID: 944566322}
   - component: {fileID: 944566324}
   - component: {fileID: 944566323}
+  - component: {fileID: 944566325}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -61202,6 +61302,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 944566321}
   m_CullTransparentMesh: 1
+--- !u!114 &944566325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944566321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 944566323}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 20
+  _title: "\u0426\u0432\u0435\u0442\u0430 \u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0439"
 --- !u!1 &944784588
 GameObject:
   m_ObjectHideFlags: 0
@@ -63313,6 +63429,7 @@ GameObject:
   - component: {fileID: 983041709}
   - component: {fileID: 983041711}
   - component: {fileID: 983041710}
+  - component: {fileID: 983041712}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -63439,6 +63556,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 983041708}
   m_CullTransparentMesh: 1
+--- !u!114 &983041712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 983041708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 983041710}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 10
+  _title: "\u041F\u043E\u043B\u0438\u0442\u0438\u043A\u0430"
 --- !u!1 &987758899
 GameObject:
   m_ObjectHideFlags: 0
@@ -72661,6 +72794,7 @@ GameObject:
   - component: {fileID: 1147246943}
   - component: {fileID: 1147246945}
   - component: {fileID: 1147246944}
+  - component: {fileID: 1147246946}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -72787,6 +72921,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1147246942}
   m_CullTransparentMesh: 1
+--- !u!114 &1147246946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147246942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1147246944}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 21
+  _title: "\u041F\u043E\u0434\u043F\u0438\u0441\u0438"
 --- !u!1 &1149341492
 GameObject:
   m_ObjectHideFlags: 0
@@ -81655,6 +81805,7 @@ GameObject:
   - component: {fileID: 1292552821}
   - component: {fileID: 1292552823}
   - component: {fileID: 1292552822}
+  - component: {fileID: 1292552824}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -81781,6 +81932,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1292552820}
   m_CullTransparentMesh: 1
+--- !u!114 &1292552824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1292552820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1292552822}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 18
+  _title: "\u041E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F"
 --- !u!1 &1293305789
 GameObject:
   m_ObjectHideFlags: 0
@@ -81792,6 +81959,7 @@ GameObject:
   - component: {fileID: 1293305790}
   - component: {fileID: 1293305792}
   - component: {fileID: 1293305791}
+  - component: {fileID: 1293305793}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -81918,6 +82086,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1293305789}
   m_CullTransparentMesh: 1
+--- !u!114 &1293305793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293305789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1293305791}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 16
+  _title: "\u0420\u0430\u0437\u0432\u0435\u0434\u043A\u0430"
 --- !u!1 &1294928803
 GameObject:
   m_ObjectHideFlags: 0
@@ -83026,6 +83210,7 @@ GameObject:
   - component: {fileID: 1305421820}
   - component: {fileID: 1305421822}
   - component: {fileID: 1305421821}
+  - component: {fileID: 1305421823}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -83152,6 +83337,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305421819}
   m_CullTransparentMesh: 1
+--- !u!114 &1305421823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305421819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1305421821}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 12
+  _title: "\u041D\u0430\u0443\u043A\u0430"
 --- !u!1 &1305537493
 GameObject:
   m_ObjectHideFlags: 0
@@ -94165,6 +94366,7 @@ GameObject:
   - component: {fileID: 1471824331}
   - component: {fileID: 1471824333}
   - component: {fileID: 1471824332}
+  - component: {fileID: 1471824334}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -94291,6 +94493,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1471824330}
   m_CullTransparentMesh: 1
+--- !u!114 &1471824334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1471824330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1471824332}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 19
+  _title: "\u0418\u0441\u0442\u043E\u0440\u0438\u044F"
 --- !u!1 &1472302961
 GameObject:
   m_ObjectHideFlags: 0
@@ -104520,6 +104738,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.PromisePopup
   _window: {fileID: 1660313965}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
   _choices:
   - {fileID: 1850951164}
   - {fileID: 1378686377}
@@ -115780,6 +115999,7 @@ MonoBehaviour:
   _palette: {fileID: 11400000, guid: 74825841dec3a41e2b3c49b56f8d2646, type: 2}
   _balance: {fileID: 11400000, guid: 8a1b2c3d4e5f40718293a4b5c6d7e8f1, type: 2}
   _window: {fileID: 1819439933}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
   _ours: {fileID: 716233994}
   _ourFlag: {fileID: 1982134052}
   _ourName: {fileID: 2018923845}
@@ -117337,6 +117557,27 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6841781350487765954, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3464419945097088323, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4496068879804251837, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7228412358127877837, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1241326225388072629, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1740108520449318863, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8232170801114477419, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3833710271928140434, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
@@ -119516,6 +119757,7 @@ GameObject:
   - component: {fileID: 1852561055}
   - component: {fileID: 1852561057}
   - component: {fileID: 1852561056}
+  - component: {fileID: 1852561058}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -119642,6 +119884,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1852561054}
   m_CullTransparentMesh: 1
+--- !u!114 &1852561058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852561054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1852561056}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 13
+  _title: "\u042D\u043A\u043E\u043D\u043E\u043C\u0438\u043A\u0430"
 --- !u!1 &1852593110
 GameObject:
   m_ObjectHideFlags: 0
@@ -122937,6 +123195,7 @@ GameObject:
   - component: {fileID: 1902509256}
   - component: {fileID: 1902509258}
   - component: {fileID: 1902509257}
+  - component: {fileID: 1902509259}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -123063,6 +123322,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902509255}
   m_CullTransparentMesh: 1
+--- !u!114 &1902509259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902509255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1902509257}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 15
+  _title: "\u0417\u0430\u043A\u043E\u043D\u044B"
 --- !u!1 &1903633906
 GameObject:
   m_ObjectHideFlags: 0
@@ -124105,6 +124380,7 @@ GameObject:
   - component: {fileID: 1921695133}
   - component: {fileID: 1921695135}
   - component: {fileID: 1921695134}
+  - component: {fileID: 1921695136}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -124231,6 +124507,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921695132}
   m_CullTransparentMesh: 1
+--- !u!114 &1921695136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921695132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531362d8017b402aa20db9b6d62ded1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.UI.KeyHintLabel
+  _text: {fileID: 1921695134}
+  _input: {fileID: -944628639613478452, guid: 2e14be00d371f41ddae0e9468843def2, type: 3}
+  _control: 17
+  _title: "\u0416\u0443\u0440\u043D\u0430\u043B"
 --- !u!1 &1929302218
 GameObject:
   m_ObjectHideFlags: 0

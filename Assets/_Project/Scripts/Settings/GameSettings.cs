@@ -18,6 +18,7 @@ namespace PresidentSimulator.Settings
         [field: SerializeField] public float UiScale { get; set; } = 1f;
         [field: SerializeField] public bool Autosave { get; set; } = true;
         [field: SerializeField] public bool ReducedMotion { get; set; }
+        [field: SerializeField] public string KeyBindings { get; set; } = string.Empty;
 
         public GameSettings Clone() => (GameSettings)MemberwiseClone();
 
@@ -28,6 +29,7 @@ namespace PresidentSimulator.Settings
             UiScale = Mathf.Clamp(UiScale, MinUiScale, MaxUiScale);
             ResolutionWidth = Mathf.Max(0, ResolutionWidth);
             ResolutionHeight = Mathf.Max(0, ResolutionHeight);
+            KeyBindings ??= string.Empty;
         }
     }
 }

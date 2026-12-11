@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using PresidentSimulator.Controls;
 using PresidentSimulator.Events;
 using PresidentSimulator.Simulation;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PresidentSimulator.UI
@@ -11,6 +13,7 @@ namespace PresidentSimulator.UI
     public sealed class EventPopup : MonoBehaviour
     {
         [SerializeField] private ModalWindow _window;
+        [SerializeField] private InputActionAsset _input;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _text;
         [SerializeField] private Image _art;
@@ -44,11 +47,19 @@ namespace PresidentSimulator.UI
                 var available = i < definition.Choices.Count;
                 _choices[i].gameObject.SetActive(available);
                 if (available)
-                    _labels[i].text = Describe(definition.Choices[i], state, config, countryName, groupName);
+                    _labels[i].text = Describe(definition.Choices[i], ChoiceKey(i), state, config, countryName, groupName);
             }
 
             _window.Show();
         }
+
+        public void Press(int index)
+        {
+            if (index >= 0 && index < _choices.Length)
+                UiSubmit.TryPress(_choices[index]);
+        }
+
+        private string ChoiceKey(int index) => ControlBindings.Display(_input, ControlAction.Choice1 + index);
 
         private void Choose(int index)
         {
@@ -61,7 +72,7 @@ namespace PresidentSimulator.UI
             Chosen?.Invoke(choice);
         }
 
-        private static string Describe(EventChoice choice, GameState state, BalanceConfig config, Func<string, string> countryName, Func<string, string> groupName)
+        private static string Describe(EventChoice choice, string key, GameState state, BalanceConfig config, Func<string, string> countryName, Func<string, string> groupName)
         {
             var effect = EventRules.Outcome(state, choice, config);
             var effects = new List<string>();
@@ -86,7 +97,7 @@ namespace PresidentSimulator.UI
             if (choice.FollowUp != null)
                 effects.Add($"отклик через {choice.FollowUpMonths} мес.");
 
-            return $"{choice.Label}\n<size=80%><alpha=#CC>{string.Join(", ", effects)}";
+            return $"{KeyHint.Compose(choice.Label, key)}\n<size=80%><alpha=#CC>{string.Join(", ", effects)}";
         }
     }
 }

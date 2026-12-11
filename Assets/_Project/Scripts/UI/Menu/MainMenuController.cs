@@ -1,4 +1,6 @@
+using System;
 using PresidentSimulator.Audio;
+using PresidentSimulator.Controls;
 using PresidentSimulator.Core;
 using PresidentSimulator.Save;
 using PresidentSimulator.Simulation;
@@ -35,11 +37,21 @@ namespace PresidentSimulator.UI
 
         private SaveSystem _saves;
         private InputAction _menuAction;
+        private InputAction _confirmAction;
+        private InputAction[] _choiceActions = Array.Empty<InputAction>();
 
         private void Awake()
         {
             _saves = SaveSystem.CreateDefault();
+            ControlBindings.EnsureLoaded(_input);
             _menuAction = _input.FindAction(InputActionNames.Menu, true);
+            _confirmAction = _input.FindAction(InputActionNames.Confirm, true);
+            _choiceActions = new[]
+            {
+                _input.FindAction(InputActionNames.Choice1, true),
+                _input.FindAction(InputActionNames.Choice2, true),
+                _input.FindAction(InputActionNames.Choice3, true)
+            };
             _newGameButton.onClick.AddListener(OnNewGame);
             _newGame.Started += OnCountryChosen;
             _newGame.CountryPicked += OnCountryPicked;
@@ -54,10 +66,19 @@ namespace PresidentSimulator.UI
         private void OnEnable()
         {
             _menuAction.performed += OnMenuAction;
-            _menuAction.Enable();
+            _confirmAction.performed += OnConfirmAction;
+            foreach (var action in _choiceActions)
+                action.performed += OnChoiceAction;
+            _input.FindActionMap(InputActionNames.GameMap, true).Enable();
         }
 
-        private void OnDisable() => _menuAction.performed -= OnMenuAction;
+        private void OnDisable()
+        {
+            _menuAction.performed -= OnMenuAction;
+            _confirmAction.performed -= OnConfirmAction;
+            foreach (var action in _choiceActions)
+                action.performed -= OnChoiceAction;
+        }
 
         private void Start()
         {
@@ -133,6 +154,27 @@ namespace PresidentSimulator.UI
             AudioDirector.Play(SoundId.Confirm);
             GameSession.LaunchMode = mode;
             _ = _fader.FadeOutAndLoadAsync(SceneNames.Game);
+        }
+
+        private void OnConfirmAction(InputAction.CallbackContext context)
+        {
+            if (UiSubmit.TrySubmitSelected())
+                return;
+
+            if (_confirm.IsOpen)
+                _confirm.Confirm();
+            else if (_newGame.IsOpen)
+                _newGame.Begin();
+            else if (_settings.IsOpen)
+                _settings.Hide();
+            else
+                FocusDefault();
+        }
+
+        private void OnChoiceAction(InputAction.CallbackContext context)
+        {
+            if (_newGame.IsOpen && !_confirm.IsOpen && !_settings.IsOpen)
+                _newGame.PressDifficulty(Array.IndexOf(_choiceActions, context.action));
         }
 
         private void OnMenuAction(InputAction.CallbackContext context)
