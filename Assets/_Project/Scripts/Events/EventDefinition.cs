@@ -19,6 +19,7 @@ namespace PresidentSimulator.Events
         [SerializeField] private string _triggerGroupId;
         [SerializeField] private float _triggerThreshold;
         [SerializeField] private bool _followUpOnly;
+        [SerializeField] private string[] _playerCountryIds = Array.Empty<string>();
 
         public string Id => _id;
         public string Title => _title;
@@ -30,5 +31,6 @@ namespace PresidentSimulator.Events
         public string TriggerGroupId => _triggerGroupId;
         public float TriggerThreshold => _triggerThreshold;
         public bool IsFollowUpOnly => _followUpOnly;
+        public IReadOnlyList<string> PlayerCountryIds => _playerCountryIds;
     }
 }

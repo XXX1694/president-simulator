@@ -5,6 +5,7 @@ using NUnit.Framework;
 using PresidentSimulator.Core;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.UI;
+using PresidentSimulator.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace PresidentSimulator.Tests
         private const string GameScene = "Assets/_Project/Scenes/Game.unity";
         private const string MenuScene = "Assets/Scenes/SerikbayAbzal.unity";
         private const string ContentPath = "Assets/_Project/Data/Content/GameContent.asset";
+        private const string MapPath = "Assets/_Project/Data/World/CentralAsiaMap.asset";
 
         [Test]
         public void GameScene_HasNoMissingReferences()
@@ -37,10 +39,13 @@ namespace PresidentSimulator.Tests
             var scene = EditorSceneManager.OpenScene(GameScene, OpenSceneMode.Additive);
             var groupRows = RowCount<ApprovalPanel>(scene, "_groups");
             var choiceButtons = RowCount<EventPopup>(scene, "_choices");
+            var diplomacyRows = RowCount<DiplomacyOverview>(scene, "_rows");
             EditorSceneManager.CloseScene(scene, true);
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
 
             Assert.That(groupRows, Is.GreaterThanOrEqualTo(content.Groups.Count));
             Assert.That(choiceButtons, Is.GreaterThanOrEqualTo(content.Events.Max(item => item.Choices.Count)));
+            Assert.That(diplomacyRows, Is.GreaterThanOrEqualTo(map.PlayableCountries().Max(country => country.Neighbors.Count)));
         }
 
         [Test]

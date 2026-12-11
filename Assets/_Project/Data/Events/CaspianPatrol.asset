@@ -42,3 +42,11 @@ MonoBehaviour:
     _failApproval: 0
     _failArmy: 0
     _failRelation: 0
+  _trigger: 0
+  _triggerGroupId: 
+  _triggerThreshold: 0
+  _followUpOnly: 0
+  _playerCountryIds:
+  - KAZ
+  - TKM
+  - AZE

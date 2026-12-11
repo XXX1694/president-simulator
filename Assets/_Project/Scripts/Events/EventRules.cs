@@ -234,7 +234,7 @@ namespace PresidentSimulator.Events
 
         private static bool IsEligibleAt(GameState state, EventDefinition definition, int month)
         {
-            if (month < definition.MinMonth)
+            if (month < definition.MinMonth || !IsForPlayer(state, definition))
                 return false;
 
             foreach (var choice in definition.Choices)
@@ -244,6 +244,20 @@ namespace PresidentSimulator.Events
             }
 
             return true;
+        }
+
+        private static bool IsForPlayer(GameState state, EventDefinition definition)
+        {
+            if (definition.PlayerCountryIds.Count == 0)
+                return true;
+
+            foreach (var id in definition.PlayerCountryIds)
+            {
+                if (id == state.CountryId)
+                    return true;
+            }
+
+            return false;
         }
     }
 }

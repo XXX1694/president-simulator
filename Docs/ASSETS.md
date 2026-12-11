@@ -13,6 +13,8 @@
 | Текстуры Земли 8k_earth_daymap.jpg, 2k_earth_normal_map.tif, 2k_earth_specular_map.tif | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
 | HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
 | Флаги KZ, RU, CN, KG, UZ, TM, TJ, AF, IR (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
+| Флаги MN, AZ, GE, AM, TR, PK, IN (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags`, `Art/Globe/Materials/Flag_*.mat` | 2026-12-11 |
+| Контуры Монголии, Азербайджана, Грузии, Армении, Турции, Пакистана, Индии (основной полигон, упрощение Дугласа — Пекера 0,02°, у Индии 0,03°; границы де-факто, как у Китая и Пакистана) | Natural Earth `ne_50m_admin_0_countries`, github.com/nvkelso/natural-earth-vector | Public domain | `Data/World`, `Art/Globe/Meshes` | 2026-12-11 |
 | Границы стран (ne_50m_admin_0_countries, упрощены) | naturalearthdata.com | Public domain | `Data/World/*.asset` | 2026-11-27 |
 | Портреты лидеров RUS, CHN, KGZ, UZB, TKM (512 px) | сгенерированы в Higgsfield Soul 2.0, вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом в Steam сверить условия коммерческого использования | `Art/Portraits` | 2026-11-27 |
 | Иконки интерфейса (32 шт.), орнаментальная лента | сгенерированы в Higgsfield (GPT Image 2.6), нарезаны и приведены к одному цвету | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Icons`, `Art/UI/OrnamentBand.png` | 2026-11-27 |

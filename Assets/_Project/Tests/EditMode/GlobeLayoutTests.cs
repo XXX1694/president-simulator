@@ -18,6 +18,7 @@ namespace PresidentSimulator.Tests
         private const float Aspect = 16f / 9f;
         private const float QuadHalfSize = 0.5f;
         private const int CircleSteps = 24;
+        private const float MinFacing = 0.5f;
 
         private GameObject _globe;
         private GameObject _cameraObject;
@@ -76,6 +77,9 @@ namespace PresidentSimulator.Tests
                 _view.Focus(player.Country.LabelPosition, StartDistance);
                 foreach (var labelOwner in _countries)
                 {
+                    if (!IsShownAtStartZoom(labelOwner) || Facing(labelOwner) < MinFacing)
+                        continue;
+
                     var label = LabelRect(labelOwner);
                     foreach (var pinOwner in _countries)
                     {
@@ -88,9 +92,23 @@ namespace PresidentSimulator.Tests
             Assert.That(covered, Is.Empty);
         }
 
+        private bool IsShownAtStartZoom(GlobeCountry country)
+        {
+            var visibility = new SerializedObject(_view).FindProperty("_labelVisibility").floatValue;
+            return country.Country.LabelSize / (StartDistance - 1f) >= visibility;
+        }
+
+        private float Facing(GlobeCountry country)
+        {
+            var point = Label(country).transform.position;
+            return Vector3.Dot(point.normalized, (_camera.transform.position - point).normalized);
+        }
+
+        private static TMP_Text Label(GlobeCountry country) => (TMP_Text)new SerializedObject(country).FindProperty("_label").objectReferenceValue;
+
         private Rect LabelRect(GlobeCountry country)
         {
-            var label = (TMP_Text)new SerializedObject(country).FindProperty("_label").objectReferenceValue;
+            var label = Label(country);
             label.ForceMeshUpdate();
             var bounds = label.textBounds;
             var points = new List<Vector3>

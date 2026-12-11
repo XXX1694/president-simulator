@@ -21,7 +21,9 @@ namespace PresidentSimulator.UI
         public void Show(CountryDefinition country)
         {
             _country = country;
-            _still.sprite = country.Portrait;
+            var hasPortrait = country.Portrait != null;
+            _still.sprite = hasPortrait ? country.Portrait : country.Flag;
+            _still.preserveAspect = !hasPortrait;
             if (isActiveAndEnabled)
                 Restart();
         }
