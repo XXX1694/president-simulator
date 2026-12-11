@@ -4,6 +4,8 @@ namespace PresidentSimulator.Globe
 {
     public static class GlobeMath
     {
+        private const float MinLabelHeight = 0.01f;
+
         public static Vector3 ToSphere(Vector2 geo, float radius)
         {
             var lon = geo.x * Mathf.Deg2Rad;
@@ -25,6 +27,8 @@ namespace PresidentSimulator.Globe
             var ratio = Mathf.Max(height, 0f) / Mathf.Max(referenceHeight, Mathf.Epsilon);
             return Mathf.Clamp(Mathf.Pow(ratio, exponent), range.x, range.y);
         }
+
+        public static bool LabelVisible(float labelSize, float height, float threshold, bool isPlayer) => isPlayer || labelSize / Mathf.Max(height, MinLabelHeight) >= threshold;
 
         public static float ArcHeight(Vector2 from, Vector2 to, float heightPerRadian, Vector2 range)
         {

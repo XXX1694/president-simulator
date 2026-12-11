@@ -51,6 +51,7 @@ namespace PresidentSimulator.Globe
         private bool _labelWanted = true;
 
         public CountryDefinition Country => _country;
+        public bool IsPlayer => _isPlayer;
         public Color Tone => _hasFill ? _fill : _country.MapColor;
 
         private void Awake()

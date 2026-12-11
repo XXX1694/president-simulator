@@ -80,6 +80,8 @@ namespace PresidentSimulator.Globe
 
         public static Vector2 ToGeo(Vector2 center, Vector2 offset) => GeoScatter.Offset(center, offset.x * Mathf.Rad2Deg, offset.y * Mathf.Rad2Deg);
 
+        public static bool InFrontOfPin(Vector2 position, Vector2 size, CityProfile profile) => position.y < 0f && Mathf.Abs(position.x) < profile.FrontLane + size.x * 0.5f;
+
         private static BuildingSpec Candidate(int index, float spot, int attempt, System.Random random, float radius, float tallest, CityProfile profile)
         {
             var size = new Vector2(Next(random, profile.Footprint.x, profile.Footprint.y), Next(random, profile.Footprint.x, profile.Footprint.y));
@@ -92,6 +94,9 @@ namespace PresidentSimulator.Globe
             var centrality = 1f - Mathf.InverseLerp(inner, radius, distance);
             var height = Mathf.Lerp(profile.Lowest, tallest, centrality * centrality) * (1f - HeightJitter * (float)random.NextDouble());
             var tower = random.NextDouble() < profile.TowerChance * centrality;
+            if (InFrontOfPin(position, size, profile))
+                return new BuildingSpec(position, size, profile.Lowest, false);
+
             return new BuildingSpec(position, size, Mathf.Max(height, profile.Lowest), tower);
         }
 

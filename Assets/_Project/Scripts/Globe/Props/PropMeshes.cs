@@ -18,6 +18,8 @@ namespace PresidentSimulator.Globe
         private const float TowerTier = 0.62f;
         private const float TowerInset = 0.68f;
         private const float SpireShare = 0.18f;
+        private const float PumpSteelShade = 0.45f;
+        private const float PumpAccentMute = 0.55f;
 
         public static Mesh City(IReadOnlyList<BuildingSpec> buildings, UiPalette palette)
         {
@@ -88,22 +90,25 @@ namespace PresidentSimulator.Globe
         public static Mesh PumpFrame(UiPalette palette)
         {
             var builder = new MeshBuilder();
-            var steel = palette.PanelLight;
-            builder.Box(new Vector3(0f, -Sink * 0.5f + 0.00015f, -0.0006f), new Vector3(0.0018f, Sink + 0.0003f, 0.0078f), palette.TextDim, palette.GoldDim);
-            builder.Box(new Vector3(-0.0005f, PumpPivot * 0.5f, 0f), new Vector3(0.00028f, PumpPivot, 0.0006f), Quaternion.Euler(0f, 0f, -6f), steel, steel);
-            builder.Box(new Vector3(0.0005f, PumpPivot * 0.5f, 0f), new Vector3(0.00028f, PumpPivot, 0.0006f), Quaternion.Euler(0f, 0f, 6f), steel, steel);
-            builder.Box(new Vector3(0f, 0.0009f, -0.0033f), new Vector3(0.0013f, 0.0014f, 0.0016f), palette.Warning, palette.Warning);
-            builder.Box(new Vector3(0f, 0.0004f, 0.0038f), new Vector3(0.0006f, 0.0009f, 0.0006f), steel, steel);
+            var legs = palette.GoldDim;
+            var steel = PumpSteel(palette);
+            var accent = PumpAccent(palette);
+            builder.Box(new Vector3(0f, -Sink * 0.5f + 0.00015f, -0.0006f), new Vector3(0.0014f, Sink + 0.0003f, 0.0074f), steel, palette.GoldDim);
+            builder.Box(new Vector3(-0.0005f, PumpPivot * 0.5f, 0f), new Vector3(0.00028f, PumpPivot, 0.0006f), Quaternion.Euler(0f, 0f, -6f), legs, legs);
+            builder.Box(new Vector3(0.0005f, PumpPivot * 0.5f, 0f), new Vector3(0.00028f, PumpPivot, 0.0006f), Quaternion.Euler(0f, 0f, 6f), legs, legs);
+            builder.Box(new Vector3(0f, 0.0008f, -0.0033f), new Vector3(0.0011f, 0.0012f, 0.0014f), accent, accent);
+            builder.Box(new Vector3(0f, 0.0004f, 0.0038f), new Vector3(0.0005f, 0.0009f, 0.0005f), steel, steel);
             return builder.Build("PumpFrame");
         }
 
         public static Mesh PumpBeam(UiPalette palette)
         {
             var builder = new MeshBuilder();
-            var beam = palette.Warning;
-            builder.Box(new Vector3(0f, 0.0003f, 0.0004f), new Vector3(0.0005f, 0.0005f, 0.0074f), beam, beam);
-            builder.Box(new Vector3(0f, -0.0003f, 0.0042f), new Vector3(0.00065f, 0.0019f, 0.0007f), beam, beam);
-            builder.Box(new Vector3(0f, -0.0002f, -0.0032f), new Vector3(0.0011f, 0.0011f, 0.0009f), palette.PanelLight, palette.PanelLight);
+            var beam = PumpSteel(palette);
+            var accent = PumpAccent(palette);
+            builder.Box(new Vector3(0f, 0.0003f, 0.0004f), new Vector3(0.0004f, 0.0004f, 0.0074f), beam, beam);
+            builder.Box(new Vector3(0f, -0.0003f, 0.0042f), new Vector3(0.0006f, 0.0019f, 0.0007f), beam, beam);
+            builder.Box(new Vector3(0f, -0.0002f, -0.0032f), new Vector3(0.0009f, 0.0011f, 0.0008f), accent, accent);
             return builder.Build("PumpBeam");
         }
 
@@ -149,6 +154,10 @@ namespace PresidentSimulator.Globe
             builder.Box(new Vector3(0f, 0.00055f, -0.0004f), new Vector3(0.00018f, 0.00018f, 0.0009f), palette.PanelLight, palette.PanelLight);
             return builder.Build("RadarDish");
         }
+
+        private static Color PumpSteel(UiPalette palette) => Color.Lerp(palette.PanelLight, palette.GoldDim, PumpSteelShade);
+
+        private static Color PumpAccent(UiPalette palette) => Color.Lerp(palette.Warning, palette.GoldDim, PumpAccentMute);
 
         private static void Block(MeshBuilder builder, Vector3 center, Vector3 footprint, float bottom, float top, Color wall, Color roof)
         {

@@ -28,8 +28,8 @@ namespace PresidentSimulator.Globe
 
         [Header("Oil")]
         [SerializeField, Range(0f, 0.2f)] private float _oilShare = 0.02f;
-        [SerializeField, Min(1)] private int _pumpsPerField = 3;
-        [SerializeField, Min(0f)] private float _pumpSpacing = 0.8f;
+        [SerializeField, Min(1)] private int _pumpsPerField = 2;
+        [SerializeField, Min(0f)] private float _pumpSpacing = 1.3f;
         [SerializeField, Min(0.01f)] private float _pumpSeconds = 2.4f;
         [SerializeField, Range(0f, 45f)] private float _pumpSwing = 16f;
 

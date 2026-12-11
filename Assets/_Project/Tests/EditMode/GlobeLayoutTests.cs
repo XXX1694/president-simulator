@@ -77,7 +77,7 @@ namespace PresidentSimulator.Tests
                 _view.Focus(player.Country.LabelPosition, StartDistance);
                 foreach (var labelOwner in _countries)
                 {
-                    if (!IsShownAtStartZoom(labelOwner) || Facing(labelOwner) < MinFacing)
+                    if (!IsShownAtStartZoom(labelOwner, labelOwner == player) || Facing(labelOwner) < MinFacing)
                         continue;
 
                     var label = LabelRect(labelOwner);
@@ -92,10 +92,10 @@ namespace PresidentSimulator.Tests
             Assert.That(covered, Is.Empty);
         }
 
-        private bool IsShownAtStartZoom(GlobeCountry country)
+        private bool IsShownAtStartZoom(GlobeCountry country, bool isPlayer)
         {
             var visibility = new SerializedObject(_view).FindProperty("_labelVisibility").floatValue;
-            return country.Country.LabelSize / (StartDistance - 1f) >= visibility;
+            return GlobeMath.LabelVisible(country.Country.LabelSize, StartDistance - 1f, visibility, isPlayer);
         }
 
         private float Facing(GlobeCountry country)

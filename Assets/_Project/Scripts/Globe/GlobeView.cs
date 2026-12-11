@@ -162,9 +162,9 @@ namespace PresidentSimulator.Globe
 
         private void UpdateLabels()
         {
-            var height = Mathf.Max(0.01f, _currentDistance - 1f);
+            var height = _currentDistance - 1f;
             foreach (var country in _countries)
-                country.SetLabelVisible(country.Country.LabelSize / height >= _labelVisibility);
+                country.SetLabelVisible(GlobeMath.LabelVisible(country.Country.LabelSize, height, _labelVisibility, country.IsPlayer));
         }
 
         private void UpdateZoomScale()

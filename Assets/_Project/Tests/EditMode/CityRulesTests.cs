@@ -64,6 +64,38 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Plan_KeepsViewOfPinOpen()
+        {
+            var front = 0;
+            foreach (var id in new[] { "TKM", "IRN", "AFG", "PAK", "IND" })
+            {
+                foreach (var gdp in new[] { Small, Medium, Large })
+                {
+                    foreach (var building in CityRules.Plan(gdp, CityRules.Seed(id), _profile))
+                    {
+                        if (!CityRules.InFrontOfPin(building.Position, building.Size, _profile))
+                            continue;
+
+                        front++;
+                        Assert.That(building.Height, Is.EqualTo(_profile.Lowest), id);
+                        Assert.That(building.Tower, Is.False, id);
+                    }
+                }
+            }
+
+            Assert.That(front, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void InFrontOfPin_CoversOnlyTheLaneTowardsTheCamera()
+        {
+            var size = Vector2.one * _profile.Footprint.x;
+            Assert.That(CityRules.InFrontOfPin(new Vector2(0f, -_profile.KeepOut * 2f), size, _profile), Is.True);
+            Assert.That(CityRules.InFrontOfPin(new Vector2(0f, _profile.KeepOut * 2f), size, _profile), Is.False);
+            Assert.That(CityRules.InFrontOfPin(new Vector2(_profile.FrontLane + size.x, -_profile.KeepOut * 2f), size, _profile), Is.False);
+        }
+
+        [Test]
         public void Plan_BuildingsDoNotOverlap()
         {
             var plan = CityRules.Plan(Large, CityRules.Seed("TUR"), _profile);

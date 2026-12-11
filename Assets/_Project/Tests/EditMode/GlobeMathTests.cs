@@ -15,6 +15,12 @@ namespace PresidentSimulator.Tests
         private static readonly Vector2 Tashkent = new(69.24f, 41.3f);
         private static readonly Vector2 Dushanbe = new(68.78f, 38.56f);
         private const float ArcLift = 0.006f;
+        private const float LabelThreshold = 0.085f;
+        private const float SmallLabel = 0.09f;
+        private const float LargeLabel = 0.3f;
+        private const float StartHeight = 1.2f;
+        private const float NearHeight = 0.6f;
+        private const float FarHeight = 3.5f;
 
         [Test]
         public void ZoomScale_IsOneAtReferenceHeight()
@@ -36,6 +42,21 @@ namespace PresidentSimulator.Tests
         {
             Assert.That(GlobeMath.ZoomScale(0f, ReferenceHeight, Exponent, Range), Is.EqualTo(Range.x));
             Assert.That(GlobeMath.ZoomScale(100f, ReferenceHeight, Exponent, Range), Is.EqualTo(Range.y));
+        }
+
+        [Test]
+        public void LabelVisible_HidesSmallLabelsWhenFarOut()
+        {
+            Assert.That(GlobeMath.LabelVisible(SmallLabel, StartHeight, LabelThreshold, false), Is.False);
+            Assert.That(GlobeMath.LabelVisible(LargeLabel, StartHeight, LabelThreshold, false), Is.True);
+            Assert.That(GlobeMath.LabelVisible(SmallLabel, NearHeight, LabelThreshold, false), Is.True);
+        }
+
+        [Test]
+        public void LabelVisible_AlwaysShowsThePlayer()
+        {
+            Assert.That(GlobeMath.LabelVisible(SmallLabel, StartHeight, LabelThreshold, true), Is.True);
+            Assert.That(GlobeMath.LabelVisible(SmallLabel, FarHeight, LabelThreshold, true), Is.True);
         }
 
         [Test]
