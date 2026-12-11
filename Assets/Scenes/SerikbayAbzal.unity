@@ -8118,6 +8118,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3833710271928140434, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2330940547569200389, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6481197801561033877, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5938878042443689294, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8640511385457615933, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 1920f5d256fb84510b858439479bc7a9, type: 3}
 --- !u!114 &1643290127 stripped
 MonoBehaviour:
@@ -10070,10 +10082,10 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 160, y: 146}
+  m_CellSize: {x: 190, y: 146}
   m_Spacing: {x: 12, y: 12}
   m_Constraint: 1
-  m_ConstraintCount: 6
+  m_ConstraintCount: 5
 --- !u!1 &2109824333
 GameObject:
   m_ObjectHideFlags: 0

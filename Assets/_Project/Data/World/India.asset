@@ -21,6 +21,8 @@ MonoBehaviour:
   _neighbors:
   - PAK
   - CHN
+  - NPL
+  - BGD
   _portrait: {fileID: 21300000, guid: aa0c106fc74b47a68fbb8363f402033a, type: 3}
   _portraitVideo: {fileID: 0}
   _leaderName: "\u0421\u0430\u0432\u0438\u0442\u0440\u0438 \u041C\u0435\u043D\u043E\u043D"
@@ -31,16 +33,22 @@ MonoBehaviour:
   _relations:
   - _countryId: PAK
     _value: -10
+  - _countryId: CHN
+    _value: 5
+  - _countryId: NPL
+    _value: 35
+  - _countryId: BGD
+    _value: 35
   _aidGainMultiplier: 0.8
   _pressureLossMultiplier: 1.2
   _tradeOffset: 5
   _securityOffset: 15
   _startGdpBillions: 4300
-  _startTreasuryBillions: 700
-  _startApproval: 58
+  _startTreasuryBillions: 550
+  _startApproval: 53
   _startArmy: 60
-  _startInflation: 0.04
-  _startUnemployment: 0.05
+  _startInflation: 0.05
+  _startUnemployment: 0.075
   _resourceShare: 0.005
   _mapColor: {r: 0.549, g: 0.4, b: 0.2588, a: 1}
   _labelSize: 0.3

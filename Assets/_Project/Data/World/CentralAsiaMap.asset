@@ -36,6 +36,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c5432ff1009748d0a50695ca14ed6b34, type: 2}
   - {fileID: 11400000, guid: af50f173facc4e91b3b123d6a7af9acb, type: 2}
   - {fileID: 11400000, guid: a6f1367f91144726bab9e02b6f93aef1, type: 2}
+  - {fileID: 11400000, guid: b46a7b8c4dfc4b3e948b3eef2260ed30, type: 2}
+  - {fileID: 11400000, guid: dc9977cbd1554640a40ee7fb74f36758, type: 2}
+  - {fileID: 11400000, guid: 41c82633338843fb80ad42016f4415ca, type: 2}
+  - {fileID: 11400000, guid: 98399b4c96c240d08d6d85a6d1f32c03, type: 2}
   _waters:
   - _name: "\u041A\u0430\u0441\u043F\u0438\u0439\u0441\u043A\u043E\u0435 \u043C\u043E\u0440\u0435"
     _points:

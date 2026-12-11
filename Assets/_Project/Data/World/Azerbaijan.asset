@@ -38,6 +38,10 @@ MonoBehaviour:
     _value: 60
   - _countryId: GEO
     _value: 35
+  - _countryId: RUS
+    _value: 10
+  - _countryId: IRN
+    _value: 0
   _aidGainMultiplier: 0.7
   _pressureLossMultiplier: 1.4
   _tradeOffset: -10

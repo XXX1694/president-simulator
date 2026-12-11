@@ -23,6 +23,7 @@ MonoBehaviour:
   - AFG
   - CHN
   - IND
+  - BGD
   _portrait: {fileID: 21300000, guid: aba475c4324047e790f148fa475537de, type: 3}
   _portraitVideo: {fileID: 0}
   _leaderName: "\u0422\u0430\u0440\u0438\u043A \u0425\u0430\u0439\u0434\u0435\u0440"
@@ -33,6 +34,12 @@ MonoBehaviour:
   _relations:
   - _countryId: IND
     _value: -10
+  - _countryId: CHN
+    _value: 45
+  - _countryId: AFG
+    _value: -10
+  - _countryId: BGD
+    _value: 10
   _aidGainMultiplier: 1.4
   _pressureLossMultiplier: 1.5
   _tradeOffset: 0
