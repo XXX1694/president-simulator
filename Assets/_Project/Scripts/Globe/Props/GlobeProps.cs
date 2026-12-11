@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using PresidentSimulator.Settings;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.UI;
 using PresidentSimulator.World;
@@ -90,14 +91,22 @@ namespace PresidentSimulator.Globe
 
         private void OnEnable()
         {
+            SettingsService.Changed += OnSettingsChanged;
             if (_effects != null)
                 _effects.Observed += Observe;
         }
 
         private void OnDisable()
         {
+            SettingsService.Changed -= OnSettingsChanged;
             if (_effects != null)
                 _effects.Observed -= Observe;
+        }
+
+        private void OnSettingsChanged(GameSettings settings)
+        {
+            if (_globe != null)
+                ApplyGrow(_grow);
         }
 
         private void Start()
@@ -534,7 +543,7 @@ namespace PresidentSimulator.Globe
         {
             _grow = grow;
             Shader.SetGlobalFloat(GrowId, grow);
-            var visible = grow > 0f;
+            var visible = grow > 0f && SettingsService.Current.GlobeProps;
             if (visible != _visible)
                 SetShown(visible);
         }

@@ -25,6 +25,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _uiScaleValue;
         [SerializeField] private Toggle _autosave;
         [SerializeField] private Toggle _reducedMotion;
+        [SerializeField] private Toggle _globeProps;
         [SerializeField] private Button _defaults;
         [SerializeField] private Button _back;
         [SerializeField] private Button _generalTab;
@@ -60,6 +61,7 @@ namespace PresidentSimulator.UI
             _uiScale.onValueChanged.AddListener(v => Change(s => s.UiScale = v));
             _autosave.onValueChanged.AddListener(v => Change(s => s.Autosave = v));
             _reducedMotion.onValueChanged.AddListener(v => Change(s => s.ReducedMotion = v));
+            _globeProps.onValueChanged.AddListener(v => Change(s => s.GlobeProps = v));
             _defaults.onClick.AddListener(ResetToDefaults);
             _back.onClick.AddListener(Hide);
             _generalTab.onClick.AddListener(() => ShowPage(false));
@@ -123,6 +125,7 @@ namespace PresidentSimulator.UI
             _uiScale.SetValueWithoutNotify(settings.UiScale);
             _autosave.SetIsOnWithoutNotify(settings.Autosave);
             _reducedMotion.SetIsOnWithoutNotify(settings.ReducedMotion);
+            _globeProps.SetIsOnWithoutNotify(settings.GlobeProps);
             _resolution.SetValueWithoutNotify(Mathf.Max(0, _resolutions.IndexOf(CurrentResolution(settings))));
             RefreshValueLabels(settings);
         }
