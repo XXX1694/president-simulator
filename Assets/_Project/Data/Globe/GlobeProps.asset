@@ -1,0 +1,217 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41e247ab9c5e348659cd36567093d29c, type: 3}
+  m_Name: GlobeProps
+  m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.GlobePropsConfig
+  _fadeHeights: {x: 1.35, y: 1.9}
+  _surface: 1.003
+  _label:
+    _widthPerCharacter: 4.2
+    _heightPerSize: 6.5
+    _margin: 0.4
+  _capitalMargin: 0.6
+  _vehicleScale: 2.2
+  _facilityScale: 2.2
+  _city:
+    _smallGdpBillions: 10
+    _largeGdpBillions: 4000
+    _buildings: {x: 6, y: 20}
+    _radius: {x: 0.017, y: 0.034}
+    _keepOut: 0.0055
+    _tallest: {x: 0.011, y: 0.032}
+    _lowest: 0.0035
+    _footprint: {x: 0.0048, y: 0.0085}
+    _gap: 0.0016
+    _towerChance: 0.35
+    _attemptsPerBuilding: 40
+  _billionsPerMillion: 6
+  _playerGlow: 2.2
+  _otherGlow: 0.9
+  _windowShare: 0.55
+  _playerTint: 0.35
+  _countries:
+  - _countryId: RUS
+    _gdpBillions: 2000
+    _oil: 1
+    _oilFields:
+    - {x: 45.6, y: 49.6}
+    - {x: 73.4, y: 61.2}
+  - _countryId: CHN
+    _gdpBillions: 18000
+    _oil: 1
+    _oilFields:
+    - {x: 84.9, y: 45.6}
+  - _countryId: IRN
+    _gdpBillions: 400
+    _oil: 1
+    _oilFields:
+    - {x: 48.9, y: 31.4}
+  - _countryId: AFG
+    _gdpBillions: 15
+    _oil: 0
+    _oilFields: []
+  - _countryId: KAZ
+    _gdpBillions: 0
+    _oil: 1
+    _oilFields:
+    - {x: 53.6, y: 46.4}
+    - {x: 53.2, y: 50.9}
+  - _countryId: AZE
+    _gdpBillions: 0
+    _oil: 1
+    _oilFields:
+    - {x: 46.6, y: 41.05}
+  - _countryId: TKM
+    _gdpBillions: 0
+    _oil: 1
+    _oilFields:
+    - {x: 54.3, y: 39.4}
+  - _countryId: MNG
+    _gdpBillions: 0
+    _oil: 1
+    _oilFields:
+    - {x: 114.8, y: 47.2}
+  - _countryId: IRQ
+    _gdpBillions: 250
+    _oil: 1
+    _oilFields:
+    - {x: 47.3, y: 30.4}
+    - {x: 44.4, y: 35.5}
+  - _countryId: SYR
+    _gdpBillions: 20
+    _oil: 1
+    _oilFields:
+    - {x: 41.2, y: 36.9}
+  - _countryId: NPL
+    _gdpBillions: 40
+    _oil: 0
+    _oilFields: []
+  - _countryId: BGD
+    _gdpBillions: 450
+    _oil: 0
+    _oilFields: []
+  _oilShare: 0.02
+  _pumpsPerField: 3
+  _pumpSpacing: 0.8
+  _pumpSeconds: 2.4
+  _pumpSwing: 16
+  _greenTechId: GreenEnergy
+  _turbines: 5
+  _turbineSpacing: 0.75
+  _rotorDegreesPerSecond: 90
+  _armyPerPost: 20
+  _posts: {x: 1, y: 5}
+  _postStep: 0.5
+  _postInset: 0.9
+  _postNear: 0.6
+  _radarDegreesPerSecond: 60
+  _weights:
+    _neighbor: 1
+    _player: 1.5
+    _partner: 4
+    _maxDegrees: 45
+  _planes: 7
+  _departureSeconds: {x: 1.2, y: 3.2}
+  _flightDegreesPerSecond: 1.6
+  _flightLift: 0.008
+  _cruise: {x: 0.016, y: 0.036}
+  _cruisePerDegree: 0.0011
+  _appearShare: 0.08
+  _trailPoints: 14
+  _trailShare: 0.12
+  _trailWidth: 0.0019
+  _lanes:
+  - _name: "\u041A\u0430\u0441\u043F\u0438\u0439, \u0410\u0442\u044B\u0440\u0430\u0443 \u2014 \u0410\u043A\u0442\u0430\u0443"
+    _ships: 1
+    _points:
+    - {x: 48.8, y: 45}
+    - {x: 50.6, y: 43.6}
+  - _name: "\u041A\u0430\u0441\u043F\u0438\u0439, \u0410\u043A\u0442\u0430\u0443 \u2014 \u0411\u0430\u043A\u0443"
+    _ships: 2
+    _points:
+    - {x: 50.6, y: 43.6}
+    - {x: 50.9, y: 40.7}
+    - {x: 50.69, y: 40.06}
+  - _name: "\u041A\u0430\u0441\u043F\u0438\u0439, \u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0431\u0430\u0448\u0438 \u2014 \u0411\u0430\u043A\u0443"
+    _ships: 1
+    _points:
+    - {x: 52.3, y: 40.05}
+    - {x: 50.69, y: 40.06}
+  - _name: "\u041A\u0430\u0441\u043F\u0438\u0439, \u044E\u0433"
+    _ships: 1
+    _points:
+    - {x: 50.3, y: 39.2}
+    - {x: 52.27, y: 37.17}
+    - {x: 52.6, y: 37.1}
+  - _name: "\u041F\u0435\u0440\u0441\u0438\u0434\u0441\u043A\u0438\u0439 \u0437\u0430\u043B\u0438\u0432"
+    _ships: 2
+    _points:
+    - {x: 49, y: 29.2}
+    - {x: 51.05, y: 27.35}
+    - {x: 53.5, y: 26}
+    - {x: 55, y: 26.2}
+  - _name: "\u041E\u043C\u0430\u043D\u0441\u043A\u0438\u0439 \u0437\u0430\u043B\u0438\u0432"
+    _ships: 1
+    _points:
+    - {x: 57.2, y: 25.2}
+    - {x: 59.9, y: 24.57}
+    - {x: 62.62, y: 24.48}
+    - {x: 65.45, y: 24.35}
+    - {x: 66.4, y: 24.3}
+  - _name: "\u0410\u0440\u0430\u0432\u0438\u0439\u0441\u043A\u043E\u0435 \u043C\u043E\u0440\u0435"
+    _ships: 2
+    _points:
+    - {x: 66.4, y: 24}
+    - {x: 68.31, y: 22.03}
+    - {x: 70.51, y: 20.31}
+    - {x: 72.3, y: 18}
+    - {x: 73.1, y: 15.25}
+    - {x: 74, y: 12.5}
+    - {x: 75.27, y: 10}
+    - {x: 75.6, y: 9.5}
+  - _name: "\u0411\u0435\u043D\u0433\u0430\u043B\u044C\u0441\u043A\u0438\u0439 \u0437\u0430\u043B\u0438\u0432"
+    _ships: 2
+    _points:
+    - {x: 81, y: 13}
+    - {x: 82.62, y: 15.25}
+    - {x: 84.55, y: 17.32}
+    - {x: 86.55, y: 19.5}
+    - {x: 88.8, y: 21.2}
+    - {x: 91.2, y: 21.3}
+  - _name: "\u0427\u0451\u0440\u043D\u043E\u0435 \u043C\u043E\u0440\u0435, \u044E\u0433"
+    _ships: 2
+    _points:
+    - {x: 41.11, y: 41.89}
+    - {x: 38.17, y: 41.73}
+    - {x: 35.4, y: 42.43}
+    - {x: 32.5, y: 42.2}
+    - {x: 29.9, y: 41.67}
+    - {x: 29.51, y: 41.69}
+  - _name: "\u0427\u0451\u0440\u043D\u043E\u0435 \u043C\u043E\u0440\u0435, \u0441\u0435\u0432\u0435\u0440"
+    _ships: 1
+    _points:
+    - {x: 37, y: 44.4}
+    - {x: 34.25, y: 43.25}
+    - {x: 31.43, y: 42.54}
+    - {x: 29.7, y: 41.8}
+  - _name: "\u0412\u043E\u0441\u0442\u043E\u0447\u043D\u043E\u0435 \u0421\u0440\u0435\u0434\u0438\u0437\u0435\u043C\u043D\u043E\u043C\u043E\u0440\u044C\u0435"
+    _ships: 1
+    _points:
+    - {x: 35.5, y: 35.1}
+    - {x: 32.81, y: 34.22}
+    - {x: 29.9, y: 34.48}
+    - {x: 29, y: 34.6}
+  _shipDegreesPerSecond: 0.28
+  _waterLevel: 1.0012
+  _dockShare: 0.06
+  _wakeDegrees: 1.1
+  _wakeWidth: 0.0032

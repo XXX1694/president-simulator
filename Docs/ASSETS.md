@@ -42,3 +42,4 @@
 | Флаги IQ, SY, NP, BD (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags`, `Art/Globe/Materials/Flag_*.mat` | 2026-12-11 |
 | Контуры Ирака, Сирии, Непала, Бангладеш (основной полигон, упрощение Дугласа — Пекера 0,02°) | Natural Earth `ne_50m_admin_0_countries`, github.com/nvkelso/natural-earth-vector | Public domain | `Data/World`, `Art/Globe/Meshes` | 2026-12-11 |
 | Портреты лидеров IRQ, SYR, NPL, BGD (512 px) | сгенерированы в Higgsfield (GPT Image 2.6), вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-12-11 |
+| Шейдеры `GlobeProp`, `GlobePropTrail`; модели городов, самолёта, судна, качалки, ветряка, радара (строятся кодом `PropMeshes` при запуске) | свои, процедурные | собственные | `Art/Globe/Shaders`, `Scripts/Globe/Props` | 2026-12-11 |

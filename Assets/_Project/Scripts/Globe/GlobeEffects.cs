@@ -67,6 +67,8 @@ namespace PresidentSimulator.Globe
         private float _clearSince;
         private bool _wasReduced;
 
+        public event Action<GameState> Observed;
+
         public bool Held { get; set; }
 
         private static bool Reduced => MotionPreference.Reduced;
@@ -114,6 +116,7 @@ namespace PresidentSimulator.Globe
 
             _queuedFrame = Time.frameCount;
             ApplyMotionPreference();
+            Observed?.Invoke(state);
         }
 
         public void SetTreatiesVisible(bool visible)
