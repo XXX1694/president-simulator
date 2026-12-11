@@ -26,7 +26,7 @@ namespace PresidentSimulator.Alerts
 
             if (state.Approval < config.OustedApproval + config.AlertApprovalMargin)
                 alerts.Add(new Alert(AlertSeverity.Danger, "Рейтинг близок к отставке", AlertKind.Resignation));
-            if (state.Treasury < 0d)
+            if (state.DebtRatio > 0d)
                 alerts.Add(DebtAlert(state, config));
             if (electionNear && (electionForecast ?? ElectionRules.Score(state, config)) < config.ReelectionApproval)
                 alerts.Add(new Alert(AlertSeverity.Warning, $"Рейтинг ниже проходного, до выборов {monthsLeft} мес.", AlertKind.Election));

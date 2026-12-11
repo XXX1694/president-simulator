@@ -60,6 +60,7 @@ namespace PresidentSimulator.Simulation
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
         public bool HasLoan => LoanDueMonth != Never;
-        public double DebtRatio => Gdp <= 0d ? 0d : Math.Max(0d, -Treasury) / Gdp;
+        public double Debt => Math.Max(0d, LoanDue - Treasury);
+        public double DebtRatio => Gdp <= 0d ? 0d : Debt / Gdp;
     }
 }
