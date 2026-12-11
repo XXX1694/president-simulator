@@ -1,0 +1,94 @@
+using System.Linq;
+using NUnit.Framework;
+using PresidentSimulator.Simulation;
+using PresidentSimulator.World;
+using UnityEditor;
+using UnityEngine;
+
+namespace PresidentSimulator.Tests
+{
+    public sealed class WorldDataTests
+    {
+        private const string MapPath = "Assets/_Project/Data/World/CentralAsiaMap.asset";
+        private const int MinNeighbors = 2;
+        private const int Seed = 1;
+
+        private MapDefinition _map;
+        private BalanceConfig _config;
+
+        [OneTimeSetUp]
+        public void LoadMap()
+        {
+            _map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
+            _config = ScriptableObject.CreateInstance<BalanceConfig>();
+        }
+
+        [OneTimeTearDown]
+        public void Release() => Object.DestroyImmediate(_config);
+
+        [Test]
+        public void Countries_HaveUniqueIdsAndKnownNeighbors()
+        {
+            var ids = _map.Countries.Select(country => country.Id).ToList();
+
+            Assert.That(ids.Distinct().Count(), Is.EqualTo(ids.Count));
+            foreach (var country in _map.PlayableCountries())
+            {
+                Assert.That(country.Neighbors.Count, Is.GreaterThanOrEqualTo(MinNeighbors), country.Id);
+                foreach (var neighbor in country.Neighbors)
+                    Assert.That(ids, Does.Contain(neighbor), country.Id + " → " + neighbor);
+            }
+        }
+
+        [Test]
+        public void PlayableNeighbors_ListEachOther()
+        {
+            foreach (var country in _map.PlayableCountries())
+            {
+                foreach (var id in country.Neighbors)
+                {
+                    var neighbor = _map.FindCountry(id);
+                    if (neighbor.IsPlayable)
+                        Assert.That(neighbor.Neighbors, Does.Contain(country.Id), id + " → " + country.Id);
+                }
+            }
+        }
+
+        [Test]
+        public void PlayableCountries_HaveStartingData()
+        {
+            foreach (var country in _map.PlayableCountries())
+            {
+                Assert.That(country.Flag, Is.Not.Null, country.Id);
+                Assert.That(country.LeaderName, Is.Not.Empty, country.Id);
+                Assert.That(country.LeaderTitle, Is.Not.Empty, country.Id);
+                Assert.That(country.StartGdpBillions, Is.GreaterThan(0d), country.Id);
+                Assert.That(country.StartTreasuryBillions, Is.GreaterThan(0d), country.Id);
+                Assert.That(country.Outline.Points.Length, Is.GreaterThan(MinNeighbors), country.Id);
+            }
+        }
+
+        [Test]
+        public void NewGame_UsesPairRelation_WhenNeighborHasOne()
+        {
+            foreach (var player in _map.PlayableCountries())
+            {
+                var state = NewGameFactory.Create(player, _map.Countries, _config, Seed);
+
+                Assert.That(state.Relations.Select(relation => relation.CountryId), Is.EquivalentTo(player.Neighbors), player.Id);
+                foreach (var relation in state.Relations)
+                    Assert.That(relation.Value, Is.EqualTo(_map.FindCountry(relation.CountryId).RelationTo(player.Id)), player.Id + " ← " + relation.CountryId);
+            }
+        }
+
+        [Test]
+        public void CountryDefinition_FallsBackToInitialRelation()
+        {
+            var armenia = _map.FindCountry("ARM");
+            var azerbaijan = _map.FindCountry("AZE");
+
+            Assert.That(azerbaijan.RelationTo(armenia.Id), Is.LessThan(0));
+            Assert.That(azerbaijan.RelationTo("KAZ"), Is.GreaterThan(azerbaijan.RelationTo(armenia.Id)));
+        }
+    }
+}

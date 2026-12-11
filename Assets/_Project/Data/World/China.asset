@@ -26,6 +26,13 @@ MonoBehaviour:
   _character: "\u0422\u0435\u0440\u043F\u0435\u043B\u0438\u0432\u044B\u0439 \u043F\u0440\u0430\u0433\u043C\u0430\u0442\u0438\u043A"
   _focus: "\u0422\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u043A\u043E\u0440\u0438\u0434\u043E\u0440\u044B, \u043A\u0440\u0435\u0434\u0438\u0442\u044B"
   _initialRelation: 25
+  _relations:
+  - _countryId: PAK
+    _value: 50
+  - _countryId: IND
+    _value: 10
+  - _countryId: MNG
+    _value: 20
   _aidGainMultiplier: 1
   _pressureLossMultiplier: 1
   _tradeOffset: -10
@@ -36,6 +43,7 @@ MonoBehaviour:
   _startArmy: 0
   _startInflation: 0.05
   _startUnemployment: 0.06
+  _resourceShare: 0.01
   _mapColor: {r: 0.4784, g: 0.2745, b: 0.2745, a: 1}
   _labelSize: 0.32
   _labelPosition: {x: 85.5, y: 42}

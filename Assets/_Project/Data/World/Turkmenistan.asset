@@ -43,7 +43,7 @@ MonoBehaviour:
   _resourceShare: 0.035
   _mapColor: {r: 0.5412, g: 0.4275, b: 0.2627, a: 1}
   _labelSize: 0.12
-  _labelPosition: {x: 58.8, y: 40.87}
+  _labelPosition: {x: 58, y: 41}
   _capitalPosition: {x: 58.38, y: 37.95}
   _outline:
     _name: "\u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u043D"
