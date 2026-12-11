@@ -50,7 +50,7 @@ MonoBehaviour:
   _startGdpBillions: 2100
   _startTreasuryBillions: 220
   _startApproval: 56
-  _startArmy: 75
+  _startArmy: 58
   _startInflation: 0.08
   _startUnemployment: 0.035
   _resourceShare: 0.04
