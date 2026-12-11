@@ -56,8 +56,8 @@ namespace PresidentSimulator.UI
 
         public void Focus()
         {
-            if (_defaultSelection != null && EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject(_defaultSelection.gameObject);
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(_defaultSelection != null ? _defaultSelection.gameObject : null);
         }
 
         private async Awaitable Animate(bool show)

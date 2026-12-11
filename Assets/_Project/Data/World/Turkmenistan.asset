@@ -30,6 +30,11 @@ MonoBehaviour:
   _character: "\u0421\u0434\u0435\u0440\u0436\u0430\u043D\u043D\u044B\u0439, \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0439"
   _focus: "\u0413\u0430\u0437, \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u0438\u0442\u0435\u0442, \u041A\u0430\u0441\u043F\u0438\u0439"
   _initialRelation: 5
+  _relations:
+  - _countryId: IRN
+    _value: 15
+  - _countryId: AFG
+    _value: 15
   _aidGainMultiplier: 0.7
   _pressureLossMultiplier: 0.6
   _tradeOffset: 10
@@ -43,7 +48,7 @@ MonoBehaviour:
   _resourceShare: 0.035
   _mapColor: {r: 0.5412, g: 0.4275, b: 0.2627, a: 1}
   _labelSize: 0.12
-  _labelPosition: {x: 58.8, y: 40.87}
+  _labelPosition: {x: 58.2, y: 41.7}
   _capitalPosition: {x: 58.38, y: 37.95}
   _outline:
     _name: "\u0422\u0443\u0440\u043A\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u043D"

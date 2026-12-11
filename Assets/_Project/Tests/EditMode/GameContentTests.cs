@@ -25,6 +25,13 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void EveryTech_HasIcon()
+        {
+            foreach (var tech in _content.Techs)
+                Assert.That(tech.Icon, Is.Not.Null, tech.Id);
+        }
+
+        [Test]
         public void Content_ListsEveryEvent()
         {
             Assert.That(_content.Events, Is.EquivalentTo(LoadAll<EventDefinition>("Events")));

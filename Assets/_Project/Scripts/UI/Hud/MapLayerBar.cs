@@ -29,6 +29,12 @@ namespace PresidentSimulator.UI
             _pinsIcon.SetSelected(_pins.isOn);
         }
 
+        public void ToggleFills() => _fills.isOn = !_fills.isOn;
+
+        public void ToggleLabels() => _labels.isOn = !_labels.isOn;
+
+        public void TogglePins() => _pins.isOn = !_pins.isOn;
+
         private static void Change(HudIcon icon, bool on, System.Action<bool> apply)
         {
             icon.SetSelected(on);

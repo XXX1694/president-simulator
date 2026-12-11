@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
 using UnityEngine;
@@ -10,14 +11,15 @@ namespace PresidentSimulator.UI
     {
         [SerializeField] private UiPalette _palette;
         [SerializeField] private ModalWindow _window;
-        [SerializeField] private CountryDefinition[] _countries = Array.Empty<CountryDefinition>();
-        [SerializeField] private Button[] _countryButtons = Array.Empty<Button>();
-        [SerializeField] private Image[] _countryBorders = Array.Empty<Image>();
+        [SerializeField] private MapDefinition _map;
+        [SerializeField] private CountryOption _countryTemplate;
         [SerializeField] private Button[] _difficultyButtons = Array.Empty<Button>();
         [SerializeField] private Image[] _difficultyBorders = Array.Empty<Image>();
         [SerializeField] private Button _start;
         [SerializeField] private Button _back;
 
+        private readonly List<CountryDefinition> _countries = new();
+        private readonly List<CountryOption> _options = new();
         private int _country;
         private Difficulty _difficulty = Difficulty.Normal;
         private Color _idleFill;
@@ -36,12 +38,7 @@ namespace PresidentSimulator.UI
         private void Awake()
         {
             _idleFill = _back.colors.normalColor;
-            for (var i = 0; i < _countryButtons.Length; i++)
-            {
-                var index = i;
-                _countryButtons[i].onClick.AddListener(() => PickCountry(index));
-            }
-
+            CreateCountryOptions();
             for (var i = 0; i < _difficultyButtons.Length; i++)
             {
                 var level = (Difficulty)i;
@@ -61,6 +58,29 @@ namespace PresidentSimulator.UI
 
         public void Hide() => _window.Hide();
 
+        public void Begin() => UiSubmit.TryPress(_start);
+
+        public void PressDifficulty(int index)
+        {
+            if (index >= 0 && index < _difficultyButtons.Length)
+                UiSubmit.TryPress(_difficultyButtons[index]);
+        }
+
+        private void CreateCountryOptions()
+        {
+            _countryTemplate.gameObject.SetActive(false);
+            _countries.AddRange(_map.PlayableCountries());
+            for (var i = 0; i < _countries.Count; i++)
+            {
+                var index = i;
+                var option = Instantiate(_countryTemplate, _countryTemplate.transform.parent);
+                option.Bind(_countries[i]);
+                option.Button.onClick.AddListener(() => PickCountry(index));
+                option.gameObject.SetActive(true);
+                _options.Add(option);
+            }
+        }
+
         private void PickCountry(int index)
         {
             _country = index;
@@ -76,8 +96,8 @@ namespace PresidentSimulator.UI
 
         private void Refresh()
         {
-            for (var i = 0; i < _countryBorders.Length; i++)
-                Mark(_countryButtons[i], _countryBorders[i], i == _country);
+            for (var i = 0; i < _options.Count; i++)
+                Mark(_options[i].Button, _options[i].Border, i == _country);
             for (var i = 0; i < _difficultyBorders.Length; i++)
                 Mark(_difficultyButtons[i], _difficultyBorders[i], i == (int)_difficulty);
         }

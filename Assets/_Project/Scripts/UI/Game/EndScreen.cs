@@ -57,6 +57,8 @@ namespace PresidentSimulator.UI
 
         public void Hide() => _window.Hide();
 
+        public void RequestNewTerm() => Request(NewTermRequested);
+
         private void Request(Action request)
         {
             if (_window.AcceptsInput)

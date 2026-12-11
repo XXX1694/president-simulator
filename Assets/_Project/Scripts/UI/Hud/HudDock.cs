@@ -34,6 +34,32 @@ namespace PresidentSimulator.UI
             }
         }
 
+        public bool AnyOpen
+        {
+            get
+            {
+                foreach (var entry in _entries)
+                {
+                    if (entry.Drawer.IsOpen)
+                        return true;
+                }
+
+                return false;
+            }
+        }
+
+        public void Toggle(Drawer drawer)
+        {
+            foreach (var entry in _entries)
+            {
+                if (entry.Drawer == drawer)
+                {
+                    Toggle(entry);
+                    return;
+                }
+            }
+        }
+
         public void CloseAll()
         {
             foreach (var entry in _entries)

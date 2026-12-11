@@ -31,3 +31,8 @@ MonoBehaviour:
     _gdpPercent: 0
     _relationCountryId: RUS
     _relation: -10
+  _playerCountryIds:
+  - KAZ
+  - MNG
+  - AZE
+  - GEO

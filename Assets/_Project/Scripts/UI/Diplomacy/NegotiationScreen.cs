@@ -1,11 +1,13 @@
 using System;
 using PresidentSimulator.Audio;
+using PresidentSimulator.Controls;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PresidentSimulator.UI
@@ -23,6 +25,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private UiPalette _palette;
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private ModalWindow _window;
+        [SerializeField] private InputActionAsset _input;
         [SerializeField] private LeaderPortrait _ours;
         [SerializeField] private Image _ourFlag;
         [SerializeField] private TMP_Text _ourName;
@@ -98,6 +101,19 @@ namespace PresidentSimulator.UI
 
         public void Hide() => _window.Hide();
 
+        public void Press(int index)
+        {
+            var button = index switch
+            {
+                0 => _aid,
+                1 => _trade,
+                2 => _security,
+                3 => _pressure,
+                _ => null
+            };
+            UiSubmit.TryPress(button);
+        }
+
         private void Do(DiplomaticAction action)
         {
             if (!Rules.TryDo(_state, _relation, action, _temperament))
@@ -120,16 +136,18 @@ namespace PresidentSimulator.UI
             _relationFill.color = value < 0 ? _palette.Negative : _palette.Positive;
             _quote.text = _reaction ?? Quote(value);
 
-            _aidLabel.text = $"Помощь: {Format.Money(Rules.AidCost(_state))}, отношения {Format.SignedInt(Rules.AidGain(_temperament))}";
-            _tradeLabel.text = _relation.HasTrade ? "Торговля: подписано" : $"Торговля: от {Format.SignedInt(Rules.TradeRequirement(_temperament))}";
-            _securityLabel.text = _relation.HasSecurity ? "Безопасность: подписано" : $"Безопасность: от {Format.SignedInt(Rules.SecurityRequirement(_temperament))}";
-            PressureLabel.text = $"Давление: рейтинг {Format.SignedPoints(_balance.PressureApprovalGain)}, отношения {Format.SignedInt(-Rules.PressureLoss(_temperament))}";
+            _aidLabel.text = WithKey($"Помощь: {Format.Money(Rules.AidCost(_state))}, отношения {Format.SignedInt(Rules.AidGain(_temperament))}", ControlAction.Choice1);
+            _tradeLabel.text = WithKey(_relation.HasTrade ? "Торговля: подписано" : $"Торговля: от {Format.SignedInt(Rules.TradeRequirement(_temperament))}", ControlAction.Choice2);
+            _securityLabel.text = WithKey(_relation.HasSecurity ? "Безопасность: подписано" : $"Безопасность: от {Format.SignedInt(Rules.SecurityRequirement(_temperament))}", ControlAction.Choice3);
+            PressureLabel.text = WithKey($"Давление: рейтинг {Format.SignedPoints(_balance.PressureApprovalGain)}, отношения {Format.SignedInt(-Rules.PressureLoss(_temperament))}", ControlAction.Choice4);
 
             SetAvailable(_aid, _aidLabel, DiplomaticAction.Aid);
             SetAvailable(_trade, _tradeLabel, DiplomaticAction.Trade);
             SetAvailable(_security, _securityLabel, DiplomaticAction.Security);
             _pressure.interactable = Rules.CanDo(_state, _relation, DiplomaticAction.Pressure, _temperament);
         }
+
+        private string WithKey(string text, ControlAction control) => KeyHint.Compose(text, ControlBindings.Display(_input, control));
 
         private void SetAvailable(Button button, TMP_Text label, DiplomaticAction action)
         {

@@ -26,6 +26,7 @@ namespace PresidentSimulator.World
         [SerializeField, TextArea] private string _character;
         [SerializeField, TextArea] private string _focus;
         [SerializeField, Range(-100, 100)] private int _initialRelation;
+        [SerializeField] private CountryRelation[] _relations = Array.Empty<CountryRelation>();
         [SerializeField, Min(0f)] private float _aidGainMultiplier = 1f;
         [SerializeField, Min(0f)] private float _pressureLossMultiplier = 1f;
         [SerializeField, Range(-50, 50)] private int _tradeOffset;
@@ -61,7 +62,6 @@ namespace PresidentSimulator.World
         public string LeaderTitle => _leaderTitle;
         public string Character => _character;
         public string Focus => _focus;
-        public int InitialRelation => _initialRelation;
         public LeaderTemperament Temperament => new(_aidGainMultiplier, _pressureLossMultiplier, _tradeOffset, _securityOffset);
         public double StartGdpBillions => _startGdpBillions;
         public double StartTreasuryBillions => _startTreasuryBillions;
@@ -74,5 +74,16 @@ namespace PresidentSimulator.World
         public Vector2 LabelPosition => _labelPosition;
         public Vector2 CapitalPosition => _capitalPosition;
         public GeoPolygon Outline => _outline;
+
+        public int RelationTo(string countryId)
+        {
+            foreach (var relation in _relations)
+            {
+                if (relation != null && relation.CountryId == countryId)
+                    return relation.Value;
+            }
+
+            return _initialRelation;
+        }
     }
 }

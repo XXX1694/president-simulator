@@ -29,6 +29,24 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void EventForSomeCountries_SkipsOtherPlayers()
+        {
+            var definition = TestEvents.Create("Caspian");
+            var so = new UnityEditor.SerializedObject(definition);
+            var ids = so.FindProperty("_playerCountryIds");
+            ids.arraySize = 1;
+            ids.GetArrayElementAtIndex(0).stringValue = "AZE";
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Assert.That(EventRules.IsEligible(new GameState { CountryId = "AZE" }, definition), Is.True);
+            Assert.That(EventRules.IsEligible(new GameState { CountryId = "ARM" }, definition), Is.False);
+            var open = TestEvents.Create("Any");
+            Assert.That(EventRules.IsEligible(new GameState { CountryId = "ARM" }, open), Is.True);
+            Object.DestroyImmediate(definition);
+            Object.DestroyImmediate(open);
+        }
+
+        [Test]
         public void IsEventMonth_AtStart_IsFalse()
         {
             Assert.That(EventRules.IsEventMonth(new GameState { Month = 0 }, _config), Is.False);

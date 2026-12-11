@@ -1,0 +1,33 @@
+namespace PresidentSimulator.Controls
+{
+    public enum ControlAction
+    {
+        Menu,
+        Confirm,
+        EndTurn,
+        PanUp,
+        PanDown,
+        PanLeft,
+        PanRight,
+        ZoomIn,
+        ZoomOut,
+        Home,
+        Policy,
+        Diplomacy,
+        Science,
+        Economy,
+        Army,
+        Laws,
+        Intel,
+        Journal,
+        Alerts,
+        History,
+        LayerRelations,
+        LayerLabels,
+        LayerCapitals,
+        Choice1,
+        Choice2,
+        Choice3,
+        Choice4
+    }
+}

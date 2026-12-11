@@ -32,6 +32,8 @@ namespace PresidentSimulator.Save
 
         public bool HasSave => TryLoad(out _);
 
+        public bool HasFile => File.Exists(_path) || File.Exists(BackupPath);
+
         private string TempPath => _path + TempSuffix;
         private string BackupPath => _path + BackupSuffix;
 

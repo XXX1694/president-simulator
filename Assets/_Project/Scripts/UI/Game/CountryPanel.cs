@@ -31,6 +31,7 @@ namespace PresidentSimulator.UI
 
         public event Action CloseRequested;
         public event Action TalksRequested;
+        public event Action<bool> Toggled;
 
         public bool IsOpen => gameObject.activeSelf;
 
@@ -39,6 +40,10 @@ namespace PresidentSimulator.UI
             _close.onClick.AddListener(() => CloseRequested?.Invoke());
             _talks.onClick.AddListener(() => TalksRequested?.Invoke());
         }
+
+        private void OnEnable() => Toggled?.Invoke(true);
+
+        private void OnDisable() => Toggled?.Invoke(false);
 
         public void Show(CountryDefinition country, bool isNeighbor, int relation)
         {

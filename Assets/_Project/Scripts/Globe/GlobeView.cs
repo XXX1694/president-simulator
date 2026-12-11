@@ -14,6 +14,7 @@ namespace PresidentSimulator.Globe
 
         [SerializeField] private Camera _camera;
         [SerializeField] private List<GlobeCountry> _countries = new();
+        [SerializeField] private GlobeEffects _effects;
         [SerializeField] private bool _interactive = true;
         [SerializeField, Min(1.1f)] private float _minDistance = 1.6f;
         [SerializeField, Min(1.1f)] private float _maxDistance = 4.5f;
@@ -43,6 +44,8 @@ namespace PresidentSimulator.Globe
         public event Action<CountryDefinition> CountrySelected;
 
         public bool Interactive => _interactive;
+        public GlobeEffects Effects => _effects;
+        public IReadOnlyList<GlobeCountry> Countries => _countries;
         public CountryDefinition Selected => _selected != null ? _selected.Country : null;
 
         private void LateUpdate()
@@ -71,6 +74,12 @@ namespace PresidentSimulator.Globe
             var target = geo + _viewOffset;
             target.x = _focus.x + Mathf.DeltaAngle(_focus.x, target.x);
             _focus = target;
+        }
+
+        public void FlyTo(Vector2 geo, float distance)
+        {
+            FlyTo(geo);
+            _distance = Mathf.Clamp(distance, _minDistance, _maxDistance);
         }
 
         public void SetPlayer(CountryDefinition player)
@@ -129,6 +138,8 @@ namespace PresidentSimulator.Globe
         {
             foreach (var country in _countries)
                 country.SetFillVisible(visible);
+            if (_effects != null)
+                _effects.SetTreatiesVisible(visible);
         }
 
         public void ShowLabels(bool visible)
@@ -151,9 +162,9 @@ namespace PresidentSimulator.Globe
 
         private void UpdateLabels()
         {
-            var height = Mathf.Max(0.01f, _currentDistance - 1f);
+            var height = _currentDistance - 1f;
             foreach (var country in _countries)
-                country.SetLabelVisible(country.Country.LabelSize / height >= _labelVisibility);
+                country.SetLabelVisible(GlobeMath.LabelVisible(country.Country.LabelSize, height, _labelVisibility, country.IsPlayer));
         }
 
         private void UpdateZoomScale()
@@ -167,6 +178,8 @@ namespace PresidentSimulator.Globe
             var borderScale = GlobeMath.ZoomScale(height, _referenceHeight, _borderZoomExponent, _borderScaleRange);
             foreach (var country in _countries)
                 country.SetZoomScale(pinScale, borderScale);
+            if (_effects != null)
+                _effects.SetZoomScale(borderScale);
         }
 
         private void PlaceCamera(Vector2 focus, float distance)

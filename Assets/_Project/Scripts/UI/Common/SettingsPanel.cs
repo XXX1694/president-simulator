@@ -27,6 +27,12 @@ namespace PresidentSimulator.UI
         [SerializeField] private Toggle _reducedMotion;
         [SerializeField] private Button _defaults;
         [SerializeField] private Button _back;
+        [SerializeField] private Button _generalTab;
+        [SerializeField] private Button _controlsTab;
+        [SerializeField] private Graphic _generalMark;
+        [SerializeField] private Graphic _controlsMark;
+        [SerializeField] private GameObject _generalPage;
+        [SerializeField] private ControlsPage _controlsPage;
 
         private List<Vector2Int> _resolutions = new();
 
@@ -56,18 +62,37 @@ namespace PresidentSimulator.UI
             _reducedMotion.onValueChanged.AddListener(v => Change(s => s.ReducedMotion = v));
             _defaults.onClick.AddListener(ResetToDefaults);
             _back.onClick.AddListener(Hide);
+            _generalTab.onClick.AddListener(() => ShowPage(false));
+            _controlsTab.onClick.AddListener(() => ShowPage(true));
         }
 
         public void Show()
         {
             Refresh(SettingsService.Current);
+            ShowPage(false);
             _window.Show();
+        }
+
+        private bool ControlsShown => _controlsPage.gameObject.activeSelf;
+
+        private void ShowPage(bool controls)
+        {
+            _generalPage.SetActive(!controls);
+            _controlsPage.gameObject.SetActive(controls);
+            _generalMark.enabled = !controls;
+            _controlsMark.enabled = controls;
         }
 
         public void Hide() => _window.Hide();
 
         private void ResetToDefaults()
         {
+            if (ControlsShown)
+            {
+                _controlsPage.ResetKeys();
+                return;
+            }
+
             SettingsService.ResetToDefaults();
             Refresh(SettingsService.Current);
         }

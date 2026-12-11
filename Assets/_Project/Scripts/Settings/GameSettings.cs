@@ -7,7 +7,7 @@ namespace PresidentSimulator.Settings
     public sealed class GameSettings
     {
         public const float MinUiScale = 0.8f;
-        public const float MaxUiScale = 1.3f;
+        public const float MaxUiScale = 1f;
 
         [field: SerializeField] public float MasterVolume { get; set; } = 0.8f;
         [field: SerializeField] public float MusicVolume { get; set; } = 0.6f;
@@ -18,6 +18,7 @@ namespace PresidentSimulator.Settings
         [field: SerializeField] public float UiScale { get; set; } = 1f;
         [field: SerializeField] public bool Autosave { get; set; } = true;
         [field: SerializeField] public bool ReducedMotion { get; set; }
+        [field: SerializeField] public string KeyBindings { get; set; } = string.Empty;
 
         public GameSettings Clone() => (GameSettings)MemberwiseClone();
 
@@ -28,6 +29,7 @@ namespace PresidentSimulator.Settings
             UiScale = Mathf.Clamp(UiScale, MinUiScale, MaxUiScale);
             ResolutionWidth = Mathf.Max(0, ResolutionWidth);
             ResolutionHeight = Mathf.Max(0, ResolutionHeight);
+            KeyBindings ??= string.Empty;
         }
     }
 }

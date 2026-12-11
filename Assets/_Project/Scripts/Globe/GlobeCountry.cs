@@ -51,6 +51,8 @@ namespace PresidentSimulator.Globe
         private bool _labelWanted = true;
 
         public CountryDefinition Country => _country;
+        public bool IsPlayer => _isPlayer;
+        public Color Tone => _hasFill ? _fill : _country.MapColor;
 
         private void Awake()
         {
@@ -123,6 +125,18 @@ namespace PresidentSimulator.Globe
             Refresh();
         }
 
+        public void SetBorderFlash(Color color, float amount)
+        {
+            if (_border != null)
+                _border.SetFlash(color, amount);
+        }
+
+        public void SetBorderAlarm(Color color, float amount)
+        {
+            if (_border != null)
+                _border.SetAlarm(color, amount);
+        }
+
         public void SetZoomScale(float pinScale, float borderScale)
         {
             if (_pin != null)
@@ -188,7 +202,7 @@ namespace PresidentSimulator.Globe
             if (_country == null || _surface == null || _block == null)
                 return;
 
-            var color = _hasFill ? _fill : _country.MapColor;
+            var color = Tone;
             color.a = (_selected ? _selectedAlpha : _hovered ? _hoverAlpha : _fillAlpha) * (_selected || _hovered ? 1f : _fillVisible ? _alphaScale : 0f);
             _surface.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);

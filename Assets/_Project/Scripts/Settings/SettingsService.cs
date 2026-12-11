@@ -26,6 +26,6 @@ namespace PresidentSimulator.Settings
             Changed?.Invoke(settings);
         }
 
-        public static void ResetToDefaults() => Update(new GameSettings());
+        public static void ResetToDefaults() => Update(new GameSettings { KeyBindings = Current.KeyBindings });
     }
 }

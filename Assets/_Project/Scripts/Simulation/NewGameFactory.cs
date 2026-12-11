@@ -34,7 +34,7 @@ namespace PresidentSimulator.Simulation
             foreach (var other in world)
             {
                 if (other != null && IsNeighbor(country, other))
-                    state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.InitialRelation });
+                    state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.RelationTo(country.Id) });
             }
 
             Prepare(state, country, config, groups);

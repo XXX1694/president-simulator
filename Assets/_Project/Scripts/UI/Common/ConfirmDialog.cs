@@ -39,7 +39,7 @@ namespace PresidentSimulator.UI
             _window.Hide();
         }
 
-        private void Confirm()
+        public void Confirm()
         {
             var action = _onConfirm;
             Hide();
