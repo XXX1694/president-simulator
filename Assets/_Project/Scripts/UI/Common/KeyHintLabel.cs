@@ -11,6 +11,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private InputActionAsset _input;
         [SerializeField] private ControlAction _control;
         [SerializeField] private string _title;
+        [SerializeField] private bool _stacked;
 
         private void OnEnable()
         {
@@ -20,6 +21,10 @@ namespace PresidentSimulator.UI
 
         private void OnDisable() => ControlBindings.Changed -= Refresh;
 
-        private void Refresh() => _text.text = KeyHint.Compose(_title, ControlBindings.Display(_input, _control));
+        private void Refresh()
+        {
+            var key = ControlBindings.Display(_input, _control);
+            _text.text = _stacked ? KeyHint.ComposeStacked(_title, key) : KeyHint.Compose(_title, key);
+        }
     }
 }

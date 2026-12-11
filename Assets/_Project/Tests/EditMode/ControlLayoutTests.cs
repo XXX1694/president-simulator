@@ -165,6 +165,8 @@ namespace PresidentSimulator.Tests
             Assert.That(KeyHint.Compose("Журнал", "J"), Does.StartWith("Журнал").And.EndWith("J"));
             Assert.That(KeyHint.Compose("Журнал", "J"), Does.Contain("<size="));
             Assert.That(KeyHint.Compose("Журнал", string.Empty), Is.EqualTo("Журнал"));
+            Assert.That(KeyHint.ComposeStacked("Следующий месяц", "Пробел"), Does.StartWith("Следующий месяц\n").And.EndWith("Пробел"));
+            Assert.That(KeyHint.ComposeStacked("Следующий месяц", string.Empty), Is.EqualTo("Следующий месяц"));
         }
 
         [Test]
