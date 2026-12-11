@@ -60,6 +60,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private HudDock _mapDock;
         [SerializeField] private HudDock _sectionDock;
         [SerializeField] private MonthSummaryWindow _summary;
+        [SerializeField] private HistoryWindow _history;
+        [SerializeField] private Button _historyButton;
         [SerializeField, Min(0f)] private float _keyboardPanSpeed = 500f;
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
@@ -75,6 +77,7 @@ namespace PresidentSimulator.UI
         private InputAction _endTurnAction;
         private InputAction _panAction;
         private InputAction _zoomAction;
+        private InputAction _historyAction;
         private int _modalClosedFrame = -1;
         private MonthTracker _tracker;
         private Action _afterEvent;
@@ -83,7 +86,7 @@ namespace PresidentSimulator.UI
 
         public GameState State => _state;
 
-        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen || _summary.IsOpen;
+        private bool IsModalOpen => _pause.IsOpen || _settings.IsOpen || _confirm.IsOpen || _end.IsOpen || _negotiation.IsOpen || _eventPopup.IsOpen || _techScreen.IsOpen || _promisePopup.IsOpen || _summary.IsOpen || _history.IsOpen;
 
         private void Awake()
         {
@@ -94,6 +97,7 @@ namespace PresidentSimulator.UI
             _endTurnAction = _input.FindAction(InputActionNames.EndTurn, true);
             _panAction = _input.FindAction(InputActionNames.Pan, true);
             _zoomAction = _input.FindAction(InputActionNames.Zoom, true);
+            _historyAction = _input.FindAction(InputActionNames.History, true);
 
             _endTurn.onClick.AddListener(EndMonth);
             _menuButton.onClick.AddListener(_pause.Show);
@@ -112,6 +116,8 @@ namespace PresidentSimulator.UI
             _toast.ReportClicked += ReopenSummary;
             _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
+            _historyButton.onClick.AddListener(OpenHistory);
+            _history.Closed += OnModalClosed;
             _techScreen.Changed += OnDiplomacyChanged;
             _approvalPanel.Opened += _growthPanel.Hide;
             _growthPanel.Opened += _approvalPanel.Hide;
@@ -134,6 +140,7 @@ namespace PresidentSimulator.UI
         {
             _menuAction.performed += OnMenuAction;
             _endTurnAction.performed += OnEndTurnAction;
+            _historyAction.performed += OnHistoryAction;
             _input.FindActionMap(InputActionNames.GameMap, true).Enable();
         }
 
@@ -141,6 +148,7 @@ namespace PresidentSimulator.UI
         {
             _menuAction.performed -= OnMenuAction;
             _endTurnAction.performed -= OnEndTurnAction;
+            _historyAction.performed -= OnHistoryAction;
         }
 
         private void Start() => BeginSession();
@@ -384,6 +392,17 @@ namespace PresidentSimulator.UI
                 _techScreen.Show(_state, _resolver.ResearchBonus(_state));
         }
 
+        private void OpenHistory()
+        {
+            if (_state == null || IsModalOpen)
+                return;
+
+            _mapDock.CloseAll();
+            _approvalPanel.Hide();
+            _growthPanel.Hide();
+            _history.Show(_state);
+        }
+
         private void OnDiplomacyChanged()
         {
             Autosave();
@@ -520,6 +539,12 @@ namespace PresidentSimulator.UI
                 return;
             }
 
+            if (_history.IsOpen)
+            {
+                _history.Hide();
+                return;
+            }
+
             if (_end.IsOpen || _eventPopup.IsOpen || _promisePopup.IsOpen)
                 return;
 
@@ -568,6 +593,19 @@ namespace PresidentSimulator.UI
             }
 
             _pause.Show();
+        }
+
+        private void OnHistoryAction(InputAction.CallbackContext context)
+        {
+            if (_history.IsOpen)
+            {
+                if (_history.AcceptsInput)
+                    _history.Hide();
+                return;
+            }
+
+            if (_modalClosedFrame != Time.frameCount)
+                OpenHistory();
         }
 
         private void OnEndTurnAction(InputAction.CallbackContext context)

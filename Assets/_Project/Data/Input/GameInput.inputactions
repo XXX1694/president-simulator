@@ -9,7 +9,8 @@
                 { "name": "Menu", "type": "Button", "id": "0b4e7c55-2f1a-4b8e-9c3d-5e6f7a8b9c01", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
                 { "name": "EndTurn", "type": "Button", "id": "1c5f8d66-3a2b-4c9f-8d4e-6f7a8b9c0d02", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
                 { "name": "Pan", "type": "Value", "id": "2d6a9e77-4b3c-4dae-9e5f-7a8b9c0d1e03", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
-                { "name": "Zoom", "type": "Value", "id": "3e7baf88-5c4d-4ebf-af60-8b9c0d1e2f04", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true }
+                { "name": "Zoom", "type": "Value", "id": "3e7baf88-5c4d-4ebf-af60-8b9c0d1e2f04", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "History", "type": "Button", "id": "4f8cb099-6d5e-4fc0-b071-9c0d1e2f3a05", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
             ],
             "bindings": [
                 { "name": "", "id": "a1000001-0000-4000-8000-000000000001", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "action": "Menu", "isComposite": false, "isPartOfComposite": false },
@@ -33,7 +34,8 @@
                 { "name": "positive", "id": "a1000001-0000-4000-8000-000000000032", "path": "<Keyboard>/equals", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": false, "isPartOfComposite": true },
                 { "name": "Numpad", "id": "a1000001-0000-4000-8000-000000000033", "path": "1DAxis", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": true, "isPartOfComposite": false },
                 { "name": "negative", "id": "a1000001-0000-4000-8000-000000000034", "path": "<Keyboard>/numpadMinus", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": false, "isPartOfComposite": true },
-                { "name": "positive", "id": "a1000001-0000-4000-8000-000000000035", "path": "<Keyboard>/numpadPlus", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": false, "isPartOfComposite": true }
+                { "name": "positive", "id": "a1000001-0000-4000-8000-000000000035", "path": "<Keyboard>/numpadPlus", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": false, "isPartOfComposite": true },
+                { "name": "", "id": "a1000001-0000-4000-8000-000000000040", "path": "<Keyboard>/h", "interactions": "", "processors": "", "groups": "", "action": "History", "isComposite": false, "isPartOfComposite": false }
             ]
         }
     ],

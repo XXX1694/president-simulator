@@ -7,5 +7,6 @@ namespace PresidentSimulator.UI
         public const string EndTurn = "Game/EndTurn";
         public const string Pan = "Game/Pan";
         public const string Zoom = "Game/Zoom";
+        public const string History = "Game/History";
     }
 }
