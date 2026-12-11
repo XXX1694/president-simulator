@@ -3,6 +3,7 @@ using NUnit.Framework;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Save;
 using PresidentSimulator.Simulation;
+using UnityEngine;
 
 namespace PresidentSimulator.Tests
 {
@@ -121,6 +122,43 @@ namespace PresidentSimulator.Tests
             File.WriteAllText(Path.Combine(_directory, "campaign.json"), "{ not json");
 
             Assert.That(_saves.TryLoad(out _), Is.False);
+        }
+
+        [Test]
+        public void HasFile_WithoutFiles_IsFalse()
+        {
+            Assert.That(_saves.HasFile, Is.False);
+        }
+
+        [Test]
+        public void HasFile_NewerVersionSave_IsTrue_ButCannotBeContinued()
+        {
+            var file = new SaveFile { Version = SaveSystem.CurrentVersion + 1, State = new GameState { CountryId = "KAZ", Month = 5 } };
+            Directory.CreateDirectory(_directory);
+            File.WriteAllText(Path.Combine(_directory, "campaign.json"), JsonUtility.ToJson(file));
+
+            Assert.That(_saves.HasSave, Is.False);
+            Assert.That(_saves.HasFile, Is.True);
+        }
+
+        [Test]
+        public void HasFile_OnlyBackupLeft_IsTrue()
+        {
+            Directory.CreateDirectory(_directory);
+            File.WriteAllText(Path.Combine(_directory, "campaign.json.bak"), "{ not json");
+
+            Assert.That(_saves.HasFile, Is.True);
+        }
+
+        [Test]
+        public void HasFile_AfterDelete_IsFalse()
+        {
+            _saves.Save(new GameState { CountryId = "KAZ" });
+            _saves.Save(new GameState { CountryId = "KAZ", Month = 2 });
+
+            _saves.Delete();
+
+            Assert.That(_saves.HasFile, Is.False);
         }
 
         [Test]

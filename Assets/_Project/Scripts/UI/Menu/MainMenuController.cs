@@ -16,6 +16,9 @@ namespace PresidentSimulator.UI
 {
     public sealed class MainMenuController : MonoBehaviour
     {
+        private const string CurrentSaveLost = "Текущая партия будет стёрта.";
+        private const string OtherVersionSaveLost = "Сохранение из другой версии игры будет стёрто.";
+
         [SerializeField] private MapDefinition _map;
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private InputActionAsset _input;
@@ -122,7 +125,7 @@ namespace PresidentSimulator.UI
 
         private void OnNewGame()
         {
-            if (!_saves.HasSave)
+            if (!_saves.HasFile)
             {
                 _newGame.Show();
                 return;
@@ -130,7 +133,7 @@ namespace PresidentSimulator.UI
 
             _confirm.Show(
                 "Начать новый срок?",
-                "Текущая партия будет стёрта.",
+                _saves.HasSave ? CurrentSaveLost : OtherVersionSaveLost,
                 "Начать",
                 _newGame.Show);
         }

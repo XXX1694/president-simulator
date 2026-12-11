@@ -47,6 +47,5 @@ MonoBehaviour:
   _triggerThreshold: 0
   _followUpOnly: 0
   _playerCountryIds:
-  - KAZ
   - TKM
   - AZE

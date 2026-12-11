@@ -200,6 +200,35 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void ElectionMonth_BelowOusterLine_EndsWithElection()
+        {
+            var state = LastMonth(0f);
+            for (var month = 1; month < _config.TermLengthMonths; month++)
+                state.History.Add(new MonthRecord { Month = month, Approval = 5f });
+
+            _resolver.Advance(state);
+
+            Assert.That(state.Month, Is.EqualTo(_config.TermLengthMonths));
+            Assert.That(state.Approval, Is.LessThan(_config.OustedApproval));
+            Assert.That(state.Outcome, Is.EqualTo(GameOutcome.LostElection));
+        }
+
+        [Test]
+        public void MonthBeforeElection_BelowOusterLine_IsOusted()
+        {
+            var state = LastMonth(0f);
+            state.Month = _config.TermLengthMonths - 2;
+            for (var month = 1; month < state.Month; month++)
+                state.History.Add(new MonthRecord { Month = month, Approval = 5f });
+
+            _resolver.Advance(state);
+
+            Assert.That(state.Month, Is.EqualTo(_config.TermLengthMonths - 1));
+            Assert.That(state.Approval, Is.LessThan(_config.OustedApproval));
+            Assert.That(state.Outcome, Is.EqualTo(GameOutcome.Ousted));
+        }
+
+        [Test]
         public void SteadyTerm_WinsElection()
         {
             var state = LastMonth(56f);

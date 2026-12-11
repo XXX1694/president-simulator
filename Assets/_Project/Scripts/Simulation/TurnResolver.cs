@@ -223,12 +223,12 @@ namespace PresidentSimulator.Simulation
         {
             if (state.DebtRatio > _config.BankruptcyDebtRatio)
                 return GameOutcome.Bankrupt;
+            if (state.Month >= _config.TermLengthMonths)
+                return state.ElectionResult >= _config.ReelectionApproval ? GameOutcome.Reelected : GameOutcome.LostElection;
             if (state.Approval < _config.OustedApproval)
                 return GameOutcome.Ousted;
-            if (state.Month < _config.TermLengthMonths)
-                return GameOutcome.InProgress;
 
-            return state.ElectionResult >= _config.ReelectionApproval ? GameOutcome.Reelected : GameOutcome.LostElection;
+            return GameOutcome.InProgress;
         }
 
         private float ExpectedAnnualGrowth(GameState state)

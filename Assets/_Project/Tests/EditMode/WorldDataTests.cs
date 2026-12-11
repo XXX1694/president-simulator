@@ -1,5 +1,6 @@
 using System.Linq;
 using NUnit.Framework;
+using PresidentSimulator.Events;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
 using UnityEditor;
@@ -10,6 +11,7 @@ namespace PresidentSimulator.Tests
     public sealed class WorldDataTests
     {
         private const string MapPath = "Assets/_Project/Data/World/CentralAsiaMap.asset";
+        private const string EventsFolder = "Assets/_Project/Data/Events";
         private const int MinNeighbors = 2;
         private const int Seed = 1;
 
@@ -78,6 +80,22 @@ namespace PresidentSimulator.Tests
                 Assert.That(state.Relations.Select(relation => relation.CountryId), Is.EquivalentTo(player.Neighbors), player.Id);
                 foreach (var relation in state.Relations)
                     Assert.That(relation.Value, Is.EqualTo(_map.FindCountry(relation.CountryId).RelationTo(player.Id)), player.Id + " ← " + relation.CountryId);
+            }
+        }
+
+        [Test]
+        public void EventsLimitedToPlayers_HaveRelationsWithEveryChoiceCountry()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:" + nameof(EventDefinition), new[] { EventsFolder }))
+            {
+                var definition = AssetDatabase.LoadAssetAtPath<EventDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                foreach (var playerId in definition.PlayerCountryIds)
+                {
+                    var player = _map.FindCountry(playerId);
+                    Assert.That(player, Is.Not.Null, definition.Id + " → " + playerId);
+                    foreach (var choice in definition.Choices.Where(choice => !string.IsNullOrEmpty(choice.RelationCountryId)))
+                        Assert.That(player.Neighbors, Does.Contain(choice.RelationCountryId), definition.Id + ": " + playerId + " → " + choice.RelationCountryId);
+                }
             }
         }
 

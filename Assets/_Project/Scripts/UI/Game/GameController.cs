@@ -336,6 +336,8 @@ namespace PresidentSimulator.UI
         private void StartSession(GameState state)
         {
             _state = state;
+            GameSession.CountryId = state.CountryId;
+            GameSession.Difficulty = state.Difficulty;
             _player = _map.FindCountry(state.CountryId);
             _globe.SetPlayer(_player);
             _leaderCard.Show(_player);
@@ -594,13 +596,6 @@ namespace PresidentSimulator.UI
                 return;
             }
 
-            if (_approvalPanel.IsOpen || _growthPanel.IsOpen)
-            {
-                _approvalPanel.Hide();
-                _growthPanel.Hide();
-                return;
-            }
-
             if (_confirm.IsOpen)
             {
                 _confirm.Hide();
@@ -617,6 +612,13 @@ namespace PresidentSimulator.UI
             if (_pause.IsOpen)
             {
                 _pause.Hide();
+                return;
+            }
+
+            if (_approvalPanel.IsOpen || _growthPanel.IsOpen)
+            {
+                _approvalPanel.Hide();
+                _growthPanel.Hide();
                 return;
             }
 
