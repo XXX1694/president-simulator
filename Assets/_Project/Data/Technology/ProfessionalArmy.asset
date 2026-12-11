@@ -17,6 +17,7 @@ MonoBehaviour:
   _branch: 1
   _cost: 12
   _prerequisite: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b63232bef16cd4ab1bb8aca1ee37e988, type: 3}
   _growthBonus: 0
   _armyBonus: 5
   _approvalBonus: 0

@@ -46,6 +46,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private PromiseTracker _promiseTracker;
         [SerializeField] private TechScreen _techScreen;
         [SerializeField] private Button _techButton;
+        [SerializeField] private ResearchWidget _researchWidget;
         [SerializeField] private ScreenFader _fader;
         [SerializeField] private Button _endTurn;
         [SerializeField] private Button _menuButton;
@@ -125,6 +126,8 @@ namespace PresidentSimulator.UI
             _toast.ReportClicked += ReopenSummary;
             _promisePopup.Chosen += OnPromiseChosen;
             _techButton.onClick.AddListener(OpenTech);
+            _researchWidget.Clicked += OpenTech;
+            _countryPanel.Toggled += _researchWidget.SetCovered;
             _historyButton.onClick.AddListener(OpenHistory);
             _history.Closed += OnModalClosed;
             _techScreen.Changed += OnDiplomacyChanged;
@@ -478,6 +481,7 @@ namespace PresidentSimulator.UI
         {
             var active = TechRules.Find(_content.Techs, _state.ActiveTechId);
             _topBar.ShowResearch(active != null, active != null ? TechRules.Points(_state, active) / active.Cost : 0f);
+            _researchWidget.Bind(_state, _content.Techs, _balance, _resolver.ResearchBonus(_state));
         }
 
         private int? RelationOf(CountryDefinition country) => DiplomacyRules.Find(_state, country.Id)?.Value;

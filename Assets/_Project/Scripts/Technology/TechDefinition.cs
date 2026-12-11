@@ -10,6 +10,7 @@ namespace PresidentSimulator.Technology
         [SerializeField] private TechBranch _branch;
         [SerializeField, Min(1f)] private float _cost = 12f;
         [SerializeField] private TechDefinition _prerequisite;
+        [SerializeField] private Sprite _icon;
 
         [Header("Effects")]
         [SerializeField] private float _growthBonus;
@@ -22,6 +23,7 @@ namespace PresidentSimulator.Technology
         public TechBranch Branch => _branch;
         public float Cost => _cost;
         public TechDefinition Prerequisite => _prerequisite;
+        public Sprite Icon => _icon;
         public float GrowthBonus => _growthBonus;
         public float ArmyBonus => _armyBonus;
         public float ApprovalBonus => _approvalBonus;
