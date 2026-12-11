@@ -10,6 +10,8 @@ namespace PresidentSimulator.Tests
     {
         private const double Gdp = 260d;
         private const double StartTreasury = 30d;
+        private const double DeepDebt = 0.3d;
+        private const double BankruptcyMargin = 0.005d;
 
         private BalanceConfig _config;
         private LoanRules _rules;
@@ -37,6 +39,39 @@ namespace PresidentSimulator.Tests
             Assert.That(_state.LoanDue, Is.EqualTo(Gdp * _config.LoanShare * (1d + _config.LoanPremium)).Within(1e-6));
             Assert.That(_state.LoanDueMonth, Is.EqualTo(_config.LoanTermMonths));
             Assert.That(_state.HasLoan, Is.True);
+        }
+
+        [Test]
+        public void TryTake_RaisesDebtByPremium()
+        {
+            _state.Treasury = -Gdp * DeepDebt;
+            var before = _state.DebtRatio;
+
+            _rules.TryTake(_state);
+
+            Assert.That(_state.DebtRatio, Is.EqualTo(before + _config.LoanShare * _config.LoanPremium).Within(1e-9));
+        }
+
+        [Test]
+        public void TryTake_CountsAsDebtWhileTreasuryCoversLess()
+        {
+            _state.Treasury = 0d;
+
+            _rules.TryTake(_state);
+
+            Assert.That(_state.Treasury, Is.GreaterThan(0d));
+            Assert.That(_state.DebtRatio, Is.EqualTo(_config.LoanShare * _config.LoanPremium).Within(1e-9));
+        }
+
+        [Test]
+        public void TryTake_NearBankruptcy_DoesNotSaveFromIt()
+        {
+            _state.Treasury = -Gdp * (_config.BankruptcyDebtRatio + BankruptcyMargin);
+
+            _rules.TryTake(_state);
+            _resolver.Advance(_state);
+
+            Assert.That(_state.Outcome, Is.EqualTo(GameOutcome.Bankrupt));
         }
 
         [Test]

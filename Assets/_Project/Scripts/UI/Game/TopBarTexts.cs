@@ -11,7 +11,8 @@ namespace PresidentSimulator.UI
         public static string Treasury(GameState state, BalanceConfig config)
         {
             var debt = state.DebtRatio > 0d ? $"Долг {Share((float)state.DebtRatio)}% ВВП. " : string.Empty;
-            return $"{debt}Долг выше {Share(config.ToleratedDebt)}% ВВП отнимает рейтинг, выше {Share(config.BankruptcyDebtRatio)}% — банкротство.";
+            var loan = state.HasLoan ? "Невозвращённый заём входит в долг. " : string.Empty;
+            return $"{debt}{loan}Долг выше {Share(config.ToleratedDebt)}% ВВП отнимает рейтинг, выше {Share(config.BankruptcyDebtRatio)}% — банкротство.";
         }
 
         public static string Gdp() => "От него зависят налоговые сборы.";

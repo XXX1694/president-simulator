@@ -57,6 +57,17 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void UnpaidLoanAboveTreasury_RaisesDebtAlert()
+        {
+            _state.LoanDue = _state.Treasury + _state.Gdp * (_config.ToleratedDebt + 0.05f);
+            _state.LoanDueMonth = _state.Month + 1;
+
+            var alerts = AlertRules.Evaluate(_state, _config, null, null, id => id);
+
+            Assert.That(alerts.Find(alert => alert.Kind == AlertKind.Debt).Severity, Is.EqualTo(AlertSeverity.Warning));
+        }
+
+        [Test]
         public void EveryRelationAlert_NamesItsCountry_SoItCanLeadThere()
         {
             _state.Relations[0].Value = _config.AlertHostileRelation - 5;
