@@ -142,6 +142,63 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Save_OverNewerVersionFile_KeepsItUnderSeparateName()
+        {
+            WriteNewerVersionFile("campaign.json");
+
+            _saves.Save(new GameState { CountryId = "UZB", Month = 1 });
+
+            var keptPath = Path.Combine(_directory, NewerVersionFileName());
+            Assert.That(File.Exists(keptPath), Is.True);
+            Assert.That(JsonUtility.FromJson<SaveFile>(File.ReadAllText(keptPath)).State.CountryId, Is.EqualTo("KAZ"));
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+            Assert.That(state.CountryId, Is.EqualTo("UZB"));
+        }
+
+        [Test]
+        public void Save_OverNewerVersionFileAndBackup_KeepsBoth()
+        {
+            WriteNewerVersionFile("campaign.json");
+            WriteNewerVersionFile("campaign.json.bak");
+
+            _saves.Save(new GameState { CountryId = "UZB" });
+
+            Assert.That(File.Exists(Path.Combine(_directory, NewerVersionFileName())), Is.True);
+            Assert.That(File.Exists(Path.Combine(_directory, NewerVersionCopyName())), Is.True);
+        }
+
+        [Test]
+        public void HasNewerVersionFile_DetectsNewerSave_AndClearsAfterSave()
+        {
+            WriteNewerVersionFile("campaign.json");
+            Assert.That(_saves.HasNewerVersionFile, Is.True);
+
+            _saves.Save(new GameState { CountryId = "UZB" });
+
+            Assert.That(_saves.HasNewerVersionFile, Is.False);
+        }
+
+        [Test]
+        public void HasNewerVersionFile_CurrentSave_IsFalse()
+        {
+            _saves.Save(new GameState { CountryId = "KAZ" });
+
+            Assert.That(_saves.HasNewerVersionFile, Is.False);
+        }
+
+        [Test]
+        public void Delete_KeepsNewerVersionFileSetAside()
+        {
+            WriteNewerVersionFile("campaign.json");
+            _saves.Save(new GameState { CountryId = "UZB" });
+
+            _saves.Delete();
+
+            Assert.That(File.Exists(Path.Combine(_directory, NewerVersionFileName())), Is.True);
+            Assert.That(_saves.HasFile, Is.False);
+        }
+
+        [Test]
         public void HasFile_OnlyBackupLeft_IsTrue()
         {
             Directory.CreateDirectory(_directory);
@@ -178,5 +235,16 @@ namespace PresidentSimulator.Tests
 
             Assert.That(_saves.HasSave, Is.False);
         }
+
+        private void WriteNewerVersionFile(string name)
+        {
+            var file = new SaveFile { Version = SaveSystem.CurrentVersion + 1, State = new GameState { CountryId = "KAZ", Month = 5 } };
+            Directory.CreateDirectory(_directory);
+            File.WriteAllText(Path.Combine(_directory, name), JsonUtility.ToJson(file));
+        }
+
+        private static string NewerVersionFileName() => $"campaign.v{SaveSystem.CurrentVersion + 1}.json";
+
+        private static string NewerVersionCopyName() => $"campaign.v{SaveSystem.CurrentVersion + 1}-2.json";
     }
 }

@@ -12,8 +12,12 @@ namespace PresidentSimulator.Save
         private const string FileName = "campaign.json";
         private const string TempSuffix = ".tmp";
         private const string BackupSuffix = ".bak";
+        private const string NewerVersionFileFormat = "campaign.v{0}.json";
+        private const string NewerVersionCopyFormat = "campaign.v{0}-{1}.json";
+        private const int FirstCopyNumber = 2;
 
         private readonly string _path;
+        private bool _newerFilesSetAside;
 
         public SaveSystem(string directory)
         {
@@ -34,6 +38,8 @@ namespace PresidentSimulator.Save
 
         public bool HasFile => File.Exists(_path) || File.Exists(BackupPath);
 
+        public bool HasNewerVersionFile => IsNewerVersion(_path) || IsNewerVersion(BackupPath);
+
         private string TempPath => _path + TempSuffix;
         private string BackupPath => _path + BackupSuffix;
 
@@ -48,6 +54,7 @@ namespace PresidentSimulator.Save
 
             try
             {
+                SetAsideNewerFiles();
                 Write(JsonUtility.ToJson(file));
                 return true;
             }
@@ -104,6 +111,47 @@ namespace PresidentSimulator.Save
                 File.Replace(TempPath, _path, BackupPath);
             else
                 File.Move(TempPath, _path);
+        }
+
+        private void SetAsideNewerFiles()
+        {
+            if (_newerFilesSetAside)
+                return;
+
+            SetAsideIfNewer(_path);
+            SetAsideIfNewer(BackupPath);
+            _newerFilesSetAside = true;
+        }
+
+        private void SetAsideIfNewer(string path)
+        {
+            if (!File.Exists(path))
+                return;
+
+            var file = Read(path);
+            if (file == null || file.Version <= CurrentVersion)
+                return;
+
+            File.Move(path, FreeNewerVersionPath(file.Version));
+        }
+
+        private string FreeNewerVersionPath(int version)
+        {
+            var directory = Path.GetDirectoryName(_path) ?? string.Empty;
+            var candidate = Path.Combine(directory, string.Format(CultureInfo.InvariantCulture, NewerVersionFileFormat, version));
+            for (var copy = FirstCopyNumber; File.Exists(candidate); copy++)
+                candidate = Path.Combine(directory, string.Format(CultureInfo.InvariantCulture, NewerVersionCopyFormat, version, copy));
+
+            return candidate;
+        }
+
+        private static bool IsNewerVersion(string path)
+        {
+            if (!File.Exists(path))
+                return false;
+
+            var file = Read(path);
+            return file != null && file.Version > CurrentVersion;
         }
 
         private void RestoreFromBackup()
