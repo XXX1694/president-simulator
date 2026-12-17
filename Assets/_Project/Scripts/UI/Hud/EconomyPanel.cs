@@ -88,7 +88,7 @@ namespace PresidentSimulator.UI
 
             if (!Rules.FitsTerm(_state))
             {
-                _loan.Show(title, $"до выборов меньше {_balance.LoanTermMonths} мес.", false);
+                _loan.Show(title, $"в последние {_balance.LoanTermMonths} мес. срока заём не дают", false);
                 return;
             }
 
