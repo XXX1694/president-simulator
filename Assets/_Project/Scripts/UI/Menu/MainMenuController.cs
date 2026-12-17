@@ -18,6 +18,7 @@ namespace PresidentSimulator.UI
     {
         private const string CurrentSaveLost = "Текущая партия будет стёрта.";
         private const string OtherVersionSaveLost = "Сохранение из другой версии игры будет стёрто.";
+        private const string NewerVersionSaveKept = "Сохранение из более новой версии игры останется в отдельном файле.";
 
         [SerializeField] private MapDefinition _map;
         [SerializeField] private BalanceConfig _balance;
@@ -133,9 +134,17 @@ namespace PresidentSimulator.UI
 
             _confirm.Show(
                 "Начать новый срок?",
-                _saves.HasSave ? CurrentSaveLost : OtherVersionSaveLost,
+                NewGameWarning(),
                 "Начать",
                 _newGame.Show);
+        }
+
+        private string NewGameWarning()
+        {
+            if (_saves.HasSave)
+                return CurrentSaveLost;
+
+            return _saves.HasNewerVersionFile ? NewerVersionSaveKept : OtherVersionSaveLost;
         }
 
         private void OnCountryPicked(CountryDefinition country)
