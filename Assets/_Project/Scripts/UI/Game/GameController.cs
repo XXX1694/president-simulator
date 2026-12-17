@@ -318,7 +318,9 @@ namespace PresidentSimulator.UI
             if (wantsContinue && _saves.TryLoad(out var saved) && _map.FindCountry(saved.CountryId) != null)
             {
                 saved.Policy.Sanitize(_balance);
-                NewGameFactory.Prepare(saved, _map.FindCountry(saved.CountryId), _balance, _content.Groups);
+                var country = _map.FindCountry(saved.CountryId);
+                NewGameFactory.Prepare(saved, country, _balance, _content.Groups);
+                NewGameFactory.SyncRelations(saved, country, _map.Countries);
                 StartSession(saved);
                 return;
             }

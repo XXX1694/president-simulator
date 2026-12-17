@@ -31,12 +31,7 @@ namespace PresidentSimulator.Simulation
                 Outcome = GameOutcome.InProgress
             };
             state.Policy.Sanitize(config);
-            foreach (var other in world)
-            {
-                if (other != null && IsNeighbor(country, other))
-                    state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.RelationTo(country.Id) });
-            }
-
+            SyncRelations(state, country, world);
             Prepare(state, country, config, groups);
             return state;
         }
@@ -50,6 +45,18 @@ namespace PresidentSimulator.Simulation
             state.History ??= new List<MonthRecord>();
             state.Scheduled ??= new List<ScheduledEvent>();
             state.EventLog ??= new List<ScheduledEvent>();
+        }
+
+        public static void SyncRelations(GameState state, CountryDefinition country, IEnumerable<CountryDefinition> world)
+        {
+            if (country == null || world == null)
+                return;
+
+            foreach (var other in world)
+            {
+                if (other != null && IsNeighbor(country, other) && DiplomacyRules.Find(state, other.Id) == null)
+                    state.Relations.Add(new RelationState { CountryId = other.Id, Value = other.RelationTo(country.Id) });
+            }
         }
 
         private static bool IsNeighbor(CountryDefinition country, CountryDefinition other)

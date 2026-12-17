@@ -45,6 +45,25 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void SyncRelations_RestoresMissingNeighbors_AndKeepsExistingValues()
+        {
+            foreach (var country in _map.PlayableCountries())
+            {
+                var state = NewGameFactory.Create(country, _map.Countries, _config, Seed);
+                var expected = state.Relations.Count;
+                var kept = state.Relations[0];
+                kept.Value = 77;
+                state.Relations.RemoveAt(state.Relations.Count - 1);
+
+                NewGameFactory.SyncRelations(state, country, _map.Countries);
+                NewGameFactory.SyncRelations(state, country, _map.Countries);
+
+                Assert.That(state.Relations.Count, Is.EqualTo(expected), country.Id);
+                Assert.That(state.Relations[0].Value, Is.EqualTo(77), country.Id);
+            }
+        }
+
+        [Test]
         public void Map_HasTwentyPlayableCountries()
         {
             Assert.That(_map.Countries.Count, Is.EqualTo(PlayableCount));
