@@ -49,6 +49,16 @@ namespace PresidentSimulator.Save
             state.Scheduled ??= new List<ScheduledEvent>();
             state.EventLog ??= new List<ScheduledEvent>();
             state.BeforeTurn ??= new IndicatorSnapshot();
+            FillMissingTaxRates(state);
+        }
+
+        private static void FillMissingTaxRates(GameState state)
+        {
+            foreach (var record in state.History)
+            {
+                if (record != null && record.TaxRate <= 0f)
+                    record.TaxRate = state.Policy.TaxRate;
+            }
         }
 
         private static void AddSections(GameState state)

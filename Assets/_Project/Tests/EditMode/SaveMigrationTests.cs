@@ -115,6 +115,18 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void CurrentVersionHistory_WithoutTaxRate_GetsTheCurrentTax()
+        {
+            const string history = ",\"<History>k__BackingField\":[{\"<Month>k__BackingField\":3,\"<Approval>k__BackingField\":50.0,\"<TaxRate>k__BackingField\":0.3},{\"<Month>k__BackingField\":4,\"<Approval>k__BackingField\":51.0}]";
+            Write(Legacy(SaveSystem.CurrentVersion, Core + Sections + history));
+
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+
+            Assert.That(state.History[0].TaxRate, Is.EqualTo(0.3f).Within(1e-6f));
+            Assert.That(state.History[1].TaxRate, Is.EqualTo(state.Policy.TaxRate));
+        }
+
+        [Test]
         public void OlderSave_HasNoMonthChange_SoTheTopBarShowsNoDeltas()
         {
             Write(Legacy(9, Core + Sections));
