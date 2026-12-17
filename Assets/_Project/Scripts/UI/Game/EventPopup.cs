@@ -77,27 +77,27 @@ namespace PresidentSimulator.UI
             var effect = EventRules.Outcome(state, choice, config);
             var effects = new List<string>();
             if (choice.NeedsArmy)
-                effects.Add($"армия {Format.Points(EventRules.CheckStrength(state))} из {Format.Points(choice.RequiredArmy)}: {(EventRules.Passes(state, choice) ? "успех" : "провал")}");
+                effects.Add(EventTexts.ArmyCheck(Format.Points(EventRules.CheckStrength(state)), Format.Points(choice.RequiredArmy), EventRules.Passes(state, choice)));
             if (effect.TreasuryBillions != 0d)
-                effects.Add("казна " + Format.SignedMoney(effect.TreasuryBillions));
+                effects.Add(EventTexts.Treasury(Format.SignedMoney(effect.TreasuryBillions)));
             if (effect.Approval != 0f)
-                effects.Add("рейтинг " + Format.SignedInt(Mathf.RoundToInt(effect.Approval)));
+                effects.Add(EventTexts.Approval(Format.SignedInt(Mathf.RoundToInt(effect.Approval))));
             if (effect.Army != 0f)
-                effects.Add("армия " + Format.SignedInt(Mathf.RoundToInt(effect.Army)));
+                effects.Add(EventTexts.Army(Format.SignedInt(Mathf.RoundToInt(effect.Army))));
             if (effect.GdpPercent != 0f)
-                effects.Add("ВВП " + Format.SignedPoints(effect.GdpPercent) + "%");
+                effects.Add(EventTexts.Gdp(Format.SignedPoints(effect.GdpPercent)));
             if (effect.Relation != 0 && !string.IsNullOrEmpty(choice.RelationCountryId))
-                effects.Add(countryName(choice.RelationCountryId) + " " + Format.SignedInt(effect.Relation));
+                effects.Add(EventTexts.Named(countryName(choice.RelationCountryId), Format.SignedInt(effect.Relation)));
             if (effect.GroupShift != 0f && !string.IsNullOrEmpty(choice.GroupId))
-                effects.Add(groupName(choice.GroupId) + " " + Format.SignedInt(Mathf.RoundToInt(effect.GroupShift)));
+                effects.Add(EventTexts.Named(groupName(choice.GroupId), Format.SignedInt(Mathf.RoundToInt(effect.GroupShift))));
             if (effect.InflationPoints != 0f)
-                effects.Add("инфляция " + Format.SignedPoints(effect.InflationPoints) + "%");
+                effects.Add(EventTexts.Inflation(Format.SignedPoints(effect.InflationPoints)));
             if (effect.UnemploymentPoints != 0f)
-                effects.Add("безработица " + Format.SignedPoints(effect.UnemploymentPoints) + "%");
+                effects.Add(EventTexts.Unemployment(Format.SignedPoints(effect.UnemploymentPoints)));
             if (choice.FollowUp != null)
-                effects.Add($"отклик через {EventRules.FollowUpMonth(state.Month, choice.FollowUpMonths, config) - state.Month} мес.");
+                effects.Add(EventTexts.FollowUp(EventRules.FollowUpMonth(state.Month, choice.FollowUpMonths, config) - state.Month));
 
-            return $"{KeyHint.Compose(choice.Label, key)}\n<size=80%><alpha=#CC>{string.Join(", ", effects)}";
+            return $"{KeyHint.Compose(choice.Label, key)}\n<size=80%><alpha=#CC>{string.Join(EventTexts.Separator, effects)}";
         }
     }
 }

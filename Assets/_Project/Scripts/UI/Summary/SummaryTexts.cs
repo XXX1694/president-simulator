@@ -14,6 +14,8 @@ namespace PresidentSimulator.UI
 
         public static string Was(string value) => $"было {value}";
 
+        public static string Toast(string gdp, string treasury, string approval) => $"ВВП {gdp}   ·   Казна {treasury}   ·   Рейтинг {approval}";
+
         public static string ApprovalTitle(string target) => $"Рейтинг идёт к {target}%";
 
         public static string PreviousTarget(string target) => $"месяц назад — к {target}%";

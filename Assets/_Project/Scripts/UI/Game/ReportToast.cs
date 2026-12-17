@@ -1,4 +1,5 @@
 using System;
+using PresidentSimulator.Journal;
 using PresidentSimulator.Simulation;
 using TMPro;
 using UnityEngine;
@@ -28,8 +29,8 @@ namespace PresidentSimulator.UI
 
         public void ShowReport(MonthReport report, string date)
         {
-            var body = $"ВВП {Format.SignedMoney(report.GdpDelta)}   ·   Казна {Format.SignedMoney(report.TreasuryDelta)}   ·   Рейтинг {Format.SignedPoints(report.ApprovalDelta)}";
-            var title = string.IsNullOrEmpty(report.CompletedTech) ? date : $"Изучено: {report.CompletedTech}";
+            var body = SummaryTexts.Toast(Format.SignedMoney(report.GdpDelta), Format.SignedMoney(report.TreasuryDelta), Format.SignedPoints(report.ApprovalDelta));
+            var title = string.IsNullOrEmpty(report.CompletedTech) ? date : JournalTexts.Technology(report.CompletedTech);
             Show(title, body);
             _isReport = true;
             _group.blocksRaycasts = true;
