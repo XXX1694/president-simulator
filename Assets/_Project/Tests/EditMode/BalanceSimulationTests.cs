@@ -138,7 +138,7 @@ namespace PresidentSimulator.Tests
         private const int Hundred = 100;
         private const int ReactionEdge = 10;
         private const int SteadyWinsOnHard = 78;
-        private const int ReactingWinsOnHard = 58;
+        private const int ReactingWinsOnHard = 57;
         private const int StaticWinsOnHard = 20;
         private const int GiftWinsOnHard = 10;
         private const int GiftGap = 10;

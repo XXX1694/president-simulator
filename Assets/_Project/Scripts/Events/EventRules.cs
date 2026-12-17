@@ -147,18 +147,24 @@ namespace PresidentSimulator.Events
             if (relation != null)
                 DiplomacyRules.ChangeRelation(relation, effect.Relation);
 
-            Schedule(state, choice);
+            Schedule(state, choice, config);
             state.LastEventId = state.PendingEventId;
             state.PendingEventId = string.Empty;
         }
 
-        private static void Schedule(GameState state, EventChoice choice)
+        public static int FollowUpMonth(int month, int delay, BalanceConfig config)
+        {
+            var target = month + delay;
+            return target % config.EventIntervalMonths == 0 ? target + 1 : target;
+        }
+
+        private static void Schedule(GameState state, EventChoice choice, BalanceConfig config)
         {
             if (choice.FollowUp == null)
                 return;
 
             state.Scheduled ??= new List<ScheduledEvent>();
-            state.Scheduled.Add(new ScheduledEvent { EventId = choice.FollowUp.Id, Month = state.Month + choice.FollowUpMonths });
+            state.Scheduled.Add(new ScheduledEvent { EventId = choice.FollowUp.Id, Month = FollowUpMonth(state.Month, choice.FollowUpMonths, config) });
         }
 
         private static void Remember(GameState state, EventDefinition definition)

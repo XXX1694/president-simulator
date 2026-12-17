@@ -95,7 +95,7 @@ namespace PresidentSimulator.UI
             if (effect.UnemploymentPoints != 0f)
                 effects.Add("безработица " + Format.SignedPoints(effect.UnemploymentPoints) + "%");
             if (choice.FollowUp != null)
-                effects.Add($"отклик через {choice.FollowUpMonths} мес.");
+                effects.Add($"отклик через {EventRules.FollowUpMonth(state.Month, choice.FollowUpMonths, config) - state.Month} мес.");
 
             return $"{KeyHint.Compose(choice.Label, key)}\n<size=80%><alpha=#CC>{string.Join(", ", effects)}";
         }

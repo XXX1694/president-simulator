@@ -108,6 +108,30 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void FollowUp_LandingOnEventMonth_MovesToNextMonth_AndKeepsRegularEvent()
+        {
+            var state = State(GroupMood.Neutral);
+            state.Month = 5;
+            state.PendingEventId = "Strike";
+            EventRules.Resolve(state, _strike, _strike.Choices[1], _config);
+
+            Assert.That(state.Scheduled[0].Month, Is.EqualTo(9));
+            state.Month = 8;
+            Assert.That(EventRules.Due(state, _deck, _config).Id, Is.Not.EqualTo("Aftermath"));
+            state.Month = 9;
+            Assert.That(EventRules.Due(state, _deck, _config).Id, Is.EqualTo("Aftermath"));
+        }
+
+        [TestCase(4, 3, 7)]
+        [TestCase(10, 4, 15)]
+        [TestCase(10, 6, 17)]
+        [TestCase(3, 3, 7)]
+        public void FollowUpMonth_NeverFallsOnEventMonth(int month, int delay, int expected)
+        {
+            Assert.That(EventRules.FollowUpMonth(month, delay, _config), Is.EqualTo(expected));
+        }
+
+        [Test]
         public void NextEventMonth_CountsScheduledFollowUp()
         {
             var state = State(GroupMood.Neutral);
