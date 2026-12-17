@@ -107,15 +107,20 @@ namespace PresidentSimulator.UI
 
         private void ShowCurrentLeader()
         {
-            var saved = _saves.TryLoad(out var state) ? _map.FindCountry(state.CountryId) : null;
-            _leader.Show(saved != null ? saved : _map.FindPlayableCountry());
+            _leader.Show(TryLoadPlayable(out _, out var saved) ? saved : _map.FindPlayableCountry());
         }
 
         private void RefreshContinue()
         {
-            var hasSave = _saves.TryLoad(out var state);
+            var hasSave = TryLoadPlayable(out var state, out _);
             _continue.interactable = hasSave;
             _continueDetail.text = hasSave ? GameCalendar.Format(_balance.StartYear, state.Month) : string.Empty;
+        }
+
+        private bool TryLoadPlayable(out GameState state, out CountryDefinition country)
+        {
+            country = _saves.TryLoad(out state) ? _map.FindCountry(state.CountryId) : null;
+            return country != null;
         }
 
         private void FocusDefault()
