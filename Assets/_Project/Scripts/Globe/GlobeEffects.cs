@@ -8,6 +8,9 @@ namespace PresidentSimulator.Globe
 {
     public sealed class GlobeEffects : MonoBehaviour
     {
+        private const float MinFlashFade = 0.01f;
+        private const float MinAlarm = 0.001f;
+
         [SerializeField] private GlobeView _globe;
         [SerializeField] private UiPalette _palette;
         [SerializeField] private GlobeArc _arcTemplate;
@@ -326,7 +329,7 @@ namespace PresidentSimulator.Globe
             if (elapsed < _flashRise)
                 return elapsed / _flashRise;
 
-            var decay = 1f - (elapsed - _flashRise) / Mathf.Max(_flashUntil[index] - _flashAt[index] - _flashRise, 0.01f);
+            var decay = 1f - (elapsed - _flashRise) / Mathf.Max(_flashUntil[index] - _flashAt[index] - _flashRise, MinFlashFade);
             return decay * decay;
         }
 
@@ -335,8 +338,8 @@ namespace PresidentSimulator.Globe
             if (Reduced)
                 return _stillAlarm;
 
-            var wave = 0.5f - 0.5f * Mathf.Cos(now / _alarmPeriod * Mathf.PI * 2f);
-            return Mathf.Max(0.001f, wave * _alarmStrength);
+            var wave = (1f - Mathf.Cos(now / _alarmPeriod * Mathf.PI * 2f)) / 2f;
+            return Mathf.Max(MinAlarm, wave * _alarmStrength);
         }
 
         private Color ArcColor(GlobeCueKind kind) => kind switch

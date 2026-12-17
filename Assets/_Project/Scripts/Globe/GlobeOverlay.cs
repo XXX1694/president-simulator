@@ -14,6 +14,7 @@ namespace PresidentSimulator.Globe
         private static readonly int RipplePhaseId = Shader.PropertyToID("_RipplePhase");
         private static readonly int RippleStaticId = Shader.PropertyToID("_RippleStatic");
         private const float WaveFadePower = 1.5f;
+        private const float MinWaveSeconds = 0.01f;
 
         [SerializeField] private MeshRenderer _renderer;
         [SerializeField, Min(0.01f)] private float _ripplePeriod = 1.9f;
@@ -55,7 +56,7 @@ namespace PresidentSimulator.Globe
         {
             _waveCenter = center.normalized;
             _waveColor = color;
-            _waveSeconds = Mathf.Max(seconds, 0.01f);
+            _waveSeconds = Mathf.Max(seconds, MinWaveSeconds);
             _waveReach = reachDegrees * Mathf.Deg2Rad;
             _waveWidth = widthDegrees * Mathf.Deg2Rad;
             _waveElapsed = 0f;
