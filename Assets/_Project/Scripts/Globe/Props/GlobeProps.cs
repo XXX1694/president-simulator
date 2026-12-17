@@ -24,6 +24,7 @@ namespace PresidentSimulator.Globe
         private const float FacingCamera = 180f;
         private const float HeadingJitter = 50f;
         private const int ScatterAttempts = 400;
+        private const float FullTurn = 360f;
 
         [SerializeField] private GlobePropsConfig _config;
         [SerializeField] private UiPalette _palette;
@@ -297,10 +298,10 @@ namespace PresidentSimulator.Globe
 
         private void BuildOilField(GlobeCountry country, Vector2 field, System.Random random)
         {
-            var row = Quaternion.Euler(0f, 0f, (float)random.NextDouble() * 360f) * Vector2.right;
+            var row = Quaternion.Euler(0f, 0f, (float)random.NextDouble() * FullTurn) * Vector2.right;
             for (var i = 0; i < _config.PumpsPerField; i++)
             {
-                var step = (i - (_config.PumpsPerField - 1) * 0.5f) * _config.PumpSpacing;
+                var step = GeoScatter.RowStep(i, _config.PumpsPerField, _config.PumpSpacing);
                 var spot = GeoScatter.Offset(field, row.x * step, row.y * step);
                 if (!country.Country.Outline.Contains(spot) || !GeoScatter.IsFree(spot, _avoid))
                     continue;
@@ -350,7 +351,7 @@ namespace PresidentSimulator.Globe
             var random = new System.Random(CityRules.Seed(player.Country.Id));
             foreach (var site in BorderPostRules.Spread(candidates, count))
             {
-                var radar = Place("Radar", player.transform, site, (float)random.NextDouble() * 360f, _config.FacilityScale);
+                var radar = Place("Radar", player.transform, site, (float)random.NextDouble() * FullTurn, _config.FacilityScale);
                 Mesh(radar, _radarBase);
                 var dish = Child(radar.transform, "Dish", PropMeshes.DishAnchor);
                 Mesh(dish, _radarDish);
@@ -371,7 +372,7 @@ namespace PresidentSimulator.Globe
             var row = Quaternion.Euler(0f, 0f, Jitter(random)) * Vector2.right;
             for (var i = 0; i < _config.Turbines; i++)
             {
-                var step = (i - (_config.Turbines - 1) * 0.5f) * _config.TurbineSpacing;
+                var step = GeoScatter.RowStep(i, _config.Turbines, _config.TurbineSpacing);
                 var spot = GeoScatter.Offset(sites[0], row.x * step, row.y * step);
                 if (!player.Country.Outline.Contains(spot) || !GeoScatter.IsFree(spot, _avoid))
                     continue;

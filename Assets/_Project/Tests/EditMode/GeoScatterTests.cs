@@ -64,5 +64,16 @@ namespace PresidentSimulator.Tests
 
             Assert.That(distance, Is.EqualTo(1f).Within(1e-3f));
         }
+
+        [TestCase(0, 3, 2f, -2f)]
+        [TestCase(1, 3, 2f, 0f)]
+        [TestCase(2, 3, 2f, 2f)]
+        [TestCase(0, 2, 1f, -0.5f)]
+        [TestCase(1, 2, 1f, 0.5f)]
+        [TestCase(0, 1, 5f, 0f)]
+        public void RowStep_CentersTheRowOnTheSite(int index, int count, float spacing, float expected)
+        {
+            Assert.That(GeoScatter.RowStep(index, count, spacing), Is.EqualTo(expected).Within(1e-6f));
+        }
     }
 }

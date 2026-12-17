@@ -14,6 +14,8 @@ namespace PresidentSimulator.Globe
             return new Vector2(geo.x + eastDegrees / cos, geo.y + northDegrees);
         }
 
+        public static float RowStep(int index, int count, float spacing) => (index - (count - 1) / 2f) * spacing;
+
         public static float Distance(Vector2 a, Vector2 b) => Vector3.Angle(GlobeMath.ToSphere(a, 1f), GlobeMath.ToSphere(b, 1f));
 
         public static bool IsFree(Vector2 geo, IReadOnlyList<GeoZone> avoid)
