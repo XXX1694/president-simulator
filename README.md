@@ -118,12 +118,12 @@
 
 ## Как устроено
 
-| | |
-|---|---|
-| **Движок** | Unity 6.6 (`6000.6.0f1`), Universal Render Pipeline |
-| **Код** | C#, около 280 файлов в `Assets/_Project/Scripts`, по областям: `Simulation`, `Economy`, `Diplomacy`, `Military`, `Technology`, `Society`, `Globe`, `UI` и другие |
-| **Интерфейс** | uGUI и TextMeshPro, Input System |
-| **Тесты** | Unity Test Framework, 580+ EditMode-тестов |
+<table>
+  <tr><td><b>Движок</b></td><td>Unity 6.6 (<code>6000.6.0f1</code>), Universal Render Pipeline</td></tr>
+  <tr><td><b>Код</b></td><td>C#, около 280 файлов в <code>Assets/_Project/Scripts</code>, по областям: <code>Simulation</code>, <code>Economy</code>, <code>Diplomacy</code>, <code>Military</code>, <code>Technology</code>, <code>Society</code>, <code>Globe</code>, <code>UI</code> и другие</td></tr>
+  <tr><td><b>Интерфейс</b></td><td>uGUI и TextMeshPro, Input System</td></tr>
+  <tr><td><b>Тесты</b></td><td>Unity Test Framework, 580+ EditMode-тестов</td></tr>
+</table>
 
 - **Правила отдельно от сцены.** Правила игры — обычные классы C# без `MonoBehaviour`; компоненты только связывают данные со сценой и интерфейсом. Поэтому экономику, рейтинг, дипломатию и выборы проверяют тесты без запуска сцены.
 - **Данные вместо констант.** Страны, технологии, законы и события — это `ScriptableObject` в `Assets/_Project/Data`, все числа баланса собраны в одном `BalanceConfig`.
