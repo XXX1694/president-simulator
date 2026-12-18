@@ -11,6 +11,7 @@
 | TMP Essential Resources (шейдеры, настройки, LiberationSans) | пакет com.unity.ugui (Unity) | Unity Companion License | `Assets/TextMesh Pro` | 2026-11-27 |
 | RoundedPanel.png, RoundedBorder.png, Circle.png, Ring.png | свои, сгенерированы скриптом | собственные | Панели, кнопки, маркеры | 2026-11-27 |
 | Текстуры Земли 8k_earth_daymap.jpg, 2k_earth_normal_map.tif, 2k_earth_specular_map.tif | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
+| Карта высот Земли «Topography» gebco_08_rev_elev_21600x10800.jpg (данные GEBCO, изображение NASA Earth Observatory, Jesse Allen) — из неё собраны `EarthNormal.png` (8K) и отмывка рельефа в `EarthDay.jpg` скриптом `Tools/EarthBake/bake_relief.py`; сам исходник в проект не входит | science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps | Изображения NASA — без ограничений на использование, с указанием источника; в титрах: «Topography: NASA Earth Observatory, GEBCO data» | `Art/Globe/EarthNormal.png`, `Art/Globe/EarthDay.jpg` | 2026-12-18 |
 | HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
 | Флаги KZ, RU, CN, KG, UZ, TM, TJ, AF, IR (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
 | Флаги MN, AZ, GE, AM, TR, PK, IN (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags`, `Art/Globe/Materials/Flag_*.mat` | 2026-12-11 |

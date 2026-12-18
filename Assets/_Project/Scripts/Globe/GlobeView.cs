@@ -16,14 +16,14 @@ namespace PresidentSimulator.Globe
         [SerializeField] private List<GlobeCountry> _countries = new();
         [SerializeField] private GlobeEffects _effects;
         [SerializeField] private bool _interactive = true;
-        [SerializeField, Min(1.1f)] private float _minDistance = 1.6f;
+        [SerializeField, Min(1.1f)] private float _minDistance = 1.4f;
         [SerializeField, Min(1.1f)] private float _maxDistance = 4.5f;
         [SerializeField, Min(0f)] private float _dragDegreesPerPixel = 0.12f;
         [SerializeField, Min(0.01f)] private float _smoothTime = 0.18f;
         [SerializeField] private float _idleSpinDegreesPerSecond;
         [SerializeField] private Vector2 _viewOffset = new(0f, -6f);
         [SerializeField] private float _lateralOffset;
-        [SerializeField, Range(0f, 40f)] private float _maxTiltDegrees = 22f;
+        [SerializeField, Range(0f, 40f)] private float _maxTiltDegrees = 24f;
         [SerializeField, Min(0f)] private float _labelVisibility = 0.085f;
         [SerializeField, Min(0.01f)] private float _referenceHeight = 1.2f;
         [SerializeField, Range(0f, 1f)] private float _pinZoomExponent = 0.5f;
@@ -65,8 +65,8 @@ namespace PresidentSimulator.Globe
 
         public void Focus(Vector2 geo, float distance)
         {
-            _focus = geo + _viewOffset;
             _distance = Mathf.Clamp(distance, _minDistance, _maxDistance);
+            _focus = geo + ViewOffset(_distance);
             _currentFocus = _focus;
             _currentDistance = _distance;
             PlaceCamera(_currentFocus, _currentDistance);
@@ -75,16 +75,18 @@ namespace PresidentSimulator.Globe
         public void FlyTo(Vector2 geo)
         {
             _spinPaused = true;
-            var target = geo + _viewOffset;
+            var target = geo + ViewOffset(_distance);
             target.x = _focus.x + Mathf.DeltaAngle(_focus.x, target.x);
             _focus = target;
         }
 
         public void FlyTo(Vector2 geo, float distance)
         {
-            FlyTo(geo);
             _distance = Mathf.Clamp(distance, _minDistance, _maxDistance);
+            FlyTo(geo);
         }
+
+        private Vector2 ViewOffset(float distance) => GlobeMath.ViewOffset(_viewOffset, distance - 1f, _referenceHeight);
 
         public void Glide(Vector2 geo, float distance, float lateralOffset, float seconds)
         {
@@ -125,6 +127,33 @@ namespace PresidentSimulator.Globe
 
         public void ZoomBy(float factor) => _distance = Mathf.Clamp(1f + (_distance - 1f) / factor, _minDistance, _maxDistance);
 
+        public void ZoomAt(Vector2 screenPoint, float factor)
+        {
+            var before = _distance;
+            ZoomBy(factor);
+            if (Mathf.Approximately(before, _distance) || !TryGeoAt(screenPoint, out var cursor))
+                return;
+            if (!TryGeoAt(new Vector2(Screen.width, Screen.height) * 0.5f, out var center))
+                return;
+
+            var applied = (before - 1f) / (_distance - 1f);
+            _spinPaused = true;
+            _focus = GlobeMath.ZoomToward(_focus, center, cursor, applied);
+            _focus.y = Mathf.Clamp(_focus.y, -MaxLatitude, MaxLatitude);
+        }
+
+        private bool TryGeoAt(Vector2 screenPoint, out Vector2 geo)
+        {
+            geo = default;
+            var ray = _camera.ScreenPointToRay(screenPoint);
+            var local = new Ray(transform.InverseTransformPoint(ray.origin), transform.InverseTransformDirection(ray.direction).normalized);
+            if (!GlobeMath.HitSphere(local, 1f, out var point))
+                return false;
+
+            geo = GlobeMath.ToGeo(point);
+            return true;
+        }
+
         public void Select(CountryDefinition country)
         {
             if (_selected != null)
@@ -150,7 +179,7 @@ namespace PresidentSimulator.Globe
         public void OnScroll(PointerEventData eventData)
         {
             if (_interactive)
-                ZoomBy(eventData.scrollDelta.y > 0f ? WheelZoomStep : 1f / WheelZoomStep);
+                ZoomAt(eventData.position, eventData.scrollDelta.y > 0f ? WheelZoomStep : 1f / WheelZoomStep);
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -213,7 +242,7 @@ namespace PresidentSimulator.Globe
         private void PlaceCamera(Vector2 focus, float distance)
         {
             var zoom = Mathf.InverseLerp(_maxDistance, _minDistance, distance);
-            var tilt = _maxTiltDegrees * zoom;
+            var tilt = GlobeMath.Tilt(zoom, _maxTiltDegrees);
             var eye = new Vector2(focus.x, Mathf.Clamp(focus.y - tilt, -MaxLatitude, MaxLatitude));
             var target = transform.TransformPoint(GlobeMath.ToSphere(focus, 1f) * zoom);
             var position = transform.TransformPoint(GlobeMath.ToSphere(eye, distance));

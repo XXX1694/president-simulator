@@ -15915,14 +15915,14 @@ MonoBehaviour:
   - {fileID: 7943564749507517807}
   _effects: {fileID: 2554792653460144731}
   _interactive: 1
-  _minDistance: 1.6
+  _minDistance: 1.4
   _maxDistance: 4.5
   _dragDegreesPerPixel: 0.12
   _smoothTime: 0.18
   _idleSpinDegreesPerSecond: 0
   _viewOffset: {x: 0, y: -6}
   _lateralOffset: 0
-  _maxTiltDegrees: 22
+  _maxTiltDegrees: 24
   _labelVisibility: 0.085
   _referenceHeight: 1.2
   _pinZoomExponent: 0.5
