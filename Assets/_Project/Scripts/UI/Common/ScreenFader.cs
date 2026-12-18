@@ -13,8 +13,14 @@ namespace PresidentSimulator.UI
 
         private void Start()
         {
-            _group.alpha = 1f;
             _group.blocksRaycasts = false;
+            if (SceneLoader.ArrivedSeamlessly)
+            {
+                _group.alpha = 0f;
+                return;
+            }
+
+            _group.alpha = 1f;
             _ = FadeAsync(0f);
         }
 

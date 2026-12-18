@@ -4,6 +4,7 @@ namespace PresidentSimulator.Military
     {
         Drills,
         Rearm,
-        Downsize
+        Downsize,
+        Parade
     }
 }

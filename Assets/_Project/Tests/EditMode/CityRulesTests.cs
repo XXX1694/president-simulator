@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using PresidentSimulator.Globe;
+using PresidentSimulator.World;
 using UnityEngine;
 
 namespace PresidentSimulator.Tests
@@ -112,15 +113,41 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
-        public void Clip_RemovesBuildingsUnderLabels()
+        public void Plan_BuildsAroundLabelsInsteadOfLosingBuildings()
         {
-            var plan = CityRules.Plan(Large, CityRules.Seed("KAZ"), _profile);
             var label = new GeoZone(Astana + new Vector2(0f, -1f), 3f, 0.9f);
-            var clipped = CityRules.Clip(new List<BuildingSpec>(plan), Astana, new[] { label });
+            var open = CityRules.Plan(Large, CityRules.Seed("KAZ"), _profile);
+            var plan = CityRules.Plan(Large, CityRules.Seed("KAZ"), _profile, Astana, new[] { label }, new GeoPolygon[0]);
 
-            Assert.That(clipped.Count, Is.LessThan(plan.Count));
-            foreach (var building in clipped)
+            Assert.That(plan.Count, Is.EqualTo(open.Count));
+            foreach (var building in plan)
                 Assert.That(label.Contains(CityRules.ToGeo(Astana, building.Position)), Is.False);
+        }
+
+        [Test]
+        public void Plan_StaysOnLand()
+        {
+            var land = new GeoPolygon("Strip", new[] { Astana + new Vector2(-6f, -0.4f), Astana + new Vector2(6f, -0.4f), Astana + new Vector2(6f, 6f), Astana + new Vector2(-6f, 6f) });
+            var plan = CityRules.Plan(Large, CityRules.Seed("KAZ"), _profile, Astana, new GeoZone[0], new[] { land });
+
+            Assert.That(plan.Count, Is.GreaterThan(0));
+            foreach (var building in plan)
+                Assert.That(land.Contains(CityRules.ToGeo(Astana, building.Position)), Is.True);
+        }
+
+        [Test]
+        public void Share_SplitsTheGapBetweenNearbyCapitals()
+        {
+            var tashkent = new Vector2(69.2f, 41.3f);
+            var dushanbe = new Vector2(68.8f, 38.6f);
+            var far = new Vector2(100f, 40f);
+            var others = new[] { tashkent, dushanbe, far };
+
+            var share = CityRules.Share(tashkent, others, 3f);
+
+            Assert.That(share, Is.LessThan(1.5f));
+            Assert.That(share, Is.GreaterThan(1.2f));
+            Assert.That(CityRules.Share(far, others, 3f), Is.EqualTo(3f));
         }
 
         [Test]

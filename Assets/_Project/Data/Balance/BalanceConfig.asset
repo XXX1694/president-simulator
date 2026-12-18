@@ -107,6 +107,19 @@ MonoBehaviour:
   _downsizeArmyLoss: 8
   _downsizeRefundShare: 0.004
   _downsizeApprovalLoss: 2
+  _drillsReadinessGain: 20
+  _paradeCostShare: 0.003
+  _paradeApprovalGain: 2
+  _paradeReadinessLoss: 10
+  _paradeMinArmy: 40
+  _paradeCooldownMonths: 12
+  _baseReadiness: 50
+  _readinessInertia: 0.15
+  _readinessSwing: 0.4
+  _deployCostShare: 0.002
+  _deployCrisisBonus: 15
+  _deployRelationLoss: 2
+  _deployedHostileDemandShare: 0.5
   _loanShare: 0.05
   _loanPremium: 0.12
   _loanTermMonths: 12

@@ -1,0 +1,243 @@
+{
+ "Tank": {
+  "src": "pp/tank.glb",
+  "yaw": -90,
+  "recolor": "olive",
+  "parts": {
+   "turret": [
+    "Tank_Turret",
+    "Tank_Gun"
+   ]
+  },
+  "pivotFrom": {
+   "turret": [
+    "Tank_Turret"
+   ]
+  }
+ },
+ "Launcher": {
+  "src": "pp/truck.glb",
+  "yaw": -90,
+  "dropMaterial": [
+   "BackCovering"
+  ]
+ },
+ "Jet": {
+  "src": "pp/jet.glb"
+ },
+ "Helicopter": {
+  "src": "pp/helicopter.glb"
+ },
+ "Drone": {
+  "src": "pp/drone.glb",
+  "recolor": "steel"
+ },
+ "Tent": {
+  "src": "pp/tent.glb",
+  "yaw": 90,
+  "fit": "footprint",
+  "dropMaterial": [
+   "Material.002"
+  ]
+ },
+ "Hangar": {
+  "src": "x-kenney_city-kit-industrial_2.0/Models/GLB format/building-j.glb",
+  "fit": "footprint"
+ },
+ "Airliner": {
+  "src": "pp/airliner.glb"
+ },
+ "ShipA": {
+  "src": "x-kenney_watercraft_kit_0/Models/GLB format/ship-cargo-a.glb"
+ },
+ "ShipB": {
+  "src": "x-kenney_watercraft_kit_0/Models/GLB format/ship-cargo-b.glb"
+ },
+ "ShipC": {
+  "src": "x-kenney_watercraft_kit_0/Models/GLB format/ship-cargo-c.glb"
+ },
+ "TowerA": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-a.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png"
+  ]
+ },
+ "TowerB": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-b.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png"
+  ]
+ },
+ "TowerC": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-c.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png"
+  ]
+ },
+ "TowerD": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-d.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png"
+  ]
+ },
+ "TowerE": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-e.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png"
+  ]
+ },
+ "BlockC": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-c.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockF": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-f.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockG": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-g.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockI": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-i.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockJ": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-j.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockK": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-k.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockL": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-l.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "BlockN": {
+  "src": "x-kenney_city-kit-commercial_2.1/Models/GLB format/building-n.glb",
+  "fit": "footprint",
+  "variants": [
+   null,
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-a.png",
+   "x-kenney_city-kit-commercial_2.1/Models/Textures/variation-b.png"
+  ]
+ },
+ "HouseA": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-a.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseB": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-b.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseE": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-e.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseF": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-f.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseH": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-h.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseJ": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-j.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseN": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-n.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ },
+ "HouseT": {
+  "src": "x-kenney_city-kit-suburban_2.0/Models/GLB format/building-type-t.glb",
+  "fit": "footprint",
+  "variants": [
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-b.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-c.png",
+   "x-kenney_city-kit-suburban_2.0/Models/Textures/variation-a.png"
+  ]
+ }
+}

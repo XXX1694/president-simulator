@@ -40,6 +40,7 @@ namespace PresidentSimulator.Globe
         private GlobeCountry _selected;
         private bool _spinPaused;
         private float _scaledHeight = float.NegativeInfinity;
+        private GlobeGlide _glide;
 
         public event Action<CountryDefinition> CountrySelected;
 
@@ -47,13 +48,16 @@ namespace PresidentSimulator.Globe
         public GlobeEffects Effects => _effects;
         public IReadOnlyList<GlobeCountry> Countries => _countries;
         public CountryDefinition Selected => _selected != null ? _selected.Country : null;
+        public bool Gliding => _glide != null;
 
         private void LateUpdate()
         {
             if (!_spinPaused && !SettingsService.Current.ReducedMotion)
                 _focus.x += _idleSpinDegreesPerSecond * Time.unscaledDeltaTime;
-            _currentFocus = Vector2.SmoothDamp(_currentFocus, _focus, ref _focusVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
-            _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            if (_glide != null)
+                StepGlide();
+            else
+                Follow();
             PlaceCamera(_currentFocus, _currentDistance);
             UpdateLabels();
             UpdateZoomScale();
@@ -80,6 +84,30 @@ namespace PresidentSimulator.Globe
         {
             FlyTo(geo);
             _distance = Mathf.Clamp(distance, _minDistance, _maxDistance);
+        }
+
+        public void Glide(Vector2 geo, float distance, float lateralOffset, float seconds)
+        {
+            FlyTo(geo, distance);
+            _focusVelocity = Vector2.zero;
+            _distanceVelocity = 0f;
+            _glide = new GlobeGlide(_currentFocus, _focus, _currentDistance, _distance, _lateralOffset, lateralOffset, seconds);
+        }
+
+        private void Follow()
+        {
+            _currentFocus = Vector2.SmoothDamp(_currentFocus, _focus, ref _focusVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            _currentDistance = Mathf.SmoothDamp(_currentDistance, _distance, ref _distanceVelocity, _smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+        }
+
+        private void StepGlide()
+        {
+            _glide.Advance(Time.unscaledDeltaTime);
+            _currentFocus = _glide.Focus;
+            _currentDistance = _glide.Distance;
+            _lateralOffset = _glide.Lateral;
+            if (_glide.Done)
+                _glide = null;
         }
 
         public void SetPlayer(CountryDefinition player)

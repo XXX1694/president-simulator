@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Journal;
+using PresidentSimulator.Military;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Society;
 using UnityEngine;
@@ -111,13 +112,21 @@ namespace PresidentSimulator.Events
 
         public static bool HasCrisisBonus(GameState state) => state.CrisisArmyBonus > 0f && state.Month <= state.CrisisBonusUntilMonth;
 
-        public static float CheckStrength(GameState state) => state.Army + (HasCrisisBonus(state) ? state.CrisisArmyBonus : 0f);
+        public static float CounterIntelBonus(GameState state) => HasCrisisBonus(state) ? state.CrisisArmyBonus : 0f;
 
-        public static bool Passes(GameState state, EventChoice choice) => !choice.NeedsArmy || CheckStrength(state) >= choice.RequiredArmy;
+        public static float CheckStrength(GameState state, EventChoice choice, BalanceConfig config)
+        {
+            return new ArmyRules(config).CrisisStrength(state, choice.RelationCountryId, CounterIntelBonus(state));
+        }
+
+        public static bool Passes(GameState state, EventChoice choice, BalanceConfig config)
+        {
+            return !choice.NeedsArmy || CheckStrength(state, choice, config) >= choice.RequiredArmy;
+        }
 
         public static EventEffect Outcome(GameState state, EventChoice choice, BalanceConfig config)
         {
-            var effect = Passes(state, choice) ? choice.Success : choice.Failure;
+            var effect = Passes(state, choice, config) ? choice.Success : choice.Failure;
             var treasury = effect.TreasuryBillions * state.Gdp / config.ReferenceGdpBillions;
             return new EventEffect(treasury, effect.Approval, effect.Army, effect.GdpPercent, effect.Relation, effect.GroupShift, effect.InflationPoints, effect.UnemploymentPoints);
         }

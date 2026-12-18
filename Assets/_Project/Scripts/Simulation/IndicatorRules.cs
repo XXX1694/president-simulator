@@ -1,4 +1,4 @@
-using PresidentSimulator.Diplomacy;
+using PresidentSimulator.Military;
 
 namespace PresidentSimulator.Simulation
 {
@@ -39,7 +39,7 @@ namespace PresidentSimulator.Simulation
 
         public static float SecureArmyLevel(GameState state, BalanceConfig config)
         {
-            return config.SecureArmyLevel + config.HostileSecurityDemand * DiplomacyRules.HostileCount(state);
+            return config.SecureArmyLevel + ArmyRules.HostileDemand(state, config);
         }
     }
 }

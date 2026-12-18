@@ -22,6 +22,7 @@ namespace PresidentSimulator.Simulation
                 Treasury = country.StartTreasuryBillions,
                 Approval = country.StartApproval,
                 Army = country.StartArmy,
+                Readiness = config.BaseReadiness,
                 LastAnnualGrowth = config.BaseAnnualGrowth,
                 Policy = new Policy
                 {

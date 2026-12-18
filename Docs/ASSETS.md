@@ -43,3 +43,14 @@
 | Контуры Ирака, Сирии, Непала, Бангладеш (основной полигон, упрощение Дугласа — Пекера 0,02°) | Natural Earth `ne_50m_admin_0_countries`, github.com/nvkelso/natural-earth-vector | Public domain | `Data/World`, `Art/Globe/Meshes` | 2026-12-11 |
 | Портреты лидеров IRQ, SYR, NPL, BGD (512 px) | сгенерированы в Higgsfield (GPT Image 2.6), вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-12-11 |
 | Шейдеры `GlobeProp`, `GlobePropTrail`; модели городов, самолёта, судна, качалки, ветряка, радара (строятся кодом `PropMeshes` при запуске) | свои, процедурные | собственные | `Art/Globe/Shaders`, `Scripts/Globe/Props` | 2026-12-11 |
+| Здания городов: небоскрёбы (skyscraper a–e), дома (building c, f, g, i, j, k, l, n) с цветовыми вариантами a и b | Kenney City Kit Commercial 2.1, kenney.nl/assets/city-kit-commercial (архив с opengameart.org) | CC0 | `Art/Globe/Models/Tower*.bytes`, `Block*.bytes` | 2026-12-18 |
+| Частные дома (building-type a, b, e, f, h, j, n, t) с цветовыми вариантами a, b, c | Kenney City Kit Suburban 2.0, kenney.nl/assets/city-kit-suburban | CC0 | `Art/Globe/Models/House*.bytes` | 2026-12-18 |
+| Ангар (building-j) | Kenney City Kit Industrial 2.0, kenney.nl/assets/city-kit-industrial | CC0 | `Art/Globe/Models/Hangar.bytes` | 2026-12-18 |
+| Грузовые суда (ship-cargo a, b, c) | Kenney Watercraft Pack 2.0, kenney.nl/assets/watercraft-pack | CC0 | `Art/Globe/Models/Ship*.bytes` | 2026-12-18 |
+| Танк «Tank» (перекрашен в оливковый) | Quaternius, poly.pizza/m/FA5daiyZQq | CC0 | `Art/Globe/Models/Tank.bytes` | 2026-12-18 |
+| Истребитель «Jet» | jeremy, poly.pizza/m/6fyLMORhgGK | CC BY 3.0 — в титрах: «Jet by jeremy, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Jet.bytes` | 2026-12-18 |
+| Вертолёт «Helicopter» | Zsky, poly.pizza/m/hG2Qr0A3zR | CC BY 3.0 — в титрах: «Helicopter by Zsky, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Helicopter.bytes` | 2026-12-18 |
+| Беспилотник «Predator Drone» (перекрашен в серый) | sftwr314r8, poly.pizza/m/3Eio09miiAF | CC BY 3.0 — в титрах: «Predator Drone by sftwr314r8, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Drone.bytes` | 2026-12-18 |
+| Грузовик «M939 Truck» (без тента — шасси ЗРК) | J-Toastie, poly.pizza/m/y8lBpvMlim | CC BY 3.0 — в титрах: «M939 Truck by J-Toastie, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Launcher.bytes` | 2026-12-18 |
+| Палатка «Military Tent» (без растяжек) | KolosStudios, poly.pizza/m/vQANVbSE0v | CC BY 3.0 — в титрах: «Military Tent by KolosStudios, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Tent.bytes` | 2026-12-18 |
+| Авиалайнер «Airplane» | Poly by Google, poly.pizza/m/a3XrQkLNna9 | CC BY 3.0 — в титрах: «Airplane by Poly by Google, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Airliner.bytes` | 2026-12-18 |

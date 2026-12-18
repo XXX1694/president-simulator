@@ -77,7 +77,7 @@ namespace PresidentSimulator.UI
             var effect = EventRules.Outcome(state, choice, config);
             var effects = new List<string>();
             if (choice.NeedsArmy)
-                effects.Add(EventTexts.ArmyCheck(Format.Points(EventRules.CheckStrength(state)), Format.Points(choice.RequiredArmy), EventRules.Passes(state, choice)));
+                effects.Add(EventTexts.ArmyCheck(Format.Points(EventRules.CheckStrength(state, choice, config)), Format.Points(choice.RequiredArmy), EventRules.Passes(state, choice, config)));
             if (effect.TreasuryBillions != 0d)
                 effects.Add(EventTexts.Treasury(Format.SignedMoney(effect.TreasuryBillions)));
             if (effect.Approval != 0f)

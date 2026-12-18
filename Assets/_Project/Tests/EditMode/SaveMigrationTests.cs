@@ -115,6 +115,20 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void VersionTen_GetsBaseReadiness_AndTroopsInBarracks()
+        {
+            const string readiness = ",\"<Readiness>k__BackingField\":0.0,\"<LastDeployMonth>k__BackingField\":0,\"<LastParadeMonth>k__BackingField\":0";
+            Write(Legacy(10, Core + Sections + readiness));
+
+            Assert.That(_saves.TryLoad(out var state), Is.True);
+
+            Assert.That(state.Readiness, Is.EqualTo(50f));
+            Assert.That(state.IsDeployed, Is.False);
+            Assert.That(state.LastDeployMonth, Is.EqualTo(GameState.Never));
+            Assert.That(state.LastParadeMonth, Is.EqualTo(GameState.Never));
+        }
+
+        [Test]
         public void CurrentVersionHistory_WithoutTaxRate_GetsTheCurrentTax()
         {
             const string history = ",\"<History>k__BackingField\":[{\"<Month>k__BackingField\":3,\"<Approval>k__BackingField\":50.0,\"<TaxRate>k__BackingField\":0.3},{\"<Month>k__BackingField\":4,\"<Approval>k__BackingField\":51.0}]";

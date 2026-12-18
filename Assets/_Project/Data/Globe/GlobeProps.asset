@@ -24,16 +24,17 @@ MonoBehaviour:
   _city:
     _smallGdpBillions: 10
     _largeGdpBillions: 4000
-    _buildings: {x: 6, y: 20}
-    _radius: {x: 0.028, y: 0.042}
-    _keepOut: 0.018
+    _buildings: {x: 7, y: 24}
+    _radius: {x: 0.042, y: 0.062}
+    _keepOut: 0.013
     _frontLane: 0.014
-    _tallest: {x: 0.011, y: 0.032}
-    _lowest: 0.0035
-    _footprint: {x: 0.0048, y: 0.0085}
-    _gap: 0.0016
+    _tallest: {x: 0.014, y: 0.036}
+    _lowest: 0.0045
+    _footprint: {x: 0.0072, y: 0.0098}
+    _gap: 0.0008
     _towerChance: 0.35
-    _attemptsPerBuilding: 40
+    _cell: 0.0106
+    _coreShift: 0.008
   _billionsPerMillion: 6
   _playerGlow: 2.2
   _otherGlow: 0.9
@@ -222,3 +223,40 @@ MonoBehaviour:
   _dockShare: 0.06
   _wakeDegrees: 1.1
   _wakeWidth: 0.0032
+  _models:
+    _tank: {fileID: 4900000, guid: db187b14d9874c5a923f0f26f1289371, type: 3}
+    _launcher: {fileID: 4900000, guid: ab545d544c064f5cb9aabceee62d8630, type: 3}
+    _jet: {fileID: 4900000, guid: 2d757319a4f94eddaa15980a4de66f6e, type: 3}
+    _helicopter: {fileID: 4900000, guid: d7494521fa564eca920482cc9cfe9b71, type: 3}
+    _drone: {fileID: 4900000, guid: 1e5b12a410ba4ff29bd5b2ff6dd59dbd, type: 3}
+    _tent: {fileID: 4900000, guid: 387120d4ed994bc59f33e7d499e643c2, type: 3}
+    _hangar: {fileID: 4900000, guid: 3ad7ef201f6448faaf236322838ff33f, type: 3}
+    _airliner: {fileID: 4900000, guid: 0d2d611e09994eb0bb373df5fcc0adbe, type: 3}
+    _ships:
+    - {fileID: 4900000, guid: 882aa99f82e54d3d8c0b8d8a4e60a4f2, type: 3}
+    - {fileID: 4900000, guid: 9c23016da124408db658300f3a7d4614, type: 3}
+    - {fileID: 4900000, guid: 4a7df9e997fd4ceb9c836472a6f2f0d7, type: 3}
+    _towers:
+    - {fileID: 4900000, guid: cbb5e665863d44c89482bf2d277ee0b7, type: 3}
+    - {fileID: 4900000, guid: d6b50dd00fe44c8095819640f2d2496d, type: 3}
+    - {fileID: 4900000, guid: ad7241c43ba3433d890ca3a4f25de0c3, type: 3}
+    - {fileID: 4900000, guid: 592b63b421744bb498d872640b36ba65, type: 3}
+    - {fileID: 4900000, guid: 97f6205c85e5466d8a724739f0282131, type: 3}
+    _blocks:
+    - {fileID: 4900000, guid: 2f7638a673b047d99d3a0ab87c5150bd, type: 3}
+    - {fileID: 4900000, guid: 3b00fbf641614b3d94df2ce0b032a225, type: 3}
+    - {fileID: 4900000, guid: 8881904893fa4d7684965263b185f16c, type: 3}
+    - {fileID: 4900000, guid: c365f397f1f1407a817dd91a1fd2651f, type: 3}
+    - {fileID: 4900000, guid: 7d4bfbc43c594786a70f04e5f32d1312, type: 3}
+    - {fileID: 4900000, guid: 8be893be340a468abb7d81320e9e3ec4, type: 3}
+    - {fileID: 4900000, guid: 99d6a1dc50f34bf8b554677d4c8ceac1, type: 3}
+    - {fileID: 4900000, guid: 2bb683f88a7041b48baf7e7d2ce8a97a, type: 3}
+    _houses:
+    - {fileID: 4900000, guid: 0bda435f3325419283277ffe79507212, type: 3}
+    - {fileID: 4900000, guid: c630c937943040c0a2cc5e3c9a7c9c23, type: 3}
+    - {fileID: 4900000, guid: 0965033103c74a4a8725ea979f4fa6f7, type: 3}
+    - {fileID: 4900000, guid: 2ecb3651826145b99934a97545869713, type: 3}
+    - {fileID: 4900000, guid: 9ccad71fa66141a99866862da9800ce2, type: 3}
+    - {fileID: 4900000, guid: de530da00757448393999f9e1cc53dfa, type: 3}
+    - {fileID: 4900000, guid: 5dad33afd55a4d64afbd7f99004cd1f7, type: 3}
+    - {fileID: 4900000, guid: 43bd5d0a521e4ff98c7040821112a3dd, type: 3}

@@ -41,6 +41,10 @@ namespace PresidentSimulator.Simulation
         [field: SerializeField] public int LastLawMonth { get; set; } = Never;
         [field: SerializeField] public int LastArmyOrderMonth { get; set; } = Never;
         [field: SerializeField] public int LastRearmMonth { get; set; } = Never;
+        [field: SerializeField] public int LastParadeMonth { get; set; } = Never;
+        [field: SerializeField] public float Readiness { get; set; } = 50f;
+        [field: SerializeField] public string DeployedCountryId { get; set; } = string.Empty;
+        [field: SerializeField] public int LastDeployMonth { get; set; } = Never;
         [field: SerializeField] public double LoanDue { get; set; }
         [field: SerializeField] public int LoanDueMonth { get; set; } = Never;
         [field: SerializeField] public int LastIntelMonth { get; set; } = Never;
@@ -60,6 +64,7 @@ namespace PresidentSimulator.Simulation
 
         public bool IsOver => Outcome != GameOutcome.InProgress;
         public bool HasLoan => LoanDueMonth != Never;
+        public bool IsDeployed => !string.IsNullOrEmpty(DeployedCountryId);
         public double Debt => Math.Max(0d, LoanDue - Treasury);
         public double DebtRatio => Gdp <= 0d ? 0d : Debt / Gdp;
     }

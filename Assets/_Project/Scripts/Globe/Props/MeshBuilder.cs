@@ -113,6 +113,41 @@ namespace PresidentSimulator.Globe
             }
         }
 
+        public void Append(PropModelPart part, int variant, Matrix4x4 transform, ModelTone tone = null)
+        {
+            var start = _vertices.Count;
+            var normalMatrix = transform.inverse.transpose;
+            var colors = part.Colors(variant);
+            var rise = transform.lossyScale.y;
+            for (var i = 0; i < part.Positions.Count; i++)
+            {
+                _vertices.Add(transform.MultiplyPoint3x4(part.Positions[i]));
+                _normals.Add(normalMatrix.MultiplyVector(part.Normals[i]).normalized);
+                _colors.Add(tone != null ? tone.Apply(colors[i], part.Positions[i].y * rise) : (Color)colors[i]);
+                _uvs.Add(Vector2.zero);
+            }
+
+            foreach (var index in part.Indices)
+                _triangles.Add(start + index);
+        }
+
+        public void Blob(Vector3 center, Vector2 size, float strength)
+        {
+            var start = _vertices.Count;
+            var half = new Vector3(size.x * 0.5f, 0f, size.y * 0.5f);
+            var color = new Color(1f, 1f, 1f, strength);
+            AddCorner(center + new Vector3(-half.x, 0f, -half.z), new Vector2(0f, 0f), color);
+            AddCorner(center + new Vector3(-half.x, 0f, half.z), new Vector2(0f, 1f), color);
+            AddCorner(center + new Vector3(half.x, 0f, half.z), new Vector2(1f, 1f), color);
+            AddCorner(center + new Vector3(half.x, 0f, -half.z), new Vector2(1f, 0f), color);
+            _triangles.Add(start);
+            _triangles.Add(start + 1);
+            _triangles.Add(start + 2);
+            _triangles.Add(start);
+            _triangles.Add(start + 2);
+            _triangles.Add(start + 3);
+        }
+
         public Mesh Build(string name)
         {
             var mesh = new Mesh { name = name, indexFormat = _vertices.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16 };
@@ -123,6 +158,14 @@ namespace PresidentSimulator.Globe
             mesh.SetTriangles(_triangles, 0);
             mesh.RecalculateBounds();
             return mesh;
+        }
+
+        private void AddCorner(Vector3 position, Vector2 uv, Color color)
+        {
+            _vertices.Add(position);
+            _normals.Add(Vector3.up);
+            _colors.Add(color);
+            _uvs.Add(uv);
         }
 
         private void Cap(Vector3 center, Vector3 half, Quaternion rotation, Vector3 normal, Color color)

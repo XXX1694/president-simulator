@@ -36,6 +36,22 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void Models_AllLoad()
+        {
+            var models = _config.Models;
+            foreach (var asset in models.All())
+            {
+                Assert.That(asset, Is.Not.Null);
+                var model = PropModel.Read(asset);
+                Assert.That(model.Body.Positions.Count, Is.GreaterThan(0), asset.name);
+                Assert.That(model.Body.Bounds.size.z, Is.GreaterThan(0f), asset.name);
+            }
+
+            Assert.That(PropModel.Read(models.Tank).Find("turret"), Is.Not.Null);
+            Assert.That(CityModels.Load(models).Ready, Is.True);
+        }
+
+        [Test]
         public void SeaLanes_StayOffLand()
         {
             Assert.That(_config.Lanes.Count, Is.GreaterThan(0));

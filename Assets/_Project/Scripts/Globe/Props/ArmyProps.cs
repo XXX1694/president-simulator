@@ -1,0 +1,101 @@
+using System;
+using UnityEngine;
+
+namespace PresidentSimulator.Globe
+{
+    [Serializable]
+    public sealed class ArmyProps
+    {
+        [SerializeField, Min(1f)] private float _armyPerVehicle = 20f;
+        [SerializeField] private Vector2Int _vehicles = new(1, 5);
+        [SerializeField, Min(0.05f)] private float _spacing = 0.7f;
+        [SerializeField, Min(0.1f)] private float _groundScale = 1.35f;
+        [SerializeField, Min(0f)] private float _rowGap = 1.05f;
+        [SerializeField, Min(0.1f)] private float _baseDistance = 3.2f;
+        [SerializeField, Min(1)] private int _baseTries = 12;
+        [SerializeField] private Vector2 _patrolArmy = new(40f, 70f);
+        [SerializeField, Min(0.1f)] private float _patrolRadius = 4f;
+        [SerializeField, Min(0f)] private float _patrolHeight = 0.014f;
+        [SerializeField] private float _patrolDegreesPerSecond = 14f;
+        [SerializeField] private string _airDefenseTechId = "AirDefense";
+        [SerializeField, Min(1)] private int _launchers = 2;
+        [SerializeField] private string _dronesTechId = "Drones";
+        [SerializeField, Min(0.1f)] private float _droneRadius = 1.1f;
+        [SerializeField, Min(0f)] private float _droneHeight = 0.008f;
+        [SerializeField] private float _droneDegreesPerSecond = 8f;
+        [SerializeField, Min(0f)] private float _helicopterRadius = 0.7f;
+        [SerializeField, Min(0f)] private float _helicopterHeight = 0.005f;
+        [SerializeField] private float _helicopterDegreesPerSecond = -12f;
+        [SerializeField, Min(0.0001f)] private float _tankLength = 0.0056f;
+        [SerializeField, Min(0.0001f)] private float _launcherLength = 0.0066f;
+        [SerializeField] private Vector3 _launcherMount = new(0f, 0.2f, -0.24f);
+        [SerializeField, Min(0.0001f)] private float _jetLength = 0.0105f;
+        [SerializeField, Min(0.0001f)] private float _helicopterLength = 0.0095f;
+        [SerializeField, Min(0.0001f)] private float _droneLength = 0.0068f;
+        [SerializeField, Min(0.0001f)] private float _tentLength = 0.0048f;
+        [SerializeField, Min(0.0001f)] private float _hangarLength = 0.0092f;
+        [SerializeField, Min(1)] private int _tents = 3;
+        [SerializeField, Min(0.1f)] private float _marchSeconds = 3.5f;
+        [SerializeField, Min(2)] private int _routePoints = 24;
+        [SerializeField, Min(0f)] private float _routeWidth = 0.0035f;
+        [SerializeField, Min(0f)] private float _routeLift = 0.0012f;
+        [SerializeField, Range(0f, 1f)] private float _routeOpacity = 0.9f;
+        [SerializeField, Min(0.1f)] private float _paradeRadius = 3f;
+        [SerializeField] private float _paradeDegreesPerSecond = 9f;
+        [SerializeField, Min(1)] private int _formation = 3;
+        [SerializeField, Min(0f)] private float _formationGap = 0.45f;
+        [SerializeField, Min(0.1f)] private float _flyoverRadius = 3.2f;
+        [SerializeField, Min(0f)] private float _flyoverHeight = 0.011f;
+        [SerializeField] private float _flyoverDegreesPerSecond = 22f;
+        [SerializeField, Range(0f, 90f)] private float _turretSwing = 30f;
+        [SerializeField, Min(0.1f)] private float _turretSeconds = 6f;
+        [SerializeField, Range(0f, 90f)] private float _launcherSwing = 40f;
+        [SerializeField, Min(0.1f)] private float _launcherSeconds = 9f;
+
+        public float ArmyPerVehicle => _armyPerVehicle;
+        public Vector2Int Vehicles => _vehicles;
+        public float Spacing => _spacing;
+        public float GroundScale => _groundScale;
+        public float RowGap => _rowGap;
+        public float BaseDistance => _baseDistance;
+        public int BaseTries => _baseTries;
+        public Vector2 PatrolArmy => _patrolArmy;
+        public float PatrolRadius => _patrolRadius;
+        public float PatrolHeight => _patrolHeight;
+        public float PatrolDegreesPerSecond => _patrolDegreesPerSecond;
+        public string AirDefenseTechId => _airDefenseTechId;
+        public int Launchers => _launchers;
+        public string DronesTechId => _dronesTechId;
+        public float DroneRadius => _droneRadius;
+        public float DroneHeight => _droneHeight;
+        public float DroneDegreesPerSecond => _droneDegreesPerSecond;
+        public float HelicopterRadius => _helicopterRadius;
+        public float HelicopterHeight => _helicopterHeight;
+        public float HelicopterDegreesPerSecond => _helicopterDegreesPerSecond;
+        public float TankLength => _tankLength;
+        public float LauncherLength => _launcherLength;
+        public Vector3 LauncherMount => _launcherMount;
+        public float JetLength => _jetLength;
+        public float HelicopterLength => _helicopterLength;
+        public float DroneLength => _droneLength;
+        public float TentLength => _tentLength;
+        public float HangarLength => _hangarLength;
+        public int Tents => _tents;
+        public float MarchSeconds => _marchSeconds;
+        public int RoutePoints => _routePoints;
+        public float RouteWidth => _routeWidth;
+        public float RouteLift => _routeLift;
+        public float RouteOpacity => _routeOpacity;
+        public float ParadeRadius => _paradeRadius;
+        public float ParadeDegreesPerSecond => _paradeDegreesPerSecond;
+        public int Formation => _formation;
+        public float FormationGap => _formationGap;
+        public float FlyoverRadius => _flyoverRadius;
+        public float FlyoverHeight => _flyoverHeight;
+        public float FlyoverDegreesPerSecond => _flyoverDegreesPerSecond;
+        public float TurretSwing => _turretSwing;
+        public float TurretSeconds => _turretSeconds;
+        public float LauncherSwing => _launcherSwing;
+        public float LauncherSeconds => _launcherSeconds;
+    }
+}

@@ -4,6 +4,7 @@ using PresidentSimulator.Diplomacy;
 using PresidentSimulator.Economy;
 using PresidentSimulator.Journal;
 using PresidentSimulator.Laws;
+using PresidentSimulator.Military;
 using PresidentSimulator.Promises;
 using PresidentSimulator.Society;
 using PresidentSimulator.Technology;
@@ -24,6 +25,7 @@ namespace PresidentSimulator.Simulation
         private readonly IReadOnlyList<PromiseDefinition> _promises;
         private readonly IReadOnlyList<LawDefinition> _laws;
         private readonly IReadOnlyList<SocialGroupDefinition> _groups;
+        private readonly ArmyRules _army;
 
         public TurnResolver(BalanceConfig config, IReadOnlyList<TechDefinition> techs = null, IReadOnlyList<PromiseDefinition> promises = null, IReadOnlyList<LawDefinition> laws = null, IReadOnlyList<SocialGroupDefinition> groups = null)
         {
@@ -32,6 +34,7 @@ namespace PresidentSimulator.Simulation
             _promises = promises;
             _laws = laws;
             _groups = groups;
+            _army = new ArmyRules(config);
         }
 
         public Forecast Forecast(GameState state)
@@ -71,6 +74,7 @@ namespace PresidentSimulator.Simulation
             state.Approval = Mathf.Clamp(state.Approval + approvalDelta, 0f, MaxStat);
             state.Army = Mathf.Clamp(state.Army + armyDelta, 0f, MaxStat);
             state.LastAnnualGrowth = growth;
+            _army.Advance(state);
             SocietyRules.Advance(state, _groups, _config, expected);
             MacroRules.Advance(state, _config, growth, lawBudget);
             var completed = TechRules.Advance(state, _techs, _config, research);

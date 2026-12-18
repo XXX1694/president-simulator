@@ -59,6 +59,7 @@ namespace PresidentSimulator.Globe
         [SerializeField, Min(2)] private int _trailPoints = 14;
         [SerializeField, Range(0.01f, 0.5f)] private float _trailShare = 0.12f;
         [SerializeField, Min(0f)] private float _trailWidth = 0.0019f;
+        [SerializeField, Min(0.001f)] private float _planeLength = 0.0135f;
 
         [Header("Shipping")]
         [SerializeField] private SeaLane[] _lanes = Array.Empty<SeaLane>();
@@ -67,6 +68,16 @@ namespace PresidentSimulator.Globe
         [SerializeField, Range(0.01f, 0.5f)] private float _dockShare = 0.06f;
         [SerializeField, Min(0f)] private float _wakeDegrees = 1.1f;
         [SerializeField, Min(0f)] private float _wakeWidth = 0.0032f;
+        [SerializeField, Min(0.001f)] private float _shipLength = 0.0125f;
+
+        [Header("Army")]
+        [SerializeField] private ArmyProps _army = new();
+
+        [Header("Models")]
+        [SerializeField] private PropModelSet _models = new();
+        [SerializeField] private ModelTone _cityTone = new(0.75f, 0.15f, new Color(0.97f, 0.94f, 0.89f), 0.5f, 0.005f);
+        [SerializeField] private PropShadow _shadow = new();
+        [SerializeField] private ModelTone _vehicleTone = new(0.8f, 0.2f, new Color(0.97f, 0.94f, 0.89f), 0.6f, 0.0012f);
 
         public Vector2 FadeHeights => _fadeHeights;
         public float Surface => _surface;
@@ -74,6 +85,12 @@ namespace PresidentSimulator.Globe
         public float CapitalMargin => _capitalMargin;
         public float VehicleScale => _vehicleScale;
         public float FacilityScale => _facilityScale;
+        public float PlaneLength => _planeLength;
+        public float ShipLength => _shipLength;
+        public PropModelSet Models => _models;
+        public ModelTone CityTone => _cityTone;
+        public ModelTone VehicleTone => _vehicleTone;
+        public PropShadow Shadow => _shadow;
         public CityProfile City => _city;
         public float BillionsPerMillion => _billionsPerMillion;
         public float PlayerGlow => _playerGlow;
@@ -113,6 +130,7 @@ namespace PresidentSimulator.Globe
         public float DockShare => _dockShare;
         public float WakeDegrees => _wakeDegrees;
         public float WakeWidth => _wakeWidth;
+        public ArmyProps Army => _army;
 
         public CountryProps Find(string countryId)
         {
