@@ -75,8 +75,8 @@
 
 <table>
   <tr>
-    <td width="50%"><a href="Docs/Screenshots/game.png"><img src="Docs/Screenshots/preview/game.jpg" alt="Главный экран"></a><br><sub><b>Главный экран.</b> Политика, прогноз на месяц и глобус с соседями.</sub></td>
-    <td width="50%"><a href="Docs/Screenshots/game-zoom.png"><img src="Docs/Screenshots/preview/game-zoom.jpg" alt="Страна вблизи"></a><br><sub><b>Страна вблизи.</b> Города, гарнизоны, границы и рельеф.</sub></td>
+    <td width="50%"><a href="Docs/Screenshots/game-zoom.png"><img src="Docs/Screenshots/preview/game-zoom.jpg" alt="Главный экран"></a><br><sub><b>Главный экран.</b> Политика, прогноз на месяц и глобус с соседями.</sub></td>
+    <td width="50%"><a href="Docs/Screenshots/game.png"><img src="Docs/Screenshots/preview/game.jpg" alt="Страна вблизи"></a><br><sub><b>Страна вблизи.</b> Города, гарнизоны, границы и рельеф.</sub></td>
   </tr>
   <tr>
     <td><a href="Docs/Screenshots/tech.png"><img src="Docs/Screenshots/preview/tech.jpg" alt="Наука"></a><br><sub><b>Наука.</b> Три ветви, медальоны с кольцами прогресса, уровни 1–3.</sub></td>
