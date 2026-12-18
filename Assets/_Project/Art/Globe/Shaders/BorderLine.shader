@@ -8,6 +8,8 @@ Shader "PresidentSimulator/BorderLine"
         _Brightness ("Core brightness", Range(1, 3)) = 1
         _GlowColor ("Glow tint color", Color) = (1, 1, 1, 1)
         _GlowTint ("Glow tint", Range(0, 1)) = 0
+        _Casing ("Casing width", Range(0, 0.6)) = 0
+        _CasingColor ("Casing color", Color) = (0.03, 0.05, 0.08, 0.6)
     }
     SubShader
     {
@@ -46,6 +48,8 @@ Shader "PresidentSimulator/BorderLine"
                 half _Brightness;
                 half4 _GlowColor;
                 half _GlowTint;
+                half _Casing;
+                half4 _CasingColor;
             CBUFFER_END
 
             Varyings Vert(Attributes input)
@@ -62,11 +66,13 @@ Shader "PresidentSimulator/BorderLine"
                 half across = abs(input.uv.y * 2 - 1);
                 half smoothing = max(fwidth(across), 0.0001);
                 half core = 1 - smoothstep(_Core - smoothing, _Core + smoothing, across);
-                half glow = pow(saturate(1 - across), _GlowFalloff) * _Glow;
-                half alpha = saturate(core + glow * (1 - core));
+                half edge = _Core + _Casing;
+                half casing = saturate(1 - smoothstep(edge - smoothing, edge + smoothing, across) - core) * _CasingColor.a;
+                half glow = pow(saturate(1 - across), _GlowFalloff) * _Glow * (1 - core) * (1 - casing);
                 half3 glowColor = lerp(input.color.rgb, _GlowColor.rgb, _GlowTint);
-                half3 color = lerp(glowColor, input.color.rgb * _Brightness, core);
-                return half4(color, alpha * input.color.a);
+                half alpha = core + casing + glow;
+                half3 color = (input.color.rgb * _Brightness * core + _CasingColor.rgb * casing + glowColor * glow) / max(alpha, 0.0001);
+                return half4(color, saturate(alpha) * input.color.a);
             }
             ENDHLSL
         }

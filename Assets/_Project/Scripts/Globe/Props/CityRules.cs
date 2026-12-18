@@ -8,7 +8,7 @@ namespace PresidentSimulator.Globe
     public static class CityRules
     {
         private const float HeightJitter = 0.35f;
-        private const float EdgeJitter = 0.8f;
+        private const float EdgeJitter = 0.4f;
         private const float SizeJitter = 0.15f;
 
         public static float Growth(double gdpBillions, CityProfile profile)

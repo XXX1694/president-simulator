@@ -6,6 +6,7 @@ using PresidentSimulator.Simulation;
 using PresidentSimulator.World;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PresidentSimulator.UI
 {
@@ -22,6 +23,8 @@ namespace PresidentSimulator.UI
         [SerializeField] private StatRow _power;
         [SerializeField] private StatRow _pacts;
         [SerializeField] private StatRow _hostile;
+        [SerializeField] private Image _strengthMeter;
+        [SerializeField] private Image _readinessMeter;
         [SerializeField] private ActionButton _drills;
         [SerializeField] private ActionButton _rearm;
         [SerializeField] private ActionButton _parade;
@@ -72,6 +75,8 @@ namespace PresidentSimulator.UI
             var power = Rules.CrisisStrength(_state, null, EventRules.CounterIntelBonus(_state));
             var bonus = _state.IsDeployed ? Format.SignedCompact(_balance.DeployCrisisBonus) : string.Empty;
             _power.Show(ArmyTexts.Power(Format.Points(power), bonus), Trend(power - _state.Army));
+            Meter(_strengthMeter, _state.Army, _palette.Accent);
+            Meter(_readinessMeter, _state.Readiness, ReadinessMeterColor(_state.Readiness));
         }
 
         private void ShowNeighbours()
@@ -212,6 +217,17 @@ namespace PresidentSimulator.UI
             Changed?.Invoke();
             Deployed?.Invoke(country);
         }
+
+        private static void Meter(Image meter, float value, Color color)
+        {
+            if (meter == null)
+                return;
+
+            meter.fillAmount = Mathf.Clamp01(value / ArmyRules.MaxStat);
+            meter.color = color;
+        }
+
+        private Color ReadinessMeterColor(float readiness) => readiness >= _balance.BaseReadiness ? _palette.Positive : _palette.Warning;
 
         private Color Trend(float change) => Mathf.Abs(change) < NeutralBand ? _palette.Text : _palette.Tone(change, _palette.Text);
 

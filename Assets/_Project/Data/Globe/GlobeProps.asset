@@ -25,16 +25,16 @@ MonoBehaviour:
     _smallGdpBillions: 10
     _largeGdpBillions: 4000
     _buildings: {x: 7, y: 24}
-    _radius: {x: 0.042, y: 0.062}
-    _keepOut: 0.013
-    _frontLane: 0.014
-    _tallest: {x: 0.014, y: 0.036}
+    _radius: {x: 0.032, y: 0.046}
+    _keepOut: 0.0095
+    _frontLane: 0.011
+    _tallest: {x: 0.016, y: 0.04}
     _lowest: 0.0045
-    _footprint: {x: 0.0072, y: 0.0098}
-    _gap: 0.0008
+    _footprint: {x: 0.006, y: 0.0078}
+    _gap: 0.0005
     _towerChance: 0.35
-    _cell: 0.0106
-    _coreShift: 0.008
+    _cell: 0.0084
+    _coreShift: 0.011
   _billionsPerMillion: 6
   _playerGlow: 2.2
   _otherGlow: 0.9

@@ -55,7 +55,12 @@ namespace PresidentSimulator.Technology
 
         public static float MonthlyPoints(Policy policy, TechBranch branch, BalanceConfig config)
         {
-            var spending = branch == TechBranch.Economy ? policy.EconomySpending : policy.DefenseSpending;
+            var spending = branch switch
+            {
+                TechBranch.Economy => policy.EconomySpending,
+                TechBranch.Society => policy.SocialSpending,
+                _ => policy.DefenseSpending,
+            };
             return config.ResearchBasePoints + config.ResearchPointsPerSpendingPoint * spending * Percent;
         }
 

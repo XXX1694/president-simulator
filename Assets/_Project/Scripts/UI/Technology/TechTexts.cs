@@ -30,7 +30,13 @@ namespace PresidentSimulator.UI
             return string.Join(", ", parts);
         }
 
-        public static string BranchTitle(TechBranch branch) => branch == TechBranch.Economy ? "Экономика" : "Армия";
+        public static string BranchTitle(TechBranch branch) => branch switch
+        {
+            TechBranch.Economy => "Экономика",
+            TechBranch.Society => "Общество",
+            _ => "Армия",
+        };
+
 
         public static string MonthsLeft(int months)
         {

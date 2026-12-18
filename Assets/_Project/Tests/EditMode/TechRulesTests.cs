@@ -106,6 +106,16 @@ namespace PresidentSimulator.Tests
         }
 
         [Test]
+        public void MonthlyPoints_SocietyGrowsWithSocialSpending()
+        {
+            var social = new Policy { SpendingRate = 0.2f, EconomyWeight = 0f, SocialWeight = 1f, DefenseWeight = 0f };
+            var defense = new Policy { SpendingRate = 0.2f, EconomyWeight = 0f, SocialWeight = 0f, DefenseWeight = 1f };
+
+            Assert.That(TechRules.MonthlyPoints(social, TechBranch.Society, _config), Is.GreaterThan(TechRules.MonthlyPoints(defense, TechBranch.Society, _config)));
+            Assert.That(TechRules.MonthlyPoints(defense, TechBranch.Army, _config), Is.GreaterThan(TechRules.MonthlyPoints(social, TechBranch.Army, _config)));
+        }
+
+        [Test]
         public void ResearchedTech_ChangesForecast()
         {
             var techs = new[] { _first, _second };
