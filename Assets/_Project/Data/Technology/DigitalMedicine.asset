@@ -20,5 +20,5 @@ MonoBehaviour:
   _icon: {fileID: 21300000, guid: 5b73a2c3d011f4fc98af07ffe7fc3155, type: 3}
   _growthBonus: 0
   _armyBonus: 0
-  _approvalBonus: 2
+  _approvalBonus: 1
   _interestReduction: 0

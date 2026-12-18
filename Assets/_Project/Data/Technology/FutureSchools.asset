@@ -18,7 +18,7 @@ MonoBehaviour:
   _cost: 12
   _prerequisite: {fileID: 0}
   _icon: {fileID: 21300000, guid: 72f4a2ecbc37e422fb23fc228bfbf277, type: 3}
-  _growthBonus: 0.001
+  _growthBonus: 0.0005
   _armyBonus: 0
-  _approvalBonus: 1
+  _approvalBonus: 0
   _interestReduction: 0

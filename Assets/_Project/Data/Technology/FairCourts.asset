@@ -21,4 +21,4 @@ MonoBehaviour:
   _growthBonus: 0
   _armyBonus: 0
   _approvalBonus: 0
-  _interestReduction: 0.15
+  _interestReduction: 0.08
