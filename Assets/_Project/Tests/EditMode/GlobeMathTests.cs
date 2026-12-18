@@ -23,6 +23,55 @@ namespace PresidentSimulator.Tests
         private const float FarHeight = 3.5f;
 
         [Test]
+        public void HitSphere_FindsTheNearSide()
+        {
+            var ray = new Ray(new Vector3(0f, 0f, -3f), Vector3.forward);
+
+            Assert.That(GlobeMath.HitSphere(ray, 1f, out var point), Is.True);
+            Assert.That(point.z, Is.EqualTo(-1f).Within(1e-5f));
+            Assert.That(GlobeMath.HitSphere(new Ray(new Vector3(0f, 2f, -3f), Vector3.forward), 1f, out _), Is.False);
+            Assert.That(GlobeMath.HitSphere(new Ray(new Vector3(0f, 0f, -3f), Vector3.back), 1f, out _), Is.False);
+        }
+
+        [Test]
+        public void ZoomToward_MovesFocusPartWayToTheCursor()
+        {
+            var focus = new Vector2(70f, 40f);
+
+            var zoomed = GlobeMath.ZoomToward(focus, new Vector2(70f, 46f), new Vector2(80f, 50f), 2f);
+
+            Assert.That(zoomed.x, Is.EqualTo(75f).Within(1e-4f));
+            Assert.That(zoomed.y, Is.EqualTo(42f).Within(1e-4f));
+        }
+
+        [Test]
+        public void ZoomToward_TakesTheShortWayAcrossTheDateLine()
+        {
+            var zoomed = GlobeMath.ZoomToward(new Vector2(175f, 0f), new Vector2(175f, 0f), new Vector2(-175f, 0f), 2f);
+
+            Assert.That(zoomed.x, Is.EqualTo(180f).Within(1e-4f));
+        }
+
+        [Test]
+        public void Tilt_LooksStraightDownWhenFullyZoomedIn()
+        {
+            Assert.That(GlobeMath.Tilt(1f, 22f), Is.EqualTo(0f).Within(1e-4f));
+            Assert.That(GlobeMath.Tilt(0f, 22f), Is.EqualTo(0f).Within(1e-4f));
+            Assert.That(GlobeMath.Tilt(0.5f, 22f), Is.EqualTo(22f).Within(1e-4f));
+            Assert.That(GlobeMath.Tilt(0.95f, 22f), Is.LessThan(GlobeMath.Tilt(0.75f, 22f)));
+        }
+
+        [Test]
+        public void ViewOffset_ShrinksAsTheCameraComesDown()
+        {
+            var offset = new Vector2(0f, -6f);
+
+            Assert.That(GlobeMath.ViewOffset(offset, 1.2f, 1.2f), Is.EqualTo(offset));
+            Assert.That(GlobeMath.ViewOffset(offset, 0.6f, 1.2f).y, Is.EqualTo(-3f).Within(1e-5f));
+            Assert.That(GlobeMath.ViewOffset(offset, 3f, 1.2f), Is.EqualTo(offset));
+        }
+
+        [Test]
         public void ZoomScale_IsOneAtReferenceHeight()
         {
             Assert.That(GlobeMath.ZoomScale(ReferenceHeight, ReferenceHeight, Exponent, Range), Is.EqualTo(1f).Within(1e-5f));

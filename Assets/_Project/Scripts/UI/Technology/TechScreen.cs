@@ -1,7 +1,6 @@
 using System;
 using PresidentSimulator.Simulation;
 using PresidentSimulator.Technology;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,12 +11,7 @@ namespace PresidentSimulator.UI
         [SerializeField] private BalanceConfig _balance;
         [SerializeField] private UiPalette _palette;
         [SerializeField] private ModalWindow _window;
-        [SerializeField] private TMP_Text _economyRate;
-        [SerializeField] private TMP_Text _armyRate;
-        [SerializeField] private TMP_Text _economyStudied;
-        [SerializeField] private TMP_Text _armyStudied;
-        [SerializeField] private Image _economyBar;
-        [SerializeField] private Image _armyBar;
+        [SerializeField] private TechBranchView[] _branches = Array.Empty<TechBranchView>();
         [SerializeField] private TechNodeView[] _nodes = Array.Empty<TechNodeView>();
         [SerializeField] private TechLink[] _links = Array.Empty<TechLink>();
         [SerializeField] private Button _close;
@@ -57,7 +51,12 @@ namespace PresidentSimulator.UI
 
         public void Hide() => _window.Hide();
 
-        public static Color BranchColor(UiPalette palette, TechBranch branch) => branch == TechBranch.Economy ? palette.Warning : palette.Accent;
+        public static Color BranchColor(UiPalette palette, TechBranch branch) => branch switch
+        {
+            TechBranch.Economy => palette.Warning,
+            TechBranch.Society => palette.Positive,
+            _ => palette.Accent,
+        };
 
         private void OnNodeClicked(TechDefinition tech)
         {
@@ -70,21 +69,12 @@ namespace PresidentSimulator.UI
 
         private void Refresh()
         {
-            ShowBranch(TechBranch.Economy, _economyRate, _economyStudied, _economyBar);
-            ShowBranch(TechBranch.Army, _armyRate, _armyStudied, _armyBar);
+            foreach (var branch in _branches)
+                branch.Bind(TechOutlook.Progress(_state, _techs, branch.Branch), TechOutlook.MonthlyPoints(_state, branch.Branch, _balance, _bonusPoints), BranchColor(_palette, branch.Branch));
             foreach (var node in _nodes)
                 node.Bind(_state, _balance, _bonusPoints, BranchColor(_palette, node.Tech.Branch));
             foreach (var link in _links)
                 link.Bind(_state, _palette);
-        }
-
-        private void ShowBranch(TechBranch branch, TMP_Text rate, TMP_Text studied, Image bar)
-        {
-            var progress = TechOutlook.Progress(_state, _techs, branch);
-            rate.text = TechTexts.Rate(TechOutlook.MonthlyPoints(_state, branch, _balance, _bonusPoints));
-            studied.text = TechTexts.Studied(progress);
-            bar.fillAmount = progress.Fraction;
-            bar.color = BranchColor(_palette, branch);
         }
     }
 }

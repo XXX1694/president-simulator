@@ -147,7 +147,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -584,7 +584,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -736,7 +736,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -1172,8 +1172,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 6706245942578840188}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -3917,7 +3917,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -4069,7 +4069,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -4547,8 +4547,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 2740982652650264726}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -4702,7 +4702,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -5277,8 +5277,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 4875917019979823184}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -5432,7 +5432,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -6443,8 +6443,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 750482645454685890}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -6891,7 +6891,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -7406,8 +7406,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 1669520931389035144}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -7805,8 +7805,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 5515133486102401811}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -8329,8 +8329,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 7159405789337830668}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -9165,7 +9165,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -9871,8 +9871,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 8965676791097738096}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -10207,7 +10207,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -10466,7 +10466,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -10618,7 +10618,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -10835,8 +10835,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 784350834574925673}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -10990,7 +10990,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -11142,7 +11142,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -11391,8 +11391,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 8223737896030226218}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -11727,7 +11727,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -11879,7 +11879,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -12585,8 +12585,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 5640848804690041920}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -12740,7 +12740,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -15557,8 +15557,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 2539735572029571003}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -15829,8 +15829,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 2944477605820794271}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -15915,14 +15915,14 @@ MonoBehaviour:
   - {fileID: 7943564749507517807}
   _effects: {fileID: 2554792653460144731}
   _interactive: 1
-  _minDistance: 1.6
+  _minDistance: 1.4
   _maxDistance: 4.5
   _dragDegreesPerPixel: 0.12
   _smoothTime: 0.18
   _idleSpinDegreesPerSecond: 0
   _viewOffset: {x: 0, y: -6}
   _lateralOffset: 0
-  _maxTiltDegrees: 22
+  _maxTiltDegrees: 24
   _labelVisibility: 0.085
   _referenceHeight: 1.2
   _pinZoomExponent: 0.5
@@ -16076,7 +16076,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -16890,8 +16890,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 5384545679414240427}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -17352,8 +17352,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 7889198468831846300}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -18136,8 +18136,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 5104751692244290526}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -18387,8 +18387,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 2054785831938144781}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -19471,8 +19471,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 952135845680759052}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -19626,7 +19626,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -20320,7 +20320,7 @@ MonoBehaviour:
   _fillAlpha: 0.26
   _hoverAlpha: 0.4
   _selectedAlpha: 0.5
-  _borderColor: {r: 0.9, g: 0.94, b: 0.98, a: 0.62}
+  _borderColor: {r: 0.95, g: 0.97, b: 1, a: 0.92}
   _playerBorderColor: {r: 0.184, g: 0.702, b: 0.776, a: 1}
   _selectedBorderColor: {r: 0.96, g: 0.98, b: 1, a: 1}
   _liftScale: 1.006
@@ -20821,8 +20821,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 529754596835455221}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5
@@ -23236,8 +23236,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PresidentSimulator::PresidentSimulator.Globe.CountryBorder
   _line: {fileID: 631934352107364397}
-  _width: 0.0042
-  _core: 0.34
+  _width: 0.0052
+  _core: 0.4
   _glowWidth: 0.013
   _glowCore: 0.15
   _glow: 0.5

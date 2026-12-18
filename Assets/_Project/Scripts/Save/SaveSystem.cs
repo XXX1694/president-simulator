@@ -8,7 +8,7 @@ namespace PresidentSimulator.Save
 {
     public sealed class SaveSystem
     {
-        public const int CurrentVersion = 10;
+        public const int CurrentVersion = 11;
         private const string FileName = "campaign.json";
         private const string TempSuffix = ".tmp";
         private const string BackupSuffix = ".bak";

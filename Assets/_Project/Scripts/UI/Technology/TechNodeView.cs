@@ -16,6 +16,7 @@ namespace PresidentSimulator.UI
         private const float ActiveIconBack = 0.22f;
         private const float PausedFill = 0.5f;
         private const float IdleBorder = 0.55f;
+        private const float AvailableGlow = 0.16f;
 
         [SerializeField] private TechDefinition _tech;
         [SerializeField] private UiPalette _palette;
@@ -34,6 +35,10 @@ namespace PresidentSimulator.UI
         [SerializeField] private TMP_Text _status;
         [SerializeField] private GameObject _track;
         [SerializeField] private Image _progress;
+        [SerializeField] private GlowPulse _glow;
+        [SerializeField] private Flash _flash;
+
+        private TechNodeState? _shown;
 
         public event Action<TechDefinition> Clicked;
 
@@ -45,6 +50,7 @@ namespace PresidentSimulator.UI
         {
             var nodeState = TechOutlook.State(state, _tech);
             _button.interactable = TechRules.CanSelect(state, _tech, config);
+            Animate(nodeState, branch);
             _group.alpha = nodeState == TechNodeState.Locked ? LockedAlpha : 1f;
             _title.text = _tech.Title;
             _icon.sprite = _tech.Icon;
@@ -84,6 +90,23 @@ namespace PresidentSimulator.UI
                     _status.text = TechTexts.Requires(_tech);
                     break;
             }
+        }
+
+        private void Animate(TechNodeState nodeState, Color branch)
+        {
+            var changed = _shown.HasValue && _shown.Value != nodeState;
+            _shown = nodeState;
+            if (changed && nodeState is (TechNodeState.Researched or TechNodeState.Active) && _flash != null)
+                _flash.Play(branch);
+            if (_glow == null)
+                return;
+
+            if (nodeState == TechNodeState.Active)
+                _glow.Show(branch);
+            else if (nodeState == TechNodeState.Available && _button.interactable)
+                _glow.Show(branch, AvailableGlow);
+            else
+                _glow.Hide();
         }
 
         private void Paint(Color background, Color border, Color iconBack, Color icon, Color status)

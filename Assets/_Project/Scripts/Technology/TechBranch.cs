@@ -3,6 +3,7 @@ namespace PresidentSimulator.Technology
     public enum TechBranch
     {
         Economy,
-        Army
+        Army,
+        Society
     }
 }

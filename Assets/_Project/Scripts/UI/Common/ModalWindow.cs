@@ -20,6 +20,7 @@ namespace PresidentSimulator.UI
         private float _shownAt;
 
         public event Action Closed;
+        public event Action Opened;
 
         public bool IsOpen { get; private set; }
 
@@ -42,6 +43,7 @@ namespace PresidentSimulator.UI
             transform.SetAsLastSibling();
             _ = Animate(true);
             Focus();
+            Opened?.Invoke();
         }
 
         public void Hide()
@@ -71,7 +73,7 @@ namespace PresidentSimulator.UI
             while (elapsed < _fadeSeconds)
             {
                 elapsed += Time.unscaledDeltaTime;
-                SetVisible(true, Mathf.Lerp(start, target, elapsed / _fadeSeconds));
+                SetVisible(true, Mathf.Lerp(start, target, UiEase.OutCubic(elapsed / _fadeSeconds)));
                 await Awaitable.NextFrameAsync();
                 if (id != _animationId || this == null)
                     return;

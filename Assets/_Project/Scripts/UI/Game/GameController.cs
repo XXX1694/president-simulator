@@ -68,6 +68,7 @@ namespace PresidentSimulator.UI
         [SerializeField, Min(1f)] private float _keyboardZoomPerSecond = 2f;
         [SerializeField, Min(1.1f)] private float _startDistance = 2.2f;
         [SerializeField, Min(0f)] private float _endTurnCooldown = 0.35f;
+        [SerializeField, Range(0f, 1f)] private float _deployViewShare = 0.7f;
 
         private const string SaveFailedTitle = "Не удалось сохранить";
         private const string SaveFailedBody = "Диск заполнен или недоступен";
@@ -135,6 +136,7 @@ namespace PresidentSimulator.UI
             _growthPanel.Opened += _approvalPanel.Hide;
             _economy.Changed += OnDiplomacyChanged;
             _army.Changed += OnDiplomacyChanged;
+            _army.Deployed += OnTroopsDeployed;
             _lawsPanel.Changed += OnDiplomacyChanged;
             _intel.Changed += OnDiplomacyChanged;
             _techScreen.Closed += OnModalClosed;
@@ -506,6 +508,12 @@ namespace PresidentSimulator.UI
 
             AudioDirector.Play(SoundId.Select);
             ShowCountry(country);
+        }
+
+        private void OnTroopsDeployed(CountryDefinition country)
+        {
+            AudioDirector.Play(SoundId.Confirm);
+            _globe.FlyTo(Vector2.Lerp(_player.CapitalPosition, country.CapitalPosition, _deployViewShare));
         }
 
         private void OnNeighborPicked(CountryDefinition country)

@@ -16,6 +16,8 @@ namespace PresidentSimulator.Save
         private const int SocietyVersion = 8;
         private const int WorldVersion = 9;
         private const int BudgetHistoryVersion = 10;
+        private const int ReadinessVersion = 11;
+        private const float LegacyReadiness = 50f;
 
         public static bool TryUpgrade(SaveFile file, int currentVersion)
         {
@@ -32,6 +34,8 @@ namespace PresidentSimulator.Save
             Repair(file.State);
             if (file.Version < BudgetHistoryVersion)
                 AddBudgetHistory(file.State);
+            if (file.Version < ReadinessVersion)
+                AddReadiness(file.State);
             file.Version = currentVersion;
             return true;
         }
@@ -49,6 +53,7 @@ namespace PresidentSimulator.Save
             state.Scheduled ??= new List<ScheduledEvent>();
             state.EventLog ??= new List<ScheduledEvent>();
             state.BeforeTurn ??= new IndicatorSnapshot();
+            state.DeployedCountryId ??= string.Empty;
             FillMissingTaxRates(state);
         }
 
@@ -59,6 +64,14 @@ namespace PresidentSimulator.Save
                 if (record != null && record.TaxRate <= 0f)
                     record.TaxRate = state.Policy.TaxRate;
             }
+        }
+
+        private static void AddReadiness(GameState state)
+        {
+            state.Readiness = LegacyReadiness;
+            state.DeployedCountryId = string.Empty;
+            state.LastDeployMonth = GameState.Never;
+            state.LastParadeMonth = GameState.Never;
         }
 
         private static void AddSections(GameState state)

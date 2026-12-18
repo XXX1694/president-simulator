@@ -13,6 +13,7 @@ namespace PresidentSimulator.Globe
         public const float DishHeight = 0.0042f;
         public static readonly Vector3 DishAnchor = new(-0.0012f, DishHeight, -0.0008f);
 
+        private const float FootingSink = 0.0003f;
         private const int RoundSides = 8;
         private const float RoofTint = 0.45f;
         private const float TowerTier = 0.62f;
@@ -44,6 +45,51 @@ namespace PresidentSimulator.Globe
             }
 
             return builder.Build("City");
+        }
+
+        public static Mesh City(IReadOnlyList<BuildingSpec> buildings, CityModels models, int seed, CityProfile profile, ModelTone tone)
+        {
+            var builder = new MeshBuilder();
+            for (var i = 0; i < buildings.Count; i++)
+            {
+                var building = buildings[i];
+                var kind = CityModelRules.Kind(building, profile.BlockRatio);
+                var choices = models.Of(kind);
+                var model = choices[CityModelRules.Pick(seed, i, (int)kind, choices.Count)];
+                var part = model.Body;
+                var variant = CityModelRules.Pick(seed, i, part.Variants + (int)kind, part.Variants);
+                var footprint = (building.Size.x + building.Size.y) * 0.5f;
+                var natural = part.Bounds.max.y * footprint;
+                var stretch = CityModelRules.Stretch(building.Height, natural, profile.Stretch);
+                var drop = building.Position.sqrMagnitude * 0.5f + FootingSink;
+                var position = new Vector3(building.Position.x, -drop, building.Position.y);
+                var turn = Quaternion.Euler(0f, CityModelRules.Turn(seed, i), 0f);
+                var transform = Matrix4x4.TRS(position, turn, new Vector3(footprint, footprint * stretch, footprint));
+                builder.Append(part, variant, transform, tone);
+            }
+
+            return builder.Build("City");
+        }
+
+        public static Mesh CityShadow(IReadOnlyList<BuildingSpec> buildings, PropShadow shadow)
+        {
+            var builder = new MeshBuilder();
+            foreach (var building in buildings)
+            {
+                var drop = building.Position.sqrMagnitude * 0.5f;
+                var center = building.Position + shadow.Offset(building.Height) * 0.5f;
+                builder.Blob(new Vector3(center.x, shadow.Lift - drop, center.y), shadow.Size(building.Size, building.Height), shadow.Strength);
+            }
+
+            return builder.Build("CityShadow");
+        }
+
+        public static Mesh Shadow(Bounds bounds, PropShadow shadow)
+        {
+            var builder = new MeshBuilder();
+            var size = new Vector2(bounds.size.x, bounds.size.z) * shadow.Spread;
+            builder.Blob(new Vector3(bounds.center.x, shadow.Lift, bounds.center.z), size, shadow.Strength);
+            return builder.Build("Shadow");
         }
 
         public static Mesh Plane(UiPalette palette)

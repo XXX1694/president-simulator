@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
+using PresidentSimulator.World;
 using UnityEngine;
 
 namespace PresidentSimulator.Globe
 {
     public static class CityRules
     {
-        private const float GoldenAngle = 137.50776f;
         private const float HeightJitter = 0.35f;
-        private const float AngleJitter = 25f;
+        private const float EdgeJitter = 0.4f;
+        private const float SizeJitter = 0.15f;
 
         public static float Growth(double gdpBillions, CityProfile profile)
         {
@@ -48,72 +49,96 @@ namespace PresidentSimulator.Globe
             return hash;
         }
 
-        public static List<BuildingSpec> Plan(double gdpBillions, int seed, CityProfile profile)
+        public static List<BuildingSpec> Plan(double gdpBillions, int seed, CityProfile profile) => Plan(gdpBillions, seed, profile, Vector2.zero, Array.Empty<GeoZone>(), Array.Empty<GeoPolygon>());
+
+        public static List<BuildingSpec> Plan(double gdpBillions, int seed, CityProfile profile, Vector2 center, IReadOnlyList<GeoZone> blocked, IReadOnlyList<GeoPolygon> land)
         {
             var random = new System.Random(seed);
             var count = BuildingCount(gdpBillions, profile);
             var radius = Radius(gdpBillions, profile);
             var tallest = Tallest(gdpBillions, profile);
-            var buildings = new List<BuildingSpec>(count);
-            for (var i = 0; i < count; i++)
-            {
-                var spot = (i + 0.5f) / count;
-                for (var attempt = 0; attempt < profile.AttemptsPerBuilding; attempt++)
-                {
-                    var building = Candidate(i, spot, attempt, random, radius, tallest, profile);
-                    if (Fits(building, buildings, radius, profile))
-                    {
-                        buildings.Add(building);
-                        break;
-                    }
-                }
-            }
-
+            var core = new Vector2(0f, profile.CoreShift);
+            var lots = Lots(radius, core, random, profile);
+            lots.RemoveAll(lot => !IsBuildable(ToGeo(center, lot.Position), blocked, land));
+            var taken = Mathf.Min(count, lots.Count);
+            var extent = taken > 0 ? lots[taken - 1].Distance : 0f;
+            var buildings = new List<BuildingSpec>(taken);
+            for (var i = 0; i < taken; i++)
+                buildings.Add(Building(lots[i], extent, tallest, random, profile));
             return buildings;
         }
 
-        public static List<BuildingSpec> Clip(List<BuildingSpec> buildings, Vector2 center, IReadOnlyList<GeoZone> blocked)
+        public static float Share(Vector2 capital, IReadOnlyList<Vector2> others, float radiusDegrees)
         {
-            buildings.RemoveAll(building => !GeoScatter.IsFree(ToGeo(center, building.Position), blocked));
-            return buildings;
+            var share = radiusDegrees;
+            foreach (var other in others)
+            {
+                var east = Mathf.DeltaAngle(capital.x, other.x) * Mathf.Cos(capital.y * Mathf.Deg2Rad);
+                var distance = new Vector2(east, other.y - capital.y).magnitude;
+                if (distance > 0f)
+                    share = Mathf.Min(share, distance * 0.5f);
+            }
+
+            return share;
         }
 
         public static Vector2 ToGeo(Vector2 center, Vector2 offset) => GeoScatter.Offset(center, offset.x * Mathf.Rad2Deg, offset.y * Mathf.Rad2Deg);
 
         public static bool InFrontOfPin(Vector2 position, Vector2 size, CityProfile profile) => position.y < 0f && Mathf.Abs(position.x) < profile.FrontLane + size.x * 0.5f;
 
-        private static BuildingSpec Candidate(int index, float spot, int attempt, System.Random random, float radius, float tallest, CityProfile profile)
+        public static bool IsLand(Vector2 geo, IReadOnlyList<GeoPolygon> land)
         {
-            var size = new Vector2(Next(random, profile.Footprint.x, profile.Footprint.y), Next(random, profile.Footprint.x, profile.Footprint.y));
-            var inner = profile.KeepOut + size.magnitude * 0.5f;
-            var outer = Mathf.Max(inner, radius - size.magnitude * 0.5f);
-            var spread = Mathf.Clamp01(spot + attempt * (1f - spot) / profile.AttemptsPerBuilding);
-            var distance = Mathf.Lerp(inner, outer, Mathf.Sqrt(spread));
-            var angle = (index * GoldenAngle + Next(random, -AngleJitter, AngleJitter)) * Mathf.Deg2Rad;
-            var position = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
-            var centrality = 1f - Mathf.InverseLerp(inner, radius, distance);
-            var height = Mathf.Lerp(profile.Lowest, tallest, centrality * centrality) * (1f - HeightJitter * (float)random.NextDouble());
-            var tower = random.NextDouble() < profile.TowerChance * centrality;
+            if (land.Count == 0)
+                return true;
+
+            foreach (var area in land)
+            {
+                if (area != null && area.Points != null && area.Points.Length >= 3 && area.Contains(geo))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool IsBuildable(Vector2 geo, IReadOnlyList<GeoZone> blocked, IReadOnlyList<GeoPolygon> land) => IsLand(geo, land) && GeoScatter.IsFree(geo, blocked);
+
+        private static List<(Vector2 Position, float Distance)> Lots(float radius, Vector2 core, System.Random random, CityProfile profile)
+        {
+            var lots = new List<(Vector2 Position, float Distance)>();
+            var half = profile.Cell * 0.5f;
+            var span = Mathf.CeilToInt(radius / profile.Cell);
+            for (var x = -span; x <= span; x++)
+            {
+                for (var y = -span; y <= span; y++)
+                {
+                    var position = new Vector2(x * profile.Cell, y * profile.Cell + half);
+                    var reach = position.magnitude + half * Mathf.Sqrt(2f);
+                    if (position.magnitude < profile.KeepOut + half || reach > radius)
+                        continue;
+
+                    var distance = Vector2.Distance(position, core) + (float)random.NextDouble() * profile.Cell * EdgeJitter;
+                    lots.Add((position, distance));
+                }
+            }
+
+            lots.Sort((a, b) => a.Distance.CompareTo(b.Distance));
+            return lots;
+        }
+
+        private static BuildingSpec Building((Vector2 Position, float Distance) lot, float extent, float tallest, System.Random random, CityProfile profile)
+        {
+            var centrality = extent > 0f ? 1f - Mathf.Clamp01(lot.Distance / extent) : 1f;
+            var largest = Mathf.Min(profile.Footprint.y, profile.Cell - profile.Gap);
+            var side = Mathf.Lerp(profile.Footprint.x, largest, centrality);
+            var size = new Vector2(Mathf.Min(side * Next(random, 1f - SizeJitter, 1f), largest), Mathf.Min(side * Next(random, 1f - SizeJitter, 1f), largest));
+            var slack = (Vector2.one * largest - size) * 0.5f;
+            var position = lot.Position + new Vector2(Next(random, -slack.x, slack.x), Next(random, -slack.y, slack.y));
             if (InFrontOfPin(position, size, profile))
                 return new BuildingSpec(position, size, profile.Lowest, false);
 
+            var height = Mathf.Lerp(profile.Lowest, tallest, centrality * centrality) * (1f - HeightJitter * (float)random.NextDouble());
+            var tower = random.NextDouble() < profile.TowerChance * centrality;
             return new BuildingSpec(position, size, Mathf.Max(height, profile.Lowest), tower);
-        }
-
-        private static bool Fits(BuildingSpec building, List<BuildingSpec> placed, float radius, CityProfile profile)
-        {
-            if (building.Position.magnitude < profile.KeepOut || building.Reach > radius)
-                return false;
-
-            foreach (var other in placed)
-            {
-                var gap = (building.Size + other.Size) * 0.5f + Vector2.one * profile.Gap;
-                var delta = building.Position - other.Position;
-                if (Mathf.Abs(delta.x) < gap.x && Mathf.Abs(delta.y) < gap.y)
-                    return false;
-            }
-
-            return true;
         }
 
         private static float Next(System.Random random, float min, float max) => Mathf.Lerp(min, max, (float)random.NextDouble());

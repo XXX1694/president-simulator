@@ -15,6 +15,8 @@ namespace PresidentSimulator.Tests
     public sealed class GameContentTests
     {
         private const string DataRoot = "Assets/_Project/Data/";
+        private const int ChainsPerBranch = 3;
+        private static readonly float[] TierCosts = { 12f, 24f, 40f };
 
         private GameContent _content;
 
@@ -29,6 +31,30 @@ namespace PresidentSimulator.Tests
         {
             foreach (var tech in _content.Techs)
                 Assert.That(tech.Icon, Is.Not.Null, tech.Id);
+        }
+
+        [Test]
+        public void EveryBranch_HasThreeChainsOfThreeTiers()
+        {
+            foreach (TechBranch branch in System.Enum.GetValues(typeof(TechBranch)))
+            {
+                var roots = _content.Techs.Where(tech => tech.Branch == branch && tech.Prerequisite == null).ToList();
+                Assert.That(roots, Has.Count.EqualTo(ChainsPerBranch), branch.ToString());
+                foreach (var root in roots)
+                {
+                    var tech = root;
+                    foreach (var cost in TierCosts)
+                    {
+                        Assert.That(tech, Is.Not.Null, root.Id);
+                        Assert.That(tech.Cost, Is.EqualTo(cost), tech.Id);
+                        Assert.That(tech.Branch, Is.EqualTo(branch), tech.Id);
+                        var current = tech;
+                        tech = _content.Techs.SingleOrDefault(item => item.Prerequisite == current);
+                    }
+
+                    Assert.That(tech, Is.Null, root.Id);
+                }
+            }
         }
 
         [Test]

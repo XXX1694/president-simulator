@@ -38,11 +38,16 @@ namespace PresidentSimulator.UI
         [SerializeField] private LeaderCard _leader;
         [SerializeField, Min(0.01f)] private float _menuFadeSpeed = 6f;
         [SerializeField, Min(1.1f)] private float _cameraDistance = 4.2f;
+        [SerializeField] private CanvasGroup _screenGroup;
+        [SerializeField, Min(1.1f)] private float _gameDistance = 2.2f;
+        [SerializeField, Min(0.1f)] private float _zoomSeconds = 2.2f;
+        [SerializeField, Min(0.01f)] private float _screenFadeSpeed = 2.5f;
 
         private SaveSystem _saves;
         private InputAction _menuAction;
         private InputAction _confirmAction;
         private InputAction[] _choiceActions = Array.Empty<InputAction>();
+        private bool _entering;
 
         private void Awake()
         {
@@ -61,7 +66,7 @@ namespace PresidentSimulator.UI
             _newGame.CountryPicked += OnCountryPicked;
             _newGame.Closed += FocusDefault;
             _newGame.Closed += ShowCurrentLeader;
-            _continue.onClick.AddListener(() => StartGame(LaunchMode.Continue));
+            _continue.onClick.AddListener(ContinueGame);
             _settingsButton.onClick.AddListener(_settings.Show);
             _exit.onClick.AddListener(ApplicationExit.Quit);
             _settings.Closed += FocusDefault;
@@ -96,6 +101,12 @@ namespace PresidentSimulator.UI
 
         private void Update()
         {
+            if (_entering)
+            {
+                _screenGroup.alpha = Mathf.MoveTowards(_screenGroup.alpha, 0f, Time.unscaledDeltaTime * _screenFadeSpeed);
+                return;
+            }
+
             var covered = _settings.IsOpen || _newGame.IsOpen || _confirm.IsOpen;
             var target = covered ? 0f : 1f;
             if (Mathf.Approximately(_menuGroup.alpha, target))
@@ -163,18 +174,54 @@ namespace PresidentSimulator.UI
         {
             GameSession.CountryId = country.Id;
             GameSession.Difficulty = difficulty;
-            StartGame(LaunchMode.NewGame);
+            StartGame(LaunchMode.NewGame, country);
         }
 
-        private void StartGame(LaunchMode mode)
+        private void ContinueGame()
         {
+            TryLoadPlayable(out _, out var country);
+            StartGame(LaunchMode.Continue, country);
+        }
+
+        private void StartGame(LaunchMode mode, CountryDefinition country)
+        {
+            if (_entering)
+                return;
+
             AudioDirector.Play(SoundId.Confirm);
             GameSession.LaunchMode = mode;
-            _ = _fader.FadeOutAndLoadAsync(SceneNames.Game);
+            if (country == null || MotionPreference.Reduced)
+            {
+                _ = _fader.FadeOutAndLoadAsync(SceneNames.Game);
+                return;
+            }
+
+            _ = EnterAsync(country);
+        }
+
+        private async Awaitable EnterAsync(CountryDefinition country)
+        {
+            _entering = true;
+            _screenGroup.interactable = false;
+            _screenGroup.blocksRaycasts = false;
+            _globe.SetPlayer(country);
+            _globe.Glide(country.LabelPosition, _gameDistance, 0f, _zoomSeconds);
+            var loading = SceneLoader.Prepare(SceneNames.Game);
+            while (_globe.Gliding)
+            {
+                await Awaitable.NextFrameAsync();
+                if (this == null)
+                    return;
+            }
+
+            await SceneLoader.ActivateAsync(loading);
         }
 
         private void OnConfirmAction(InputAction.CallbackContext context)
         {
+            if (_entering)
+                return;
+
             if (UiSubmit.TrySubmitSelected())
                 return;
 
@@ -190,12 +237,18 @@ namespace PresidentSimulator.UI
 
         private void OnChoiceAction(InputAction.CallbackContext context)
         {
+            if (_entering)
+                return;
+
             if (_newGame.IsOpen && !_confirm.IsOpen && !_settings.IsOpen)
                 _newGame.PressDifficulty(Array.IndexOf(_choiceActions, context.action));
         }
 
         private void OnMenuAction(InputAction.CallbackContext context)
         {
+            if (_entering)
+                return;
+
             if (_confirm.IsOpen)
             {
                 _confirm.Hide();

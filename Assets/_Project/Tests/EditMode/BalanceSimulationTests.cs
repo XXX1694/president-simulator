@@ -745,7 +745,7 @@ namespace PresidentSimulator.Tests
                 return;
 
             var upcoming = EventRules.Find(sim.Events, state.ForecastEventId);
-            if (upcoming == null || !sim.Intel.HasForecast(state) || !upcoming.Choices.Any(choice => choice.NeedsArmy && !EventRules.Passes(state, choice)))
+            if (upcoming == null || !sim.Intel.HasForecast(state) || !upcoming.Choices.Any(choice => choice.NeedsArmy && !EventRules.Passes(state, choice, sim.Config)))
                 return;
 
             if (!sim.Army.TryOrder(state, ArmyOrder.Rearm))

@@ -131,20 +131,20 @@ namespace PresidentSimulator.Tests
             var state = NewState(1);
             state.Army = 45f;
             var choice = new EventChoice("force", 0d, 5f, 0f, 0f, string.Empty, 0, 50f, -7f, -4f);
-            Assert.That(EventRules.Passes(state, choice), Is.False);
+            Assert.That(EventRules.Passes(state, choice, _config), Is.False);
 
             Assert.That(_rules.TryCounter(state), Is.True);
 
             Assert.That(state.Treasury, Is.EqualTo(20d - Gdp * _config.CounterIntelCostShare).Within(1e-6));
-            Assert.That(EventRules.CheckStrength(state), Is.EqualTo(45f + _config.CounterIntelArmyBonus));
-            Assert.That(EventRules.Passes(state, choice), Is.True);
+            Assert.That(EventRules.CheckStrength(state, choice, _config), Is.EqualTo(45f + _config.CounterIntelArmyBonus));
+            Assert.That(EventRules.Passes(state, choice, _config), Is.True);
 
             state.Month += _config.CounterIntelMonths;
-            Assert.That(EventRules.Passes(state, choice), Is.True);
+            Assert.That(EventRules.Passes(state, choice, _config), Is.True);
             Assert.That(_rules.CanCounter(state), Is.False);
 
             state.Month++;
-            Assert.That(EventRules.Passes(state, choice), Is.False);
+            Assert.That(EventRules.Passes(state, choice, _config), Is.False);
             Assert.That(_rules.CanCounter(state), Is.True);
         }
 

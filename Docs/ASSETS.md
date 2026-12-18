@@ -11,6 +11,7 @@
 | TMP Essential Resources (шейдеры, настройки, LiberationSans) | пакет com.unity.ugui (Unity) | Unity Companion License | `Assets/TextMesh Pro` | 2026-11-27 |
 | RoundedPanel.png, RoundedBorder.png, Circle.png, Ring.png | свои, сгенерированы скриптом | собственные | Панели, кнопки, маркеры | 2026-11-27 |
 | Текстуры Земли 8k_earth_daymap.jpg, 2k_earth_normal_map.tif, 2k_earth_specular_map.tif | solarsystemscope.com/textures (на основе NASA Blue Marble) | CC BY 4.0 — в титрах: «Earth texture: Solar System Scope, CC BY 4.0» | `Art/Globe/EarthDay.jpg` | 2026-11-27 |
+| Карта высот Земли «Topography» gebco_08_rev_elev_21600x10800.jpg (данные GEBCO, изображение NASA Earth Observatory, Jesse Allen) — из неё собраны `EarthNormal.png` (8K) и отмывка рельефа в `EarthDay.jpg` скриптом `Tools/EarthBake/bake_relief.py`; сам исходник в проект не входит | science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps | Изображения NASA — без ограничений на использование, с указанием источника; в титрах: «Topography: NASA Earth Observatory, GEBCO data» | `Art/Globe/EarthNormal.png`, `Art/Globe/EarthDay.jpg` | 2026-12-18 |
 | HDRI studio_small_08 (1k) | polyhaven.com | CC0 | `Art/Globe/StudioLight.hdr`, освещение | 2026-11-27 |
 | Флаги KZ, RU, CN, KG, UZ, TM, TJ, AF, IR (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags` | 2026-11-27 |
 | Флаги MN, AZ, GE, AM, TR, PK, IN (PNG 320 px) | flagcdn.com (Flagpedia) | Public domain | `Art/Flags`, `Art/Globe/Materials/Flag_*.mat` | 2026-12-11 |
@@ -34,6 +35,7 @@
 | Фото сезонов `Season_Winter/Spring/Summer/Autumn.jpg` | сгенерированы в Higgsfield (GPT Image 2.6) | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/UI` | 2026-11-27 |
 | Рамки, фон, контролы в плоском стиле (перерисованы в тех же файлах), `MedallionRing.png`, `YearRing.png`, частицы `Snow/Petal/Leaf/Mote.png` | свои, сгенерированы скриптом | собственные | `Art/UI`, `Art/UI/Controls` | 2026-11-27 |
 | Панели со срезанными углами, `HeaderGlow.png`, `WindowGlow.png`, шейдер `PanelGlass.shader` | свои, сгенерированы скриптом | собственные | `Art/UI`, `Art/UI/Shaders` | 2026-11-27 |
+| Мягкое свечение карточек `SoftGlow.png` | своё, сгенерировано скриптом (numpy) | собственные | `Art/UI` | 2026-12-18 |
 | Видео-портреты лидеров (9 шт., 12 с, 480×480, без звука) | сгенерированы в Higgsfield (Seedance 2.0 Mini) из своих портретов, перекодированы ffmpeg | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits/Video` | 2026-11-27 |
 | `Trend.png` (стрелка изменения), `Warning.png` (знак внимания), `Danger.png` (знак опасности) | свои, нарисованы скриптом (Pillow) | собственные | Шапка показателей, `Art/UI` | 2026-11-28 |
 | Шейдеры эффектов глобуса `GlobeArc` (дуги дипломатии), `GlobeOverlay` (волна и рябь на поверхности), `GlobeSpark` (искры салюта, точка рисуется в шейдере без текстуры), материалы к ним; частицы салюта — встроенная система частиц Unity без сторонних пакетов | свои | собственные | `Art/Globe/Shaders`, `Art/Globe/Materials`, `Prefabs/Globe/Globe.prefab` (Effects) | 2026-12-11 |
@@ -43,3 +45,14 @@
 | Контуры Ирака, Сирии, Непала, Бангладеш (основной полигон, упрощение Дугласа — Пекера 0,02°) | Natural Earth `ne_50m_admin_0_countries`, github.com/nvkelso/natural-earth-vector | Public domain | `Data/World`, `Art/Globe/Meshes` | 2026-12-11 |
 | Портреты лидеров IRQ, SYR, NPL, BGD (512 px) | сгенерированы в Higgsfield (GPT Image 2.6), вымышленные люди | AI-генерация, платный план Higgsfield Plus — перед релизом сверить условия | `Art/Portraits` | 2026-12-11 |
 | Шейдеры `GlobeProp`, `GlobePropTrail`; модели городов, самолёта, судна, качалки, ветряка, радара (строятся кодом `PropMeshes` при запуске) | свои, процедурные | собственные | `Art/Globe/Shaders`, `Scripts/Globe/Props` | 2026-12-11 |
+| Здания городов: небоскрёбы (skyscraper a–e), дома (building c, f, g, i, j, k, l, n) с цветовыми вариантами a и b | Kenney City Kit Commercial 2.1, kenney.nl/assets/city-kit-commercial (архив с opengameart.org) | CC0 | `Art/Globe/Models/Tower*.bytes`, `Block*.bytes` | 2026-12-18 |
+| Частные дома (building-type a, b, e, f, h, j, n, t) с цветовыми вариантами a, b, c | Kenney City Kit Suburban 2.0, kenney.nl/assets/city-kit-suburban | CC0 | `Art/Globe/Models/House*.bytes` | 2026-12-18 |
+| Ангар (building-j) | Kenney City Kit Industrial 2.0, kenney.nl/assets/city-kit-industrial | CC0 | `Art/Globe/Models/Hangar.bytes` | 2026-12-18 |
+| Грузовые суда (ship-cargo a, b, c) | Kenney Watercraft Pack 2.0, kenney.nl/assets/watercraft-pack | CC0 | `Art/Globe/Models/Ship*.bytes` | 2026-12-18 |
+| Танк «Tank» (перекрашен в оливковый) | Quaternius, poly.pizza/m/FA5daiyZQq | CC0 | `Art/Globe/Models/Tank.bytes` | 2026-12-18 |
+| Истребитель «Jet» | jeremy, poly.pizza/m/6fyLMORhgGK | CC BY 3.0 — в титрах: «Jet by jeremy, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Jet.bytes` | 2026-12-18 |
+| Вертолёт «Helicopter» | Zsky, poly.pizza/m/hG2Qr0A3zR | CC BY 3.0 — в титрах: «Helicopter by Zsky, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Helicopter.bytes` | 2026-12-18 |
+| Беспилотник «Predator Drone» (перекрашен в серый) | sftwr314r8, poly.pizza/m/3Eio09miiAF | CC BY 3.0 — в титрах: «Predator Drone by sftwr314r8, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Drone.bytes` | 2026-12-18 |
+| Грузовик «M939 Truck» (без тента — шасси ЗРК) | J-Toastie, poly.pizza/m/y8lBpvMlim | CC BY 3.0 — в титрах: «M939 Truck by J-Toastie, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Launcher.bytes` | 2026-12-18 |
+| Палатка «Military Tent» (без растяжек) | KolosStudios, poly.pizza/m/vQANVbSE0v | CC BY 3.0 — в титрах: «Military Tent by KolosStudios, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Tent.bytes` | 2026-12-18 |
+| Авиалайнер «Airplane» | Poly by Google, poly.pizza/m/a3XrQkLNna9 | CC BY 3.0 — в титрах: «Airplane by Poly by Google, CC BY 3.0, via Poly Pizza» | `Art/Globe/Models/Airliner.bytes` | 2026-12-18 |

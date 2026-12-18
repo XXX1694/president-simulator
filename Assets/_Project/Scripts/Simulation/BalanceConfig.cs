@@ -127,6 +127,21 @@ namespace PresidentSimulator.Simulation
         [SerializeField, Min(0f)] private float _downsizeArmyLoss = 8f;
         [SerializeField, Range(0f, 0.1f)] private float _downsizeRefundShare = 0.004f;
         [SerializeField, Min(0f)] private float _downsizeApprovalLoss = 2f;
+        [SerializeField, Min(0f)] private float _drillsReadinessGain = 20f;
+        [SerializeField, Range(0f, 0.1f)] private float _paradeCostShare = 0.003f;
+        [SerializeField, Min(0f)] private float _paradeApprovalGain = 2f;
+        [SerializeField, Min(0f)] private float _paradeReadinessLoss = 10f;
+        [SerializeField, Range(0f, 100f)] private float _paradeMinArmy = 40f;
+        [SerializeField, Min(1)] private int _paradeCooldownMonths = 12;
+
+        [Header("Army readiness and deployment")]
+        [SerializeField, Range(0f, 100f)] private float _baseReadiness = 50f;
+        [SerializeField, Range(0f, 1f)] private float _readinessInertia = 0.15f;
+        [SerializeField, Range(0f, 1f)] private float _readinessSwing = 0.4f;
+        [SerializeField, Range(0f, 0.1f)] private float _deployCostShare = 0.002f;
+        [SerializeField, Min(0f)] private float _deployCrisisBonus = 15f;
+        [SerializeField, Min(0)] private int _deployRelationLoss = 2;
+        [SerializeField, Range(0f, 1f)] private float _deployedHostileDemandShare = 0.5f;
 
         [Header("State loan")]
         [SerializeField, Range(0f, 0.5f)] private float _loanShare = 0.05f;
@@ -222,6 +237,19 @@ namespace PresidentSimulator.Simulation
         public float DownsizeArmyLoss => _downsizeArmyLoss;
         public float DownsizeRefundShare => _downsizeRefundShare;
         public float DownsizeApprovalLoss => _downsizeApprovalLoss;
+        public float DrillsReadinessGain => _drillsReadinessGain;
+        public float ParadeCostShare => _paradeCostShare;
+        public float ParadeApprovalGain => _paradeApprovalGain;
+        public float ParadeReadinessLoss => _paradeReadinessLoss;
+        public float ParadeMinArmy => _paradeMinArmy;
+        public int ParadeCooldownMonths => _paradeCooldownMonths;
+        public float BaseReadiness => _baseReadiness;
+        public float ReadinessInertia => _readinessInertia;
+        public float ReadinessSwing => _readinessSwing;
+        public float DeployCostShare => _deployCostShare;
+        public float DeployCrisisBonus => _deployCrisisBonus;
+        public int DeployRelationLoss => _deployRelationLoss;
+        public float DeployedHostileDemandShare => _deployedHostileDemandShare;
         public float LoanShare => _loanShare;
         public float LoanPremium => _loanPremium;
         public int LoanTermMonths => _loanTermMonths;

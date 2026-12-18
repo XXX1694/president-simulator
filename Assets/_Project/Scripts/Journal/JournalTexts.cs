@@ -12,6 +12,7 @@ namespace PresidentSimulator.Journal
         public const string LoanRepaid = "Госзаём погашен";
         public const string Forecast = "Разведка: прогноз";
         public const string CounterIntel = "Разведка: контрразведка";
+        public const string Recall = "Армия: войска вернулись в казармы";
 
         public static string Event(string title, string choice) => $"{title}: {choice}";
 
@@ -24,6 +25,8 @@ namespace PresidentSimulator.Journal
         public static string Diplomacy(string country, DiplomaticAction action) => $"{country}: {Name(action)}";
 
         public static string Army(ArmyOrder order) => $"Армия: {Name(order)}";
+
+        public static string Deploy(string country) => $"Армия: войска у границы, {country}";
 
         public static string Influence(string country, IntelOutcome outcome)
         {
@@ -62,6 +65,7 @@ namespace PresidentSimulator.Journal
             ArmyOrder.Drills => "учения",
             ArmyOrder.Rearm => "перевооружение",
             ArmyOrder.Downsize => "сокращение",
+            ArmyOrder.Parade => "парад",
             _ => string.Empty
         };
     }

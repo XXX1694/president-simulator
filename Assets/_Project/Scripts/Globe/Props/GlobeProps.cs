@@ -30,6 +30,7 @@ namespace PresidentSimulator.Globe
         [SerializeField] private UiPalette _palette;
         [SerializeField] private Material _propMaterial;
         [SerializeField] private Material _trailMaterial;
+        [SerializeField] private Material _shadowMaterial;
         [SerializeField] private Transform _flights;
         [SerializeField] private Transform _shipping;
 
@@ -44,6 +45,8 @@ namespace PresidentSimulator.Globe
         private readonly List<GeoZone> _avoid = new();
         private readonly List<GeoZone> _labels = new();
         private readonly List<GeoZone> _capitals = new();
+        private readonly List<GeoZone> _cityZones = new();
+        private readonly List<GeoPolygon> _land = new();
         private readonly List<GeoZone> _blocked = new();
         private readonly HashSet<string> _partners = new();
         private readonly List<Mesh> _meshes = new();
@@ -54,8 +57,10 @@ namespace PresidentSimulator.Globe
         private Transform _camera;
         private MaterialPropertyBlock _block;
         private System.Random _random;
+        private readonly List<Mesh> _shipMeshes = new();
+
+        private CityModels _cityModels;
         private Mesh _plane;
-        private Mesh _ship;
         private Mesh _pumpFrame;
         private Mesh _pumpBeam;
         private Mesh _tower;
@@ -69,6 +74,9 @@ namespace PresidentSimulator.Globe
         private string _playerId;
         private int _posts = -1;
         private bool _wind;
+
+        public bool Visible => _visible;
+        public IReadOnlyList<GeoZone> Avoid => _avoid;
 
         private void Awake()
         {
@@ -169,8 +177,19 @@ namespace PresidentSimulator.Globe
 
         private void BuildMeshes()
         {
-            _plane = Keep(PropMeshes.Plane(_palette));
-            _ship = Keep(PropMeshes.Ship(_palette));
+            var models = _config.Models;
+            _cityModels = CityModels.Load(models);
+            var airliner = PropModel.Read(models.Airliner);
+            _plane = Keep(airliner != null ? airliner.Body.ToMesh("Plane", 0, _config.PlaneLength, _config.VehicleTone) : PropMeshes.Plane(_palette));
+            foreach (var asset in models.Ships)
+            {
+                var ship = PropModel.Read(asset);
+                if (ship != null)
+                    _shipMeshes.Add(Keep(ship.Body.ToMesh(asset.name, 0, _config.ShipLength, _config.VehicleTone)));
+            }
+
+            if (_shipMeshes.Count == 0)
+                _shipMeshes.Add(Keep(PropMeshes.Ship(_palette)));
             _pumpFrame = Keep(PropMeshes.PumpFrame(_palette));
             _pumpBeam = Keep(PropMeshes.PumpBeam(_palette));
             _tower = Keep(PropMeshes.Tower(_palette));
@@ -210,6 +229,25 @@ namespace PresidentSimulator.Globe
 
             _avoid.AddRange(_capitals);
             _avoid.AddRange(_labels);
+            CollectCityZones();
+        }
+
+        private void CollectCityZones()
+        {
+            var positions = new List<Vector2>();
+            var radii = new List<float>();
+            foreach (var country in _globe.Countries)
+            {
+                if (country.Country == null)
+                    continue;
+
+                positions.Add(country.Country.CapitalPosition);
+                _land.Add(country.Country.Outline);
+                radii.Add(CityRules.Radius(Economy(country.Country), _config.City) * Mathf.Rad2Deg);
+            }
+
+            for (var i = 0; i < positions.Count; i++)
+                _cityZones.Add(GeoZone.Circle(positions[i], CityRules.Share(positions[i], positions, radii[i])));
         }
 
         private double Economy(CountryDefinition definition)
@@ -229,7 +267,7 @@ namespace PresidentSimulator.Globe
                 var item = Place("City", country.transform, definition.CapitalPosition, 0f, 1f);
                 var filter = item.AddComponent<MeshFilter>();
                 var renderer = Render(item);
-                var city = new CitySite(country, filter, renderer, Economy(definition));
+                var city = new CitySite(country, filter, renderer, ShadowFilter(item.transform), Economy(definition));
                 _cities.Add(city);
                 RefreshCity(city, city.BaseEconomy);
             }
@@ -241,14 +279,11 @@ namespace PresidentSimulator.Globe
             if (count != city.Buildings)
             {
                 var old = city.Filter.sharedMesh;
-                var plan = CityRules.Clip(CityRules.Plan(economy, CityRules.Seed(city.Id), _config.City), city.Country.Country.CapitalPosition, Blocked(city));
-                city.Filter.sharedMesh = Keep(PropMeshes.City(plan, _palette));
+                var plan = CityRules.Plan(economy, CityRules.Seed(city.Id), _config.City, city.Country.Country.CapitalPosition, Blocked(city), _land);
+                city.Filter.sharedMesh = Keep(_cityModels.Ready ? PropMeshes.City(plan, _cityModels, CityRules.Seed(city.Id), _config.City, _config.CityTone) : PropMeshes.City(plan, _palette));
+                Replace(city.Shadow, PropMeshes.CityShadow(plan, _config.Shadow));
                 city.Buildings = count;
-                if (old != null)
-                {
-                    _meshes.Remove(old);
-                    Destroy(old);
-                }
+                Release(old);
             }
 
             var player = city.Id == _playerId;
@@ -265,10 +300,10 @@ namespace PresidentSimulator.Globe
             _blocked.Clear();
             _blocked.AddRange(_labels);
             var index = _cities.IndexOf(city);
-            for (var i = 0; i < _capitals.Count; i++)
+            for (var i = 0; i < _cityZones.Count; i++)
             {
                 if (i != index || index < 0)
-                    _blocked.Add(_capitals[i]);
+                    _blocked.Add(_cityZones[i]);
             }
 
             return _blocked;
@@ -399,7 +434,7 @@ namespace PresidentSimulator.Globe
                     var start = (i + (float)_random.NextDouble() * 0.5f) / lane.Ships * path.Length * 2f;
                     var body = new GameObject("Ship");
                     body.transform.SetParent(_shipping, false);
-                    Mesh(body, _ship);
+                    Mesh(body, _shipMeshes[_random.Next(_shipMeshes.Count)]);
                     var wake = Trail("Wake", _shipping, _config.TrailPoints, _config.WakeWidth, _palette.GoldBright);
                     _ships.Add(new PropVoyage(body.transform, wake, path, start, _config.TrailPoints));
                 }
@@ -583,6 +618,35 @@ namespace PresidentSimulator.Globe
         {
             item.AddComponent<MeshFilter>().sharedMesh = mesh;
             Render(item);
+        }
+
+        private MeshFilter ShadowFilter(Transform parent)
+        {
+            var item = new GameObject("Shadow");
+            item.transform.SetParent(parent, false);
+            var renderer = item.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = _shadowMaterial;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            renderer.lightProbeUsage = LightProbeUsage.Off;
+            renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            return item.AddComponent<MeshFilter>();
+        }
+
+        private void Replace(MeshFilter filter, Mesh mesh)
+        {
+            var old = filter.sharedMesh;
+            filter.sharedMesh = Keep(mesh);
+            Release(old);
+        }
+
+        private void Release(Mesh mesh)
+        {
+            if (mesh == null)
+                return;
+
+            _meshes.Remove(mesh);
+            Destroy(mesh);
         }
 
         private MeshRenderer Render(GameObject item)
