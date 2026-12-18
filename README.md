@@ -1,46 +1,70 @@
 <div align="center">
 
+<a href="Docs/Screenshots/main-menu.png"><img src="Docs/Screenshots/preview/main-menu.jpg" alt="President Simulator: главное меню с глобусом и портретом президента" width="100%"></a>
+
 # President Simulator
 
-**Пошаговый симулятор президента на живом 3D-глобусе**
+**Одна страна, четыре года — и каждое решение за вами**
 
-Один срок — 48 месяцев. Бюджет, соседи, наука, законы, армия и кризисы.<br>
-В конце — выборы, и решать будут цифры, а не удача.
+Пошаговая политическая стратегия на живом 3D-глобусе.<br>
+Бюджет, соседи, наука, законы, армия и кризисы, а в конце срока — выборы,<br>
+и решать на них будут цифры, а не удача.
 
-![Unity](https://img.shields.io/badge/Unity-6.6-black?logo=unity)
-![URP](https://img.shields.io/badge/Render-URP-2FB3C6)
-![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-lightgrey)
-![Tests](https://img.shields.io/badge/EditMode--тесты-580%2B-3FB950)
-![Language](https://img.shields.io/badge/Язык-русский-F2B342)
+![Unity 6.6](https://img.shields.io/badge/Unity-6.6-000000?style=flat-square&logo=unity&logoColor=white)
+![URP](https://img.shields.io/badge/%D1%80%D0%B5%D0%BD%D0%B4%D0%B5%D1%80-URP-2FB3C6?style=flat-square)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square)
+![macOS и Windows](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-macOS%20%7C%20Windows-8B949E?style=flat-square)
+![EditMode-тесты: 580+](https://img.shields.io/badge/%D1%82%D0%B5%D1%81%D1%82%D1%8B-580%2B-3FB950?style=flat-square)
+![Язык: русский](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-F2B342?style=flat-square)
+![Версия 0.1.0](https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-0.1.0-1F6FEB?style=flat-square)
 
-![Главный экран](Docs/Screenshots/game.png)
+[Об игре](#об-игре) · [Ход](#как-проходит-ход) · [Механики](#механики) · [Скриншоты](#скриншоты) · [Как устроено](#как-устроено) · [Запуск](#запуск) · [Документы](#документы)
+
+<sub>🇬🇧 A turn-based political strategy game on a live 3D globe: lead one of 20 countries through a 48-month term and win re-election. Unity 6 · URP · C#.</sub>
 
 </div>
 
 ---
 
-## Содержание
-
-- [Об игре](#об-игре)
-- [Что внутри](#что-внутри)
-- [Скриншоты](#скриншоты)
-- [Как открыть](#как-открыть)
-- [Управление](#управление)
-- [Сборка](#сборка)
-- [Тесты](#тесты)
-- [Структура](#структура)
-- [Документы](#документы)
-- [Команда](#команда)
-
 ## Об игре
+
+Вас только что избрали президентом. Впереди 48 месяцев, казна, армия, соседи — и избиратели, которые помнят каждое решение.
 
 Игрок выбирает одну из двадцати стран Центральной Азии и соседних регионов и правит ею один срок. Каждый ход — месяц. Чтобы остаться у власти, на выборах нужно набрать не меньше 50%, не обанкротиться и не уйти в отставку раньше времени.
 
-Лидеры стран вымышленные, страны реальные. Цифры видны до решения: прогноз рейтинга и роста, разбор бюджета по строкам, цена каждого действия.
+Лидеры стран вымышленные, страны реальные. Ничего бесплатного: цена и эффект каждого действия видны до нажатия — прогноз рейтинга и роста, разбор бюджета по строкам.
 
-> Жанр: глобальная стратегия и симулятор правителя. PC, одиночная игра.
+> **Жанр:** глобальная стратегия и симулятор правителя · **Платформа:** PC (macOS, Windows) · одиночная игра
 
-## Что внутри
+<table align="center">
+  <tr>
+    <td align="center" width="20%"><h3>20</h3>стран на выбор</td>
+    <td align="center" width="20%"><h3>48</h3>месяцев в сроке</td>
+    <td align="center" width="20%"><h3>27</h3>технологий</td>
+    <td align="center" width="20%"><h3>3</h3>уровня сложности</td>
+    <td align="center" width="20%"><h3>580+</h3>тестов правил</td>
+  </tr>
+</table>
+
+## Как проходит ход
+
+```mermaid
+flowchart LR
+    A["<b>Решения</b><br>налоги, расходы,<br>приказы, дипломатия"] --> B["<b>Цели</b><br>рост и рейтинг<br>складываются из факторов"]
+    B --> C["<b>Шаг к цели</b><br>рейтинг проходит<br>25% пути за месяц"]
+    C --> D{"Срок идёт<br>дальше?"}
+    D -- "да" --> E["<b>Итоги месяца</b><br>событие раз в 2 месяца,<br>автосохранение"]
+    E --> A
+    D -- "48-й месяц" --> F(["Выборы: нужно 50%"])
+    D -- "долг выше 60% ВВП" --> G(["Банкротство"])
+    D -- "рейтинг ниже 20%" --> H(["Отставка"])
+```
+
+Решение действует не мгновенно. Бюджет, рост, долг, безопасность и пять групп общества задают цель, а рейтинг каждый месяц проходит к ней четверть оставшегося пути. На выборах считается средний рейтинг за срок, а не последний месяц: избиратель помнит всё.
+
+Ход запускает `GameController.EndMonth`, все правила считает `TurnResolver.Advance` — обычный C# без привязки к сцене.
+
+## Механики
 
 | | Механика | Коротко |
 |---|---|---|
@@ -61,24 +85,63 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="Docs/Screenshots/main-menu.png" alt="Главное меню"><br><sub><b>Главное меню.</b> По «Новой игре» глобус сам подлетает к вашей стране.</sub></td>
-    <td width="50%"><img src="Docs/Screenshots/tech.png" alt="Наука"><br><sub><b>Наука.</b> Три ветви, медальоны с кольцами прогресса, уровни 1–3.</sub></td>
+    <td width="50%"><a href="Docs/Screenshots/game.png"><img src="Docs/Screenshots/preview/game.jpg" alt="Главный экран"></a><br><sub><b>Главный экран.</b> Политика, прогноз на месяц и глобус с соседями.</sub></td>
+    <td width="50%"><a href="Docs/Screenshots/game-zoom.png"><img src="Docs/Screenshots/preview/game-zoom.jpg" alt="Страна вблизи"></a><br><sub><b>Страна вблизи.</b> Города, гарнизоны, границы и рельеф.</sub></td>
   </tr>
   <tr>
-    <td><img src="Docs/Screenshots/army.png" alt="Армия"><br><sub><b>Армия.</b> Шкалы силы и готовности, приказы, позиция войск.</sub></td>
-    <td><img src="Docs/Screenshots/globe-props.png" alt="Глобус вблизи"><br><sub><b>Глобус вблизи.</b> Города, гарнизоны, границы и рельеф.</sub></td>
+    <td><a href="Docs/Screenshots/tech.png"><img src="Docs/Screenshots/preview/tech.jpg" alt="Наука"></a><br><sub><b>Наука.</b> Три ветви, медальоны с кольцами прогресса, уровни 1–3.</sub></td>
+    <td><a href="Docs/Screenshots/army.png"><img src="Docs/Screenshots/preview/army.jpg" alt="Армия"></a><br><sub><b>Армия.</b> Шкалы силы и готовности, приказы, позиция войск.</sub></td>
   </tr>
   <tr>
-    <td><img src="Docs/Screenshots/diplomacy.png" alt="Дипломатия"><br><sub><b>Дипломатия.</b> Отношения и действия с каждым соседом.</sub></td>
-    <td><img src="Docs/Screenshots/economy.png" alt="Экономика"><br><sub><b>Экономика.</b> Бюджет, показатели и прогноз на месяц.</sub></td>
+    <td><a href="Docs/Screenshots/diplomacy.png"><img src="Docs/Screenshots/preview/diplomacy.jpg" alt="Дипломатия"></a><br><sub><b>Дипломатия.</b> Отношения и действия с каждым соседом.</sub></td>
+    <td><a href="Docs/Screenshots/economy.png"><img src="Docs/Screenshots/preview/economy.jpg" alt="Экономика"></a><br><sub><b>Экономика.</b> Бюджет, показатели и прогноз на месяц.</sub></td>
   </tr>
   <tr>
-    <td><img src="Docs/Screenshots/event.png" alt="Событие"><br><sub><b>События.</b> Исход каждого варианта виден заранее.</sub></td>
-    <td><img src="Docs/Screenshots/end-of-term.png" alt="Итоги срока"><br><sub><b>Конец срока.</b> Выборы и итоги правления.</sub></td>
+    <td><a href="Docs/Screenshots/event.png"><img src="Docs/Screenshots/preview/event.jpg" alt="Событие"></a><br><sub><b>События.</b> Исход каждого варианта виден заранее.</sub></td>
+    <td><a href="Docs/Screenshots/end-of-term.png"><img src="Docs/Screenshots/preview/end-of-term.jpg" alt="Итоги срока"></a><br><sub><b>Конец срока.</b> Выборы и итоги правления.</sub></td>
   </tr>
 </table>
 
-## Как открыть
+<details>
+<summary><b>Ещё девять экранов</b></summary>
+<br>
+<table>
+  <tr>
+    <td width="33%"><a href="Docs/Screenshots/new-game.png"><img src="Docs/Screenshots/preview/new-game.jpg" alt="Новая игра"></a><br><sub><b>Новая игра.</b> Двадцать стран и три сложности.</sub></td>
+    <td width="33%"><a href="Docs/Screenshots/approval.png"><img src="Docs/Screenshots/preview/approval.jpg" alt="Разбор рейтинга"></a><br><sub><b>Рейтинг.</b> Разбор по строкам и пять групп общества.</sub></td>
+    <td width="33%"><a href="Docs/Screenshots/negotiation.png"><img src="Docs/Screenshots/preview/negotiation.jpg" alt="Переговоры"></a><br><sub><b>Переговоры.</b> Разговор с лидером соседа.</sub></td>
+  </tr>
+  <tr>
+    <td><a href="Docs/Screenshots/history.png"><img src="Docs/Screenshots/preview/history.jpg" alt="История"></a><br><sub><b>История.</b> Графики показателей за срок.</sub></td>
+    <td><a href="Docs/Screenshots/laws.png"><img src="Docs/Screenshots/preview/laws.jpg" alt="Законы"></a><br><sub><b>Законы.</b> У каждого есть польза и цена.</sub></td>
+    <td><a href="Docs/Screenshots/intel.png"><img src="Docs/Screenshots/preview/intel.jpg" alt="Разведка"></a><br><sub><b>Разведка.</b> Что задумали соседи.</sub></td>
+  </tr>
+  <tr>
+    <td><a href="Docs/Screenshots/crisis.png"><img src="Docs/Screenshots/preview/crisis.jpg" alt="Кризис"></a><br><sub><b>Кризис.</b> Проверка силы армии на границе.</sub></td>
+    <td><a href="Docs/Screenshots/promise.png"><img src="Docs/Screenshots/preview/promise.jpg" alt="Предвыборное обещание"></a><br><sub><b>Обещание.</b> Предвыборная цель на весь срок.</sub></td>
+    <td><a href="Docs/Screenshots/globe-props.png"><img src="Docs/Screenshots/preview/globe-props.jpg" alt="Глобус вблизи"></a><br><sub><b>Глобус.</b> Модели городов, судов и техники.</sub></td>
+  </tr>
+</table>
+</details>
+
+<sub>Снимок открывается в полном размере по клику. Оригиналы 1920×1080 лежат в [`Docs/Screenshots`](Docs/Screenshots).</sub>
+
+## Как устроено
+
+| | |
+|---|---|
+| **Движок** | Unity 6.6 (`6000.6.0f1`), Universal Render Pipeline |
+| **Код** | C#, около 280 файлов в `Assets/_Project/Scripts`, по областям: `Simulation`, `Economy`, `Diplomacy`, `Military`, `Technology`, `Society`, `Globe`, `UI` и другие |
+| **Интерфейс** | uGUI и TextMeshPro, Input System |
+| **Тесты** | Unity Test Framework, 580+ EditMode-тестов |
+
+- **Правила отдельно от сцены.** Правила игры — обычные классы C# без `MonoBehaviour`; компоненты только связывают данные со сценой и интерфейсом. Поэтому экономику, рейтинг, дипломатию и выборы проверяют тесты без запуска сцены.
+- **Данные вместо констант.** Страны, технологии, законы и события — это `ScriptableObject` в `Assets/_Project/Data`, все числа баланса собраны в одном `BalanceConfig`.
+- **Баланс проверяют боты.** Балансные тесты прогоняют каждую стратегию не меньше чем на ста партиях, чтобы одной настройкой выиграть было нельзя.
+- **Глобус.** Границы стран взяты из Natural Earth, рельеф 8K запечён из карты высот NASA скриптом `Tools/EarthBake`. Стеклянные панели, дуги договоров и салют на выборах — свои шейдеры.
+- **Сохранения.** Автосохранение каждый месяц, старые сохранения переводятся в новый формат миграциями.
+
+## Запуск
 
 1. Установите Unity **6000.6.0f1** (Unity 6.6, URP).
 2. Откройте папку репозитория через Unity Hub.
@@ -159,7 +222,7 @@ Docs/
   PITCH.md      питч на 3 минуты
   ASSETS.md     источники и лицензии ассетов
   ROADMAP.md    этапы разработки
-  Screenshots/  снимки экрана
+  Screenshots/  снимки экрана, в preview/ — облегчённые копии для этой страницы
 Tools/
   EarthBake/    запекание рельефа Земли из данных NASA
 ```
@@ -172,6 +235,16 @@ Tools/
 | [`Docs/PITCH.md`](Docs/PITCH.md) | Питч на 3 минуты |
 | [`Docs/ROADMAP.md`](Docs/ROADMAP.md) | Этапы разработки |
 | [`Docs/ASSETS.md`](Docs/ASSETS.md) | Сторонние ассеты и их лицензии |
+
+## Ассеты и лицензии
+
+Каждый сторонний ассет записан в [`Docs/ASSETS.md`](Docs/ASSETS.md) с источником и лицензией. Основное:
+
+- шрифты Oswald и PT Sans — SIL OFL 1.1;
+- текстуры Земли — Solar System Scope, CC BY 4.0, на основе NASA Blue Marble;
+- карта высот — данные GEBCO, изображение NASA Earth Observatory;
+- границы стран — Natural Earth, общественное достояние;
+- освещение — HDRI с Poly Haven, CC0.
 
 ## Команда
 
